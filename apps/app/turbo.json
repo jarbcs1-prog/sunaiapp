@@ -5,7 +5,11 @@
 		"build": {
 			"dependsOn": ["^build"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
-			"outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"],
+			"outputs": [
+				"apps/app/.next/**",
+				"apps/app/.next/cache/**",
+				"apps/app/.next/dev/**"
+			],
 			"env": ["NEXT_PUBLIC_API_URL", "NEXT_PUBLIC_AUTH_URL"],
 			"passThroughEnv": [
 				"AGENT_BRIDGE_SECRET",
