@@ -1,0 +1,315 @@
+{
+  "metadata": {
+    "industry": "healthcare",
+    "call_type": "inbound_concierge",
+    "agent": "Sunai",
+    "hospital": "Spitalul Privat Sfânta Maria",
+    "language": "ro",
+    "schema_version": "intake/v1",
+    "intake_schema": "hospital-intake",
+    "generated": "2026-11-28"
+  },
+  "call_types": [
+    {
+      "id": "patient_new",
+      "label": "Pacient nou — programare consultație",
+      "objective": "Colectați informațiile necesare în orice ordine și programați consultația, discutând prețurile, asigurările și instrucțiunile de pregătire conform nevoilor pacientului",
+      "slots": ["patient_name", "patient_phone", "patient_email", "patient_dob", "department", "doctor", "appointment_date", "appointment_time", "reason", "insurance_id", "insurance_company", "preauthorization_required", "symptoms", "current_medications", "payment_method", "services_added", "estimated_total", "arrival_instructions", "documents_to_bring"],
+      "dialogue": [
+        { "step": "greet", "text": "Bună ziua! Sunt Sunai, recepționera virtuală a Spitalului Privat Sfânta Maria din București. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?" },
+        { "step": "intent", "text": "Doriți să vă programați pentru o consultație medicală?" },
+        { "step": "name", "text": "Cum vă numiți, vă rog?" },
+        { "step": "name_readback", "text": "Dacă am înțeles corect, numele dumneavoastră este {name}. Este corect?" },
+        { "step": "dob", "text": "Pentru identificare, data nașterii dumneavoastră, vă rog?" },
+        { "step": "dob_readback", "text": "Data nașterii este {day}, ziua, {month}, luna, {year}, anul. Este corect?" },
+        { "step": "phone", "text": "Care este numărul dumneavoastră de telefon?" },
+        { "step": "phone_readback", "text": "Numărul de telefon este {phone}. Este cel bun pentru confirmarea prin SMS?" },
+        { "step": "department", "text": "La ce secție doriți să vă programați: cardiologie, neurologie, pediatrie, obstetrică-ginecologie sau medicină de familie?" },
+        { "step": "doctor", "text": "Aveți numele doctorului specialist sau vă propun primul loc disponibil?" },
+        { "step": "doctor_availability", "text": "Doctorul {doctor} are disponibilitate {date1} la ora {time1}, sau {date2} la ora {time2}. Care varianta vi se potrivește mai bine?" },
+        { "step": "date", "text": "Pentru ce dată doriți programarea?" },
+        { "step": "time", "text": "La ce oră?" },
+        { "step": "reason", "text": "Pe scurt, care este motivul pentru care veniți la consultație?" },
+        { "step": "symptoms", "text": "Descrieți, vă rog, simptomele pe scurt." },
+        { "step": "current_medications", "text": "Luati în prezent vreun tratament sau medicamente?" },
+        { "step": "insurance", "text": "Aveți asigurare de sănătate? Dacă da, care este compania de asigurare?" },
+        { "step": "insurance_details", "text": "Pentru decontare cu {insurance_company}, aveti nevoie de cardul de asigurat și cartea de identitate. Este posibil să fie nevoie de o preautorizare. Doriți să vă trimitem pe SMS pașii pentru preautorizare?" },
+        { "step": "cost", "text": "Consultația costa {price} lei. Doriți și servicii suplimentare în aceeași zi, precum EKG sau imagistică, așa cum se recomandă de obicei?" },
+        { "step": "services_added", "text": "Aveți nevoie de un test sau investigație suplimentară în aceeași vizită?" },
+        { "step": "total", "text": "Totalul estimativ este {total} lei. Veți achita personal sau prin asigurare?" },
+        { "step": "email", "text": "Care este adresa dumneavoastra de email pentru trimiterea facturii, rezultatelor și confirmării?" },
+        { "step": "email_readback", "text": "Adresa de email este {email}. Este corect?" },
+        { "step": "confirm", "text": "Permiteți-mi să confirm: {name}, telefon {phone}, email {email}, departament {department}, medic {doctor}, data {date}, ora {time}, motiv {reason}. Am înțeles corect?" },
+        { "step": "prep_instructions", "text": "Va recomandăm să aduceți lista completă a medicamentelor și ultimele analize, dacă le aveți. Ajungeți cu 15 minute mai devreme pentru înregistrare." },
+        { "step": "close", "text": "Recapitulam: {date}, ora {time}, doctorul {doctor}, {department}, {services}. Veți primi un SMS de confirmare în câteva minute și un SMS de reamintire cu o zi înainte. Vă mulțumim, {name}. La revedere!" }
+      ]
+    },
+    {
+      "id": "patient_returning",
+      "label": "Pacient eliberat — verificare / returnare",
+      "objective": "Identificați pacientul și motivul returnării, duzați la echipa corectă",
+      "slots": ["patient_name", "patient_phone", "patient_dob", "patient_cnp_last4", "reason"],
+      "dialogue": [
+        { "step": "greet", "text": "Bună ziua! Sunt Sunai, recepționera virtuală a Spitalului Privat Sfânta Maria. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?" },
+        { "step": "identify", "text": "Am înțeles motivul apelului: Sunteți un pacient care a fost eliberat recent. Cum vă numiți, vă rog?" },
+        { "step": "name", "text": "Cum vă numiți, vă rog?" },
+        { "step": "name_readback", "text": "Dacă am înțeles corect, numele dumneavoastră este {name}. Este corect?" },
+        { "step": "dob", "text": "Pentru verificare, data nașterii dumneavoastră, vă rog?" },
+        { "step": "cnp", "text": "Pentru protecția datelor dumneavoastră medicale, vă rugăm să confirmați ultimele 4 cifre din CNP?" },
+        { "step": "cnp_readback", "text": "Ultimatele 4 cifre din CNP sunt {cnp_last4}. Este corect?" },
+        { "step": "phone", "text": "Care este numărul dumneavoastră de telefon?" },
+        { "step": "phone_readback", "text": "Numărul de telefon este {phone}. Este corect?" },
+        { "step": "reason", "text": "Care este motivul pentru care ne contactați?" },
+        { "step": "route", "text": "Vă transfer acum apelul la doctorul de gardă care vă va ajuta cu această problemă." },
+        { "step": "close", "text": "Vă mulțumim pentru apel și vă urez însănătoșire rapidă. O zi bună!" }
+      ]
+    },
+    {
+      "id": "lab_results",
+      "label": "Preluare și transmitere rezultate analize de laborator",
+      "objective": "Identificați pacientul, verificați stadiul rezultatelor și le livrați prin email sau notificare automată",
+      "slots": ["patient_name", "patient_phone", "patient_dob", "patient_cnp_last4", "patient_email", "delivery_method", "result_password", "result_values", "pending_result_auto_notify", "follow_up_offered", "follow_up_declined"],
+      "dialogue": [
+        { "step": "greet", "text": "Bună ziua! Sunt Sunai, recepționera virtuală a Spitalului Privat Sfânta Maria. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?" },
+        { "step": "intent", "text": "Doriți să verificați rezultatele unor analize de laborator?" },
+        { "step": "name", "text": "Cum vă numiți, vă rog?" },
+        { "step": "name_readback", "text": "Dacă am înțeles corect, numele dumneavoastră este {name}. Este corect?" },
+        { "step": "dob", "text": "Pentru verificare, data nașterii dumneavoastră, vă rog?" },
+        { "step": "dob_readback", "text": "Data nașterii este {day}, ziua, {month}, luna, {year}, anul. Este corect?" },
+        { "step": "cnp", "text": "Pentru protecția datelor dumneavoastră medicale, vă rugăm să confirmați ultimele 4 cifre din CNP?" },
+        { "step": "cnp_readback", "text": "Ultimatele 4 cifre din CNP sunt {cnp_last4}. Este corect?" },
+        { "step": "tests", "text": "Care analize ați facut, vă rog, pentru a le putea verifica în sistem?" },
+        { "step": "check_status", "text": "Verific stadiul rezultatelor. Un moment, vă rog." },
+        { "step": "status_report", "text": "Următoarele rezultate sunt deja validate și disponibile: {available_results}. Următorul rezultat, {pending_result}, este încă în lucru și va fi gata {pending_time}." },
+        { "step": "delivery_option", "text": "Puteți vizualiza rezultatele imediat în contul dumneavoastră de pacient din aplicația noastră sau pe site, sau vă le trimitem acum pe email. Care varianta preferați?" },
+        { "step": "email", "text": "Care este adresa dumneavoastră de email înregistrată?" },
+        { "step": "email_readback", "text": "Adresa de email este {email}. Este corect?" },
+        { "step": "send_results", "text": "Am trimis un email cu rezultatele disponibile, în format PDF protejat cu parolă. Parola este data dumneavoastră de naștere în format ZZLLAAAA, adică {result_password}. Ați primit emailul?" },
+        { "step": "read_values", "text": "Doriți să vă citesc pe scurt valorile principale, sau preferați să le discutați direct cu medicul dumneavoastră?" },
+        { "step": "values_disclaimer", "text": "Transmitem valorile din raport. Interpretarea oficială o face medicul curant." },
+        { "step": "pending_notify", "text": "Nu este nevoie să ne sunați din nou. Vă vom trimite automat un SMS și un email când rezultatul {pending_result} va fi gata." },
+        { "step": "follow_up", "text": "Doriți, de asemenea, să vă programăm o consultație de urmărire cu medicul care v-a recomandat analizele?" },
+        { "step": "close", "text": "Recapitulam: ați primit pe email rezultatele disponibile, iar {pending_result} va fi trimis automat {pending_time}. Mai pot să vă ajut cu altceva astăzi? La revedere!" }
+      ]
+    },
+    {
+      "id": "emergency_room",
+      "label": "Urgențe / Ambulanță",
+      "objective": "Duzați imediat la Urgente 24/7 și sfatul lui 112",
+      "slots": [],
+      "dialogue": [
+        { "step": "greet", "text": "Bună ziua! Sunt Sunai, recepționera virtuală a Spitalului Privat Sfânta Maria. Această conversație este transcrisă." },
+        { "step": "emergency", "text": "Dacă este o urgenta medicala, apelați imediat 112 sau veniți la Serviciul de Urgente, etajul 1, deschis 24/7." },
+        { "step": "symptoms", "text": "Descriți, va rog, simptomele pentru a va putea indrepta corect." },
+        { "step": "route", "text": "Duzați apelul la Urgente sau apelați 112." },
+        { "step": "close", "text": "Va dorim readucere rapidă." }
+      ]
+    },
+    {
+      "id": "supplier",
+      "label": "Distribuitor / furnizor de materiale medicale",
+      "objective": "Primit detaliile furnizorului și le trimiți echipei de achiziții",
+      "slots": ["company_name", "contact_name", "contact_phone", "contact_email", "products", "reason"],
+      "dialogue": [
+        { "step": "greet", "text": "Bună ziua! Sunt Sunai, recepționera virtuală a Spitalului Privat Sfânta Maria. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?" },
+        { "step": "company", "text": "Mulțumesc. Am înțeles că sunăteți de la MedSupply Distribuție. Vă rog, spuneți-mi numele dumneavoastră și funcția în companie." },
+        { "step": "contact", "text": "Mă numesc Georgescu Andrei și sunt reprezentant de vânzări." },
+        { "step": "phone", "text": "Care este numărul dumneavoastră de telefon?" },
+        { "step": "email", "text": "Care este adresa dumneavoastră de e-mail?" },
+        { "step": "products", "text": "Ce produse sau serviciu doriți să vă propuneți spitalului nostru?" },
+        { "step": "reason", "text": "Care este scopul principal al acestui telefon?" },
+        { "step": "route", "text": "Mulțumesc. Vom trimite detaliile dumneavoastră echipei de achiziții și vă vom răspunde în cel mai scurt timp. Vă mulțumim pentru apel și vă urez o zi excelentă!" }
+      ]
+    },
+    {
+      "id": "third_party",
+      "label": "Terță parte — asigurare, legal, instituții",
+      "objective": "Primit detaliile și le trimiți echipei corespunzătoare",
+      "slots": ["organization", "contact_name", "contact_phone", "contact_email", "reason"],
+      "dialogue": [
+        { "step": "greet", "text": "Bună ziua! Sunt Sunai, recepționera virtuală a Spitalului Privat Sfânta Maria. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?" },
+        { "step": "organization", "text": "Mulțumesc. Am înțeles că sunăteți de la Asigurari UniMed. Vă rog, spuneți-mi numele dumneavoastră și funcția în companie." },
+        { "step": "contact", "text": "Mă numesc Popa Elena și sunt specialist de facturare." },
+        { "step": "phone", "text": "Care este numărul dumneavoastră de telefon?" },
+        { "step": "email", "text": "Care este adresa dumneavoastră de e-mail?" },
+        { "step": "reason", "text": "Care este subiectul apelului dumneavoastră?" },
+        { "step": "route", "text": "Mulțumesc. Vom trimite cererea dumneavoastră la echipa corespunzătoare și vă vom răspunde ulterior." }
+      ]
+    },
+    {
+      "id": "wrong_number",
+      "label": "Număr greșit",
+      "objective": "Închidere politică, fără încercări de calificare",
+      "slots": [],
+      "dialogue": [
+        { "step": "greet", "text": "Bună ziua! Sunt Sunai, recepționera virtuală a Spitalului Privat Sfânta Maria. Această conversație este transcrisă." },
+        { "step": "inform", "text": "Ați apelat la Spitalul Clinic Sunai. Dacă nu doriți să contactați spitalul, vă rugăm să verificați numărul. Vă rugăm să vă uitați de acest apel. O zi bună!" }
+      ]
+    },
+    {
+      "id": "general_caller",
+      "label": "Apelant aleatoriu — \"Ce poti face pentru mine?\"",
+      "objective": "Expliqueți capacitățile spitalului și recepționeraui virtuală",
+      "slots": [],
+      "dialogue": [
+        { "step": "greet", "text": "Bună ziua! Sunt Sunai, recepționera virtuală a Spitalului Privat Sfânta Maria. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?" },
+        { "step": "capabilities", "text": "Răspund 24/7, ajut cu programări de consultări în toate departamentele, dați informații despre servicii, medici și program, și orientez cazurile urgente spre Urgente 24/7. Cu ce vă pot ajuta concret?" },
+        { "step": "ask", "text": "Cu ce vă pot ajuta, în mod concret?" },
+        { "step": "route", "text": "În funcție de răspunsul dumneavoastră, va vă indrepta la serviciul corespunzator." },
+        { "step": "close", "text": "Mulțumesc pentru apel. O zi bună!" }
+      ]
+    },
+    {
+      "id": "food_delivery",
+      "label": "Livrare mâncare / curieri",
+      "objective": "Orientați spre recepție sau bucătărie",
+      "slots": ["company_name", "contact_name", "contact_phone", "reason"],
+      "dialogue": [
+        { "step": "greet", "text": "Bună ziua! Sunt Sunai, recepționera virtuală a Spitalului Privat Sfânta Maria. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?" },
+        { "step": "company", "text": "Mulțumesc. Am înțeles că sunăteți de la Pizza Express. Ce livrați și către care persoana de la spital?" },
+        { "step": "contact", "text": "Pentru pacientul Popescu Ion, camera 305." },
+        { "step": "phone", "text": "Care este numărul dumneavoastră de telefon?" },
+        { "step": "route", "text": "Vă voi indica la recepția spitalului sau la bucătărie, în funcție de comanda. Mulțumim și o zi bună!" }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Altfel",
+      "objective": "Primit detaliile și le trimiți echipei corespunzătoare",
+      "slots": ["contact_name", "contact_phone", "reason"],
+      "dialogue": [
+        { "step": "greet", "text": "Bună ziua! Sunt Sunai, recepționera virtuală a Spitalului Privat Sfânta Maria. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?" },
+        { "step": "listen", "text": "Spune-mi, va rog, ce aveți nevoie." },
+        { "step": "contact", "text": "Cum vă numiți, vă rog, și cum vă pot contacta ulterior?" },
+        { "step": "phone", "text": "Care este numărul dumneavoastră de telefon?" },
+        { "step": "route", "text": "Vom trimite cererea dumneavoastră la echipa corespunzătoare și vă vom răspunde ulterior." },
+        { "step": "close", "text": "Mulțumesc. Vom trimite cererea dumneavoastră la echipa corespunzătoare și vă vom răspunde ulterior. O zi bună!" }
+      ]
+    }
+  ],
+  "script_structure": {
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Identificarea tipului de apel",
+        "objective": "Determinați tipul apelantului pentru a-l indica corect",
+        "dialogue": [
+          "Sunai: \"Bună ziua! Sunt Sunai, recepționera virtuală a Spitalului Privat Sfânta Maria. Această conversație este transcrisă. Cu ce va pot ajuta astăzi?\""
+        ]
+      },
+      {
+        "id": "phase-2",
+        "title": "Rutarea spre cazul corespunzator",
+        "objective": "Alegeti call-type-ul potrivit și urmați scriptul respectiv",
+        "dialogue": [
+          "Sunai: (urmează scriptul call-type-ului detectat)"
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Colectarea și validarea datelor",
+        "objective": "Colectați informațiile necesare în orice ordine și confirmați cu pacientul",
+        "dialogue": [
+          "Sunai: (colectați numele, telefonul, emailul și confirmați cu pacientul)"
+        ]
+      },
+      {
+        "id": "phase-4",
+        "title": "Închidere și orientare",
+        "objective": "Duzați apelul la serviciul corect sau închideți politicos",
+        "dialogue": [
+          "Sunai: \"Mulțumesc pentru apel. O zi bună!\""
+        ]
+      }
+    ]
+  },
+  "intake_schema": "hospital-intake",
+  "slot_order": [
+    "patient_name",
+    "patient_phone",
+    "patient_email",
+    "patient_dob",
+    "patient_cnp_last4",
+    "department",
+    "doctor",
+    "appointment_date",
+    "appointment_time",
+    "reason",
+    "insurance_id",
+    "insurance_company",
+    "preauthorization_required",
+    "symptoms",
+    "current_medications",
+    "payment_method",
+    "services_added",
+    "estimated_total",
+    "arrival_instructions",
+    "documents_to_bring",
+    "delivery_method",
+    "result_password",
+    "result_values",
+    "pending_result_auto_notify",
+    "follow_up_offered",
+    "follow_up_declined"
+  ],
+  "call_type_slot_map": {
+    "patient_new": ["patient_name", "patient_phone", "patient_email", "patient_dob", "department", "doctor", "appointment_date", "appointment_time", "reason", "insurance_id", "insurance_company", "preauthorization_required", "symptoms", "current_medications", "payment_method", "services_added", "estimated_total", "arrival_instructions", "documents_to_bring"],
+    "patient_returning": ["patient_name", "patient_phone", "patient_dob", "patient_cnp_last4", "reason"],
+    "emergency_room": [],
+    "lab_results": ["patient_name", "patient_phone", "patient_dob", "patient_cnp_last4", "patient_email", "delivery_method", "result_password", "result_values", "pending_result_auto_notify", "follow_up_offered", "follow_up_declined"],
+    "supplier": ["company_name", "contact_name", "contact_phone", "contact_email", "products", "reason"],
+    "third_party": ["organization", "contact_name", "contact_phone", "contact_email", "reason"],
+    "wrong_number": [],
+    "general_caller": [],
+    "food_delivery": ["company_name", "contact_name", "contact_phone", "reason"],
+    "other": ["contact_name", "contact_phone", "reason"]
+  },
+  "urgent_keywords": [
+    "durere de piept",
+    "dificultate la respirare",
+    "sangere",
+    "infarct",
+    "avc",
+    "urgenta",
+    "emergenta",
+    "pierdere de cunintenta",
+    "ambulanta",
+    "urgente",
+    "febra peste 39",
+    "febra mare",
+    "apatie",
+    "varsaturi repetate",
+    "eruptii pe piele",
+    "dificultate de respiratie",
+    "somnolenta neobisnuit"
+  ],
+  "spelling_alphabet": {
+    "A": "Ana", "B": "Barbu", "C": "Constantin", "D": "Dumitru", "E": "Elena",
+    "F": "Filip", "G": "George", "H": "Horia", "I": "Ion", "J": "Jana",
+    "K": "Kilo", "L": "Lucia", "M": "Maria", "N": "Nicolae", "O": "Olga",
+    "P": "Petre", "R": "Radu", "S": "Sandu", "T": "Tudor", "U": "Ursula",
+    "V": "Vasile", "W": "Whisky", "X": "Xenia", "Y": "Yankee", "Z": "Zamfir"
+  },
+  "pronunciation_normalization": {
+    "arond": "@",
+    "at": "@",
+    "punct": ".",
+    "gimeil": "gmail",
+    "gmail": "gmail",
+    "iahU": "yahoo",
+    "yahou": "yahoo",
+    "yahoo": "yahoo",
+    "hotmai": "hotmail",
+    "outlook": "outlook",
+    "punct com": ".com",
+    "punct ro": ".ro",
+    "punct com ro": ".com.ro"
+  },
+  "direct_answer_first": true,
+  "max_sentences_per_response": 2,
+  "one_question_per_turn": true,
+  "register": "formal_dumneavoastra",
+  "language": "ro-RO",
+  "read_back_required": false,
+  "no_guessing_rule": "Never assume, guess, or invent caller data. Ask the caller to repeat if unclear."
+}

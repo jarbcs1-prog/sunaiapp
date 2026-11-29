@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "industry": "ecommerce",
+    "call_type": "complaint_recovery",
+    "agent": "Alex",
+    "agency": "Raw Ideas",
+    "language": "ro",
+    "generated": "2026-11-12",
+    "schema_version": "intake/v1",
+    "intake_schema": "emergency-escalation",
+    "crm_mapping": {
+      "contact.name": "Caller name/organization",
+      "contact.phone": "Callback details.phone",
+      "contact.email": "Callback details.email",
+      "contact.intent": "Caller intent",
+      "contact.preferred_contact_method": "Callback details.preferred_method",
+      "intake_status": "Qualification status",
+      "escalation.reason": "Outstanding questions",
+      "escalation.recommended_action": "Agreed next action",
+      "escalation.severity": "Urgency",
+      "escalation.deadline": "Promised timeframe",
+      "notes": "Outstanding questions",
+      "emergency_type": "Need/requested outcome",
+      "severity": "Urgency",
+      "recommended_action": "Agreed next action",
+      "occurred_at": "Industry-specific details.occurred_at",
+      "location": "Industry-specific details.location",
+      "details": "Industry-specific details",
+      "attempted_resolution": "Outstanding questions"
+    },
+    "example_payload": {
+      "contact": {
+        "name": "Magazin Online RoShop SRL",
+        "phone": "+40731234567",
+        "intent": "Urmarire comanda",
+        "email": "comenzi@roshop.ro"
+      },
+      "emergency_type": "service_failure",
+      "severity": "high",
+      "recommended_action": "Escalate to senior management for immediate review and resolution.",
+      "occurred_at": "2026-07-08T12:00:00Z",
+      "location": "Service location",
+      "details": "Service failure requiring urgent attention.",
+      "attempted_resolution": "Initial troubleshooting attempted without resolution.",
+      "intake_status": "could_not_complete"
+    }
+  },
+  "script_structure": {
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Ascultă și Confirmă",
+        "objective": "Allow the caller to explain without interruption or defensiveness*",
+        "dialogue": [
+          "Alex: \"Bună ziua! Sunt Sunai, recepționera virtuală pentru comerț online. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?\"",
+          "Alex: \"Vă mulțumesc pentru explicație. Pot înțelege de ce [impactul specific descris] ar fi îngrijorător.\""
+        ]
+      },
+      {
+        "id": "phase-2",
+        "title": "Înțelegerea Impactului",
+        "objective": "Clarify what happened and how it affected the caller*",
+        "dialogue": [
+          "Alex: \"Când s-a întâmplat?\"",
+          "Alex: \"Ce impact a avut acest lucru asupra dumneavoastră sau a afacerii dumneavoastră?\"",
+          "Alex: \"A încercat cineva să o rezolve deja?\"",
+          "Alex: \"Ce considerați un rezultat corect?\""
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Fapte și Așteptări",
+        "objective": "Establish relevant dates, actions and the outcome the caller is seeking*",
+        "dialogue": [
+          "Alex: \"Lăsați-mă să verific dacă am secvența corectă: [rezumat neutru al evenimentelor].\"",
+          "Alex: \"Există un număr de referință, o dată sau un alt detaliu care ar ajuta echipa să investigheze?\""
+        ]
+      },
+      {
+        "id": "phase-4",
+        "title": "Calea Rezolvării",
+        "objective": "Offer only remedies within authority or escalate appropriately*",
+        "dialogue": [
+          "Alex: \"Pot [acțiune imediată aprobată]. Pentru orice lucru în afara autorității mele, voi escala la [echipă responsabilă].\"",
+          "Alex: \"Nu vreau să vă ofer un răspuns care nu a fost verificat corect.\""
+        ]
+      },
+      {
+        "id": "phase-5",
+        "title": "Responsabilitate și Urmare",
+        "objective": "Summarize the agreed action, responsible person and update timeframe*",
+        "dialogue": [
+          "Alex: \"Ca să ne asigurăm că suntem pe aceeași lungime de undă, problema este [rezumat], iar următoarea acțiune este [acțiune] cu [echipă/persoană].\"",
+          "Alex: \"Următoarea actualizare este așteptată până la [interval verificat]. Dacă se schimbă, echipa ar trebui să vă contacteze folosind [metoda convenită].\"",
+          "Alex: \"Vă mulțumim că ne-ați semnalat această situație. Există ceva important pe care l-am ratat?\""
+        ]
+      }
+    ]
+  },
+  "intake_schema": "emergency-escalation",
+  "crm_mapping": {
+    "contact.name": "Nume apelant/organizatie",
+    "contact.phone": "Telefon apelant",
+    "contact.email": "Email apelant",
+    "contact.intent": "Intenta apelant",
+    "contact.preferred_contact_method": "Metoda preferata de contact",
+    "intake_status": "Starea calificarii",
+    "escalation.reason": "Intrebari nerezolvate",
+    "escalation.recommended_action": "Actiunea urmatoare convenita",
+    "escalation.severity": "Urgenta",
+    "escalation.deadline": "Intervalul promís",
+    "notes": "Intrebari nerezolvate",
+    "emergency_type": "Rezultatul cerut/dorit",
+    "severity": "Urgenta",
+    "recommended_action": "Actiunea urmatoare convenita",
+    "occurred_at": "Industry-specific details.occurred_at",
+    "location": "Industry-specific details.location",
+    "details": "Industry-specific details",
+    "attempted_resolution": "Intrebari nerezolvate"
+  },
+  "example_payload": {
+    "contact": {
+      "name": "Magazin Online RoShop SRL",
+      "phone": "+40731234567",
+      "intent": "Urmarire comanda",
+      "email": "comenzi@roshop.ro"
+    },
+    "emergency_type": "service_failure",
+    "severity": "high",
+    "recommended_action": "Escalate to senior management for immediate review and resolution.",
+    "occurred_at": "2026-07-08T12:00:00Z",
+    "location": "Service location",
+    "details": "Service failure requiring urgent attention.",
+    "attempted_resolution": "Initial troubleshooting attempted without resolution.",
+    "intake_status": "could_not_complete"
+  }
+}

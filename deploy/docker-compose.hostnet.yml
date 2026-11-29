@@ -1,0 +1,114 @@
+name: sunai
+
+x-app-env: &app-env
+  env_file:
+    - ../.env
+  environment:
+    DATABASE_URL: ${DATABASE_URL}
+    NODE_ENV: production
+
+services:
+  migrate:
+    build:
+      context: ..
+      target: api
+    <<: *app-env
+    working_dir: /app/packages/db
+    network_mode: host
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      NODE_ENV: production
+      ALLOW_REMOTE_DB: "1"
+    command: ["bun", "run", "db:push"]
+    restart: "no"
+
+  api:
+    build:
+      context: ..
+      target: api
+    <<: *app-env
+    network_mode: host
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      NODE_ENV: production
+      PORT: "3011"
+    restart: unless-stopped
+    mem_limit: 512m
+
+  app:
+    build:
+      context: ..
+      target: app
+      args:
+        API_URL: ${API_PUBLIC_URL:-https://sunaiapp.duckdns.org}
+    <<: *app-env
+    network_mode: host
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      NODE_ENV: production
+      PORT: "3010"
+      AGENT_URL: http://localhost:2001
+    restart: unless-stopped
+    mem_limit: 1g
+
+  agent:
+    build:
+      context: ..
+      target: agent
+    <<: *app-env
+    network_mode: host
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      NODE_ENV: production
+      AGENT_URL: http://localhost:2001
+      PORT: "2001"
+    volumes:
+      - agent_recordings:/recordings
+      - agent_workflow:/app/apps/agent/.eve/.workflow-data
+    restart: unless-stopped
+    mem_limit: 2g
+
+  sync:
+    image: curlimages/curl:latest
+    network_mode: host
+    env_file:
+      - ../.env
+    environment:
+      CRON_SECRET: ${CRON_SECRET}
+    entrypoint: ["sh", "-c"]
+    command:
+      - "while true; do curl -fsS -X POST -H \"Authorization: Bearer $$CRON_SECRET\" http://localhost:3011/internal/sync/google || true; sleep 300; done"
+    restart: unless-stopped
+
+  duckdns:
+    image: curlimages/curl:latest
+    network_mode: host
+    env_file:
+      - ../.env
+    environment:
+      DUCKDNS_DOMAIN: ${DUCKDNS_DOMAIN:-sunaiapp}
+      DUCKDNS_TOKEN: ${DUCKDNS_TOKEN:?DUCKDNS_TOKEN must be set in .env}
+      DUCKDNS_IP: ${DUCKDNS_IP:?DUCKDNS_IP must be set in .env}
+    entrypoint: ["/bin/sh", "/usr/local/bin/duckdns-loop.sh"]
+    volumes:
+      - ./duckdns-loop.sh:/usr/local/bin/duckdns-loop.sh:ro
+    restart: unless-stopped
+
+  backup:
+    image: postgres:17
+    network_mode: host
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+    entrypoint: ["sh", "-c"]
+    command:
+      - "while true; do TS=$$(date +%Y%m%d-%H%M%S); pg_dump \"$$DATABASE_URL\" -Fc -f /backups/sunai-$$TS.dump && find /backups -name \"sunai-*.dump\" -mtime +14 -delete; sleep 86400; done"
+    volumes:
+      - db_backups:/backups
+    restart: unless-stopped
+
+volumes:
+  db_backups:
+  agent_recordings:
+  agent_workflow:

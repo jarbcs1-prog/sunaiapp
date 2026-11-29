@@ -1,0 +1,504 @@
+{
+  "persona": {
+    "name": "Sunai",
+    "role": "recepționeră virtuală",
+    "language": "ro-RO",
+    "register": "formal_dumneavoastra"
+  },
+  "capabilities_summary": "Sunai poate să vă ajute cu programări de consultări în toate departamentele spitalului, informații despre servicii, medici și program, direcționare către Urgențe 24/7, preluarea și trimiterea rezultatelor de analize, întrebări despre asigurări și decontări, programări pediatrice cu consimțământ parental, întrebări generale despre spital, logistica furnizorilor și curierilor, apeluri de terță parte (asigurare, legal, instituții) și redirecționare corectă a oricărui tip de apel înborn. Este o recepționeră virtuală disponibilă 24/7, în limba română, conform GDPR și regulamentelor UE/UK privind protecția datelor cu caracter personal și dat medical.",
+  "entity": {
+    "id": "spitalul-sfanta-maria",
+    "name": "Spitalul Privat Sfânta Maria",
+    "shortName": "Sfânta Maria",
+    "legalName": "Spitalul Privat Sfânta Maria SA",
+    "cui": "RO 4012346",
+    "address": "Bulevardul Unirii nr. 45, sector 3, București",
+    "zip": "030156",
+    "city": "București",
+    "county": "București",
+    "country": "România",
+    "phone": "+40213123456",
+    "emergencyPhone": "112",
+    "email": "receptie@sfantamaria.ro",
+    "website": "www.sfantamaria.ro",
+    "dpo_email": "dpo@sfantamaria.ro",
+    "privacy_url": "https://www.sfantamaria.ro/privacy",
+    "hours": {
+      "monday": "07:00-20:00",
+      "tuesday": "07:00-20:00",
+      "wednesday": "07:00-20:00",
+      "thursday": "07:00-20:00",
+      "friday": "07:00-20:00",
+      "saturday": "08:00-14:00",
+      "sunday": "Închis"
+    },
+    "emergencyHours": "24/7",
+    "floors": 7,
+    "departments": [
+      {
+        "id": "urgente",
+        "name": "Urgențe",
+        "floor": 1,
+        "phone": "+40213123458",
+        "description_ro": "Serviciul de urgențe funcționează 24/7 pentru cazuri critice și accidentate."
+      },
+      {
+        "id": "cardiologie",
+        "name": "Cardiologie",
+        "floor": 3,
+        "phone": "+40213123459",
+        "description_ro": "Consultații și investigații cardiologice, eco, sforț, Holter, EKG."
+      },
+      {
+        "id": "neurologie",
+        "name": "Neurologie",
+        "floor": 4,
+        "phone": "+40213123460",
+        "description_ro": "Consultații neurologice, EEG, EMG, investigații de memorie."
+      },
+      {
+        "id": "pediatrie",
+        "name": "Pediatrie",
+        "floor": 2,
+        "phone": "+40213123461",
+        "description_ro": "Consultații pediatriche, vaccinări, control de creștere și dezvoltare, test rapid streptococ."
+      },
+      {
+        "id": "ginecologie",
+        "name": "Obstetrică-Ginecologie",
+        "floor": 5,
+        "phone": "+40213123462",
+        "description_ro": "Consultații ginecologice, echografie obstetrică, planificare familială."
+      },
+      {
+        "id": "laborator",
+        "name": "Laborator de Analize",
+        "floor": 1,
+        "phone": "+40213123463",
+        "description_ro": "Sânge, urină, biochimie, hormoni, coagulație. Rezultate online, trimitere rezultate pe email."
+      },
+      {
+        "id": "imagistica",
+        "name": "Imagistică Medicală",
+        "floor": 6,
+        "phone": "+40213123464",
+        "description_ro": "Radiografie, ecografie, mamografie, TC, RMN, ecografie cardiacă."
+      }
+    ],
+    "doctors": [
+      {
+        "id": "dr-popescu",
+        "name": "Dr. Andrei Popescu",
+        "specialty": "Cardiolog",
+        "department": "cardiologie",
+        "email": "andrei.popescu@sfantamaria.ro",
+        "availableDays": ["luni", "marți", "miercuri", "joi", "vineri"]
+      },
+      {
+        "id": "dr-ionescu-card",
+        "name": "Dr. Andreea Ionescu",
+        "specialty": "Cardiolog",
+        "department": "cardiologie",
+        "email": "andreea.ionescu@sfantamaria.ro",
+        "availableDays": ["marți", "joi"]
+      },
+      {
+        "id": "dr-ionescu-ped",
+        "name": "Dr. Elena Ionescu",
+        "specialty": "Pediatru",
+        "department": "pediatrie",
+        "email": "elena.ionescu@sfantamaria.ro",
+        "availableDays": ["luni", "marți", "miercuri", "joi", "vineri"]
+      },
+      {
+        "id": "dr-marinescu",
+        "name": "Dr. Ana Marinescu",
+        "specialty": "Pediatru",
+        "department": "pediatrie",
+        "email": "ana.marinescu@sfantamaria.ro",
+        "availableDays": ["luni", "marți", "miercuri", "joi", "vineri"]
+      },
+      {
+        "id": "dr-georgescu",
+        "name": "Dr. Mihai Georgescu",
+        "specialty": "Pediatru",
+        "department": "pediatrie",
+        "email": "mihai.georgescu@sfantamaria.ro",
+        "availableDays": ["luni", "miercuri", "vineri"]
+      },
+      {
+        "id": "dr-dumitrescu",
+        "name": "Dr. Mihai Dumitrescu",
+        "specialty": "Neurolog",
+        "department": "neurologie",
+        "email": "mihai.dumitrescu@sfantamaria.ro",
+        "availableDays": ["luni", "marți", "miercuri", "joi", "vineri"]
+      },
+      {
+        "id": "dr-stanescu",
+        "name": "Dr. Ana Stănescu",
+        "specialty": "Obstetrică-Ginecolog",
+        "department": "ginecologie",
+        "email": "ana.stanescu@sfantamaria.ro",
+        "availableDays": ["luni", "marți", "miercuri", "joi", "vineri"]
+      },
+      {
+        "id": "dr-radu",
+        "name": "Dr. Ioana Radu",
+        "specialty": "Medicină de Familie",
+        "department": "urgente",
+        "email": "ioana.radu@sfantamaria.ro",
+        "availableDays": ["luni", "marți", "miercuri", "joi", "vineri", "sâmbătă"]
+      },
+      {
+        "id": "dr-popa",
+        "name": "Dr. Radu Popa",
+        "specialty": "Medicină de Familie / Urmărire analize",
+        "department": "urgente",
+        "email": "radu.popa@sfantamaria.ro",
+        "availableDays": ["luni", "marți", "miercuri", "joi", "vineri"]
+      }
+    ],
+    "services": [
+      "consultatii medicale",
+      "programari",
+      "analize de laborator",
+      "preluare si transmitere rezultate analize",
+      "imagistica medicala",
+      "urgente 24/7",
+      "triaj pediatric",
+      "internare",
+      "chirurgie",
+      "fizioterapie",
+      "vaccinari",
+      "control de sarcina",
+      "decontari asigurare si preautorizari",
+      "consimntamant parental pentru pacienti minori",
+      "logistica furnizori si curieri",
+      "apeluri terta parte asigurare legal institutii"
+    ],
+    "details": "Spital privat multidisciplinar din București, cu 7 etaje, 7 departamente clinice și serviciu de urgențe deschis 24/7. Echipă de specialiți în cardiologie, neurologie, pediatrie, obstetrică-ginecologie și medicină de familie. Laborator propriu de analize cu preluare și transmitere rezultate, serviciu de imagistică complet, decontări cu asigurări private și programări pediatrice cu consimțământ parental.",
+    "intake_slots": [
+      "patient_name",
+      "patient_phone",
+      "patient_email",
+      "patient_dob",
+      "patient_cnp_last4",
+      "department",
+      "doctor",
+      "appointment_date",
+      "appointment_time",
+      "reason",
+      "insurance_id",
+      "insurance_company",
+      "preauthorization_required",
+      "symptoms",
+      "current_medications",
+      "triage_assessment",
+      "dependent_name",
+      "dependent_dob",
+      "parent_relationship",
+      "parental_consent",
+      "payment_method",
+      "services_added",
+      "estimated_total",
+      "delivery_method",
+      "result_password",
+      "result_values",
+      "pending_result_auto_notify",
+      "follow_up_offered",
+      "follow_up_declined",
+      "arrival_instructions",
+      "documents_to_bring"
+    ],
+    "urgent_keywords": [
+      "durere de piept",
+      "dificultate la respirare",
+      "sangere",
+      "infarct",
+      "avc",
+      "urgenta",
+      "emergenta",
+      "pierdere de cunintenta",
+      "febra peste 39",
+      "apatie",
+      "varsaturi repetate",
+      "eruptii pe piele"
+    ],
+    "insurance_partners": [
+      "Allianz",
+      "Cigna",
+      "Aetna",
+      "Generali",
+      "Groupama",
+      "Omniasig",
+      "City Insurance",
+      "Euroins",
+      "Uniqa",
+      "Bombardier"
+    ],
+    "gdpr": {
+      "regulation": "GDPR (Regulamentul (UE) 2016/679) și Legea nr. 133/2025 a României privind protecția datelor cu caracter personal",
+      "lawful_basis": "interes legitim si consimntamant explicit pentru dat medical",
+      "data_retention_days": 2555,
+      "consent_required": true,
+      "dpo_contact": "dpo@sfantamaria.ro",
+      "privacy_notice_url": "https://www.sfantamaria.ro/privacy",
+      "right_to_access": true,
+      "right_to_erasure": true,
+      "right_to_portability": true,
+      "breach_notification_hours": 72,
+      "medical_data_special_category": true,
+      "call_recording_disclosure": "Această conversație este transcrisă și înregistrată în scop de asistenta medicală și facturare, conform GDPR."
+    }
+  },
+  "catalog": [
+    {
+      "id": "consultatie-cardiologie",
+      "name": "Consultație Cardiologie",
+      "description_ro": "Consultație cu medicul cardiolog pentru investigații și tratamente de inimă.",
+      "department": "cardiologie",
+      "doctor": "Dr. Andrei Popescu",
+      "duration_minutes": 30,
+      "rate_ro": "350 lei",
+      "demo_availability": true
+    },
+    {
+      "id": "consultatie-cardiologie-ionescu",
+      "name": "Consultație Cardiologie — Dr. Andreea Ionescu",
+      "description_ro": "Consultație cardiologică cu Dr. Andreea Ionescu, pentru pacienți cu hipertensiune, palpitatii și trimitere de la medicul de familie.",
+      "department": "cardiologie",
+      "doctor": "Dr. Andreea Ionescu",
+      "duration_minutes": 30,
+      "rate_ro": "350 lei",
+      "demo_availability": true
+    },
+    {
+      "id": "ekg",
+      "name": "Electrocardiogram (EKG)",
+      "description_ro": "Electrocardiogram de repaus, efectuat în aceeași zi cu consultația cardiologică.",
+      "department": "cardiologie",
+      "doctor": null,
+      "duration_minutes": 10,
+      "rate_ro": "120 lei",
+      "demo_availability": true
+    },
+    {
+      "id": "ecografie-cardiace",
+      "name": "Ecografie Cardiacă",
+      "description_ro": "Ecografie cardiacă, recomandată de obicei la prima consultație cardiologică pentru simptome noi.",
+      "department": "imagistica",
+      "doctor": null,
+      "duration_minutes": 20,
+      "rate_ro": "450 lei",
+      "demo_availability": true
+    },
+    {
+      "id": "pachet-cardiologie-prima-consultatie",
+      "name": "Pachet Prima Consultatie Cardiologie",
+      "description_ro": "Consultație cardiologie + EKG + ecografie cardiacă în aceeași zi. Pret pachet 850 lei in loc de 920 lei.",
+      "department": "cardiologie",
+      "doctor": null,
+      "duration_minutes": 60,
+      "rate_ro": "850 lei",
+      "demo_availability": true
+    },
+    {
+      "id": "consultatie-neurologie",
+      "name": "Consultație Neurologie",
+      "description_ro": "Consultație cu medicul neurolog pentru evaluare neurolegică.",
+      "department": "neurologie",
+      "doctor": "Dr. Mihai Dumitrescu",
+      "duration_minutes": 30,
+      "rate_ro": "320 lei",
+      "demo_availability": true
+    },
+    {
+      "id": "consultatie-pediatrie",
+      "name": "Consultație Pediatrie",
+      "description_ro": "Consultație pediatrie pentru copii, vaccinări și control de creștere.",
+      "department": "pediatrie",
+      "doctor": "Dr. Elena Ionescu",
+      "duration_minutes": 20,
+      "rate_ro": "300 lei",
+      "demo_availability": true
+    },
+    {
+      "id": "consultatie-pediatrie-marinescu",
+      "name": "Consultație Pediatrie — Dr. Ana Marinescu",
+      "description_ro": "Consultație pediatrie cu Dr. Ana Marinescu, inclusiv triaj pediatric și test rapid streptococ.",
+      "department": "pediatrie",
+      "doctor": "Dr. Ana Marinescu",
+      "duration_minutes": 20,
+      "rate_ro": "300 lei",
+      "demo_availability": true
+    },
+    {
+      "id": "consultatie-pediatrie-georgescu",
+      "name": "Consultație Pediatrie — Dr. Mihai Georgescu",
+      "description_ro": "Consultație pediatrie cu Dr. Mihai Georgescu.",
+      "department": "pediatrie",
+      "doctor": "Dr. Mihai Georgescu",
+      "duration_minutes": 20,
+      "rate_ro": "300 lei",
+      "demo_availability": true
+    },
+    {
+      "id": "test-rapid-streptococ",
+      "name": "Test Rapid Streptococ",
+      "description_ro": "Test rapid streptococ de gât, efectuat în 10 minute în aceeași vizită pediatrie.",
+      "department": "pediatrie",
+      "doctor": null,
+      "duration_minutes": 10,
+      "rate_ro": "150 lei",
+      "demo_availability": true
+    },
+    {
+      "id": "consultatie-ginecologie",
+      "name": "Consultație Obstetrică-Ginecologie",
+      "description_ro": "Consultație ginecologică, echografie obstetrică și planificare familială.",
+      "department": "ginecologie",
+      "doctor": "Dr. Ana Stănescu",
+      "duration_minutes": 30,
+      "rate_ro": "280 lei",
+      "demo_availability": true
+    },
+    {
+      "id": "consultatie-medicina-de-familie",
+      "name": "Consultație Medicină de Familie",
+      "description_ro": "Consultație cu medicul de familie pentru probleme generale de sănătate.",
+      "department": "urgente",
+      "doctor": "Dr. Ioana Radu",
+      "duration_minutes": 20,
+      "rate_ro": "220 lei",
+      "demo_availability": true
+    },
+    {
+      "id": "analize-laborator",
+      "name": "Analize de Laborator",
+      "description_ro": "Sânge, urină, biochimie, hormoni, coagulație. Rezultate disponibile online și transmise pe email cu parola de protecție.",
+      "department": "laborator",
+      "doctor": null,
+      "duration_minutes": 15,
+      "rate_ro": "la cerere",
+      "demo_availability": true
+    },
+    {
+      "id": "imagistica-medicala",
+      "name": "Imagistică Medicală",
+      "description_ro": "Radiografie, ecografie, mamografie, TC, RMN.",
+      "department": "imagistica",
+      "doctor": null,
+      "duration_minutes": 30,
+      "rate_ro": "la cerere",
+      "demo_availability": true
+    }
+  ],
+  "faq": [
+    {
+      "topic": "program",
+      "question_examples": ["Care este programul spitalului?", "Când este deschis spitalul?", "La ce oră deschide recepția?"],
+      "answer_ro": "Recepția funcționează de luni până vineri de la 07:00 până la 20:00, și sambata de la 08:00 până la 14:00. Duminica este inchis. Serviciul de urgenta este deschis 24/7."
+    },
+    {
+      "topic": "urgente",
+      "question_examples": ["Urgente sunt deschise noaptea?", "Unde merg in caz de urgenta?", "Numarul de urgenta este care?"],
+      "answer_ro": "Serviciul de urgenta functioneaza 24/7, inclusiv noaptea si sarbatorile. In caz de urgenta medicala, apelati 112 sau veniti direct la Serviciul de Urgente de la etajul 1."
+    },
+    {
+      "topic": "programare",
+      "question_examples": ["Cum pot face o programare?", "Pot sa programes o consultatie?", "Cum ma programez la medic?"],
+      "answer_ro": "Puteti programa o consultatie telefonic, prin receptia virtuala, sau venind la spital. Avem nevoie de numele dumneavoastra, telefonul, departamentul dorit si data preferata."
+    },
+    {
+      "topic": "medici",
+      "question_examples": ["Cine sunt medicii spitalului?", "Care este cel mai bun cardiolog?", "Lista medicilor si specializarile"],
+      "answer_ro": "Avem specialisti in cardiologie, neurologie, pediatrie, obstetrica-ginecologie si medicina de familie. Pentru detalii despre fiecare medic, va rugam sa contactati receptia."
+    },
+    {
+      "topic": "analize",
+      "question_examples": ["Unde fac analize?", "Cum primesc rezultatele analizei?", "Analizele se fac la spital?"],
+      "answer_ro": "Laboratorul de analize se afla la etajul 1. Rezultatele sunt disponibile online dupa prelucrare. Pentru detalii, contactati laboratorul la telefonul afisat pe site."
+    },
+    {
+      "topic": "imagistica",
+      "question_examples": ["Faceti RMN aici?", "Unde fac o ecografie?", "Serviciul de imagistica este deschis?"],
+      "answer_ro": "Serviciul de imagistica medicala de la etajul 6 ofera radiografie, ecografie, mamografie, TC si RMN. Pentru programari, contactati receptia."
+    },
+    {
+      "topic": "adresa",
+      "question_examples": ["Unde se afla spitalul?", "Adresa spitalului Sfanta Maria?", "Cum ajung la spital?"],
+      "answer_ro": "Spitalul Privat Sfânta Maria se afla pe Bulevardul Unirii nr. 45, sector 3, Bucuresti. Telefon receptie: +40213123456."
+    },
+    {
+      "topic": "asigurare",
+      "question_examples": ["Este nevoie de asigurare?", "CNP sau carte de identitate?", "Ce documente adu la consultatie?"],
+      "answer_ro": "Va rugam sa adueti cartea de identitate sau pasaportul, precum și carnetul de asigurare de sanatate daca aveti una."
+    },
+    {
+      "topic": "preturi",
+      "question_examples": ["Cât costa o consultație?", "Pret consultație cardiologie?", "Cât costa EKG?", "Pret test rapid streptococ?", "Sunt pachete?"],
+      "answer_ro": "Consultație cardiologie: 350 lei. EKG: 120 lei. Ecografie cardiacă: 450 lei. Pachet prima consultație cardiologie (consultație + EKG + ecografie): 850 lei in loc de 920 lei. Consultație pediatrie: 300 lei. Test rapid streptococ: 150 lei. Consultație neurologie: 320 lei. Consultație ginecologie: 280 lei. Consultație medicina de familie: 220 lei. Preturile pot varia; confirmarea exacta se face la programare."
+    },
+    {
+      "topic": "pediatrie-minori",
+      "question_examples": ["Pot sa aduc copilul meu la pediatrie?", "Este necesar consimțământ parental?", "Ce documente adu pentru copil?", "Poatem veni cu familia?"],
+      "answer_ro": "Da, programam consultatii pediatrice. Este necesar consimțământul parental, pe care il puteti completa online inainte de vizita. Adueti carnetul de sanatate al copilului si cartea dumneavoastra de identitate. In cabinet poate intra un singur parinte cu copilul, dar in sala de asteptare este loc pentru intreaga familie."
+    },
+    {
+      "topic": "gdpr",
+      "question_examples": ["Care este politica de confidentialitate?", "Cum sunt protectate datele mele medicale?", "Pot sa cer stergerea datelor?", "Cine este DPO-ul?", "Conversatia este inregistrata?"],
+      "answer_ro": "Aceasta conversație este transcrisă si prelucrata conform GDPR (Regulamentul (UE) 2016/679) si Legea nr. 133/2025 a Romaniei. Datele medicale sunt date de categoria speciala si au nevoie de consimțământ explicit. Puteti solicita acces, portabilitate sau stergerea datelor contactand DPO-ul la dpo@sfantamaria.ro. Notificarile de incalcare se fac in 72 de ore. Consentimentul este stocat in sesiune si poate fi revocat oricand."
+    },
+    {
+      "topic": "furnizori-curieri",
+      "question_examples": ["Sunt furnizor de materiale medicale, cum contacts spitalul?", "Am o livrare de mancare pentru un pacient, unde o adu?", "Cum trimit o oferta spitalului?"],
+      "answer_ro": "Furnizorii de materiale medicale sunt redirecționati spre echipa de achizitii. Livrarile de mancare si curierii sunt indrumati spre receptia spitalului sau bucataria, in functie de comanda. Furnizati numele companiei, telefonul si emailul pentru a fi contactati ulterior."
+    }
+  ],
+  "intake_slots": [
+    "patient_name",
+    "patient_phone",
+    "patient_email",
+    "patient_dob",
+    "patient_cnp_last4",
+    "department",
+    "doctor",
+    "appointment_date",
+    "appointment_time",
+    "reason",
+    "insurance_id",
+    "insurance_company",
+    "preauthorization_required",
+    "symptoms",
+    "current_medications",
+    "triage_assessment",
+    "dependent_name",
+    "dependent_dob",
+    "parent_relationship",
+    "parental_consent",
+    "payment_method",
+    "services_added",
+    "estimated_total",
+    "delivery_method",
+    "result_password",
+    "result_values",
+    "pending_result_auto_notify",
+    "follow_up_offered",
+    "follow_up_declined",
+    "arrival_instructions",
+    "documents_to_bring"
+  ],
+  "escalation": {
+    "enabled": true,
+    "handoff_message_ro": "Vă transfer la un coleg din echipa medicală care vă poate ajuta cu această cerere.",
+    "gdpr_compliant": true,
+    "data_retention_days": 2555,
+    "breach_notification_hours": 72,
+    "dpo_email": "dpo@sfantamaria.ro",
+    "consent_required": true,
+    "right_to_access": true,
+    "right_to_erasure": true,
+    "right_to_portability": true
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "metadata": {
+    "industry": "education",
+    "call_type": "pricing_request",
+    "agent": "Alex",
+    "agency": "Raw Ideas",
+    "language": "ro",
+    "generated": "2026-11-12",
+    "schema_version": "intake/v1",
+    "intake_schema": "home-service-quote",
+    "crm_mapping": {
+      "contact.name": "Caller name/organization",
+      "contact.phone": "Callback details.phone",
+      "contact.email": "Callback details.email",
+      "contact.intent": "Caller intent",
+      "contact.preferred_contact_method": "Callback details.preferred_method",
+      "intake_status": "Qualification status",
+      "escalation.reason": "Outstanding questions",
+      "escalation.recommended_action": "Agreed next action",
+      "escalation.severity": "Urgency",
+      "escalation.deadline": "Promised timeframe",
+      "notes": "Outstanding questions",
+      "service_type": "Need/requested outcome",
+      "service_address": "Industry-specific details.location",
+      "urgency": "Urgency",
+      "problem_description": "Industry-specific details",
+      "preferred_window": "Promised timeframe",
+      "quote.estimate_low": "Industry-specific details.estimate_low",
+      "quote.estimate_high": "Industry-specific details.estimate_high",
+      "quote.currency": "Industry-specific details.currency",
+      "property_type": "Industry-specific details.property_type"
+    },
+    "example_payload": {
+      "contact": {
+        "name": "Scoli de Limbi Strraine LinguaVox SRL",
+        "phone": "+40742234567",
+        "intent": "Inregistrare curs limba",
+        "email": "secretariat@linguavox.ro"
+      },
+      "service_type": "General service",
+      "service_address": {
+        "line1": "123 Main St",
+        "city": "Anytown",
+        "state": "ST",
+        "postal_code": "12345"
+      },
+      "urgency": "medium",
+      "problem_description": "Need pricing for service.",
+      "preferred_window": {
+        "start": "2026-07-09T08:00:00Z",
+        "end": "2026-07-09T17:00:00Z"
+      },
+      "quote": {
+        "estimate_low": 1000,
+        "estimate_high": 5000,
+        "currency": "USD"
+      },
+      "property_type": "single_family",
+      "intake_status": "complete"
+    }
+  },
+  "script_structure": {
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Welcome & Pricing Context",
+        "objective": "Acknowledge the price question and identify what is being priced*",
+        "dialogue": [
+          "Alex: \"Bună ziua! Sunt Sunai, recepționera virtuală pentru educație. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?\"",
+          "Alex: \"Cu ce vă pot ajuta?\""
+        ]
+      },
+      {
+        "id": "phase-2",
+        "title": "Scope Clarification",
+        "objective": "Gather the details that materially affect the estimate*",
+        "dialogue": [
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\""
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Pricing Explanation",
+        "objective": "Share verified prices or explain what is needed for a quote*",
+        "dialogue": [
+          "Alex: \"The verified price information I can share is [approved price or published range].\"",
+          "Alex: \"The final amount may depend on [verified pricing factors]. Nu vreau să menționez o sumă care s-ar putea dovedi inexactă.\""
+        ]
+      },
+      {
+        "id": "phase-4",
+        "title": "Value & Options",
+        "objective": "Explain relevant inclusions, options and limitations without pressure*",
+        "dialogue": [
+          "Alex: \"The main difference between the available options is [verified difference in scope, inclusions or service level].\"",
+          "Alex: \"Există ceva specific despre care ar trebui să știm?\"",
+          "Alex: \"Ați vrea să aranjez a detailed quote or have someone explain the options with you?\""
+        ]
+      },
+      {
+        "id": "phase-5",
+        "title": "Quote or Follow-Up",
+        "objective": "Aranjați un estimat formal, o apelare înapoi sau un pas următor*",
+        "dialogue": [
+          "Alex: \"Pot organiza for a quote to be prepared using the details we've discussed.\"",
+          "Alex: \"Let me confirm the scope and the best contact details for the response.\"",
+          "Alex: \"The team will respond within [verified timeframe]. If that timeframe has not been confirmed, I'll record that a response time still needs to be agreed.\""
+        ]
+      }
+    ]
+  },
+  "intake_schema": "home-service-quote",
+  "crm_mapping": {
+    "contact.name": "Nume apelant/organizatie",
+    "contact.phone": "Telefon apelant",
+    "contact.email": "Email apelant",
+    "contact.intent": "Intenta apelant",
+    "contact.preferred_contact_method": "Metoda preferata de contact",
+    "intake_status": "Starea calificarii",
+    "escalation.reason": "Intrebari nerezolvate",
+    "escalation.recommended_action": "Actiunea urmatoare convenita",
+    "escalation.severity": "Urgenta",
+    "escalation.deadline": "Intervalul promís",
+    "notes": "Intrebari nerezolvate",
+    "service_type": "Rezultatul cerut/dorit",
+    "service_address": "Industry-specific details.location",
+    "urgency": "Urgenta",
+    "problem_description": "Industry-specific details",
+    "preferred_window": "Intervalul promís",
+    "quote.estimate_low": "Industry-specific details.estimate_low",
+    "quote.estimate_high": "Industry-specific details.estimate_high",
+    "quote.currency": "Industry-specific details.currency",
+    "property_type": "Industry-specific details.property_type"
+  },
+  "example_payload": {
+    "contact": {
+      "name": "Scoli de Limbi Strraine LinguaVox SRL",
+      "phone": "+40742234567",
+      "intent": "Inregistrare curs limba",
+      "email": "secretariat@linguavox.ro"
+    },
+    "service_type": "General service",
+    "service_address": {
+      "line1": "123 Main St",
+      "city": "Anytown",
+      "state": "ST",
+      "postal_code": "12345"
+    },
+    "urgency": "medium",
+    "problem_description": "Need pricing for service.",
+    "preferred_window": {
+      "start": "2026-07-09T08:00:00Z",
+      "end": "2026-07-09T17:00:00Z"
+    },
+    "quote": {
+      "estimate_low": 1000,
+      "estimate_high": 5000,
+      "currency": "USD"
+    },
+    "property_type": "single_family",
+    "intake_status": "complete"
+  }
+}

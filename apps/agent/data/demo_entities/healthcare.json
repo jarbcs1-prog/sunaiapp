@@ -1,0 +1,18 @@
+{
+  "name": "Cabinet Medical Sanitas SRL",
+  "shortName": "Sanitas",
+  "address": "Strada Plantelor nr. 30, etaj 1, sector 3, Bucuresti",
+  "phone": "+40764234567",
+  "email": "programare@sanitas.ro",
+  "website": "www.sanitas.ro",
+  "floors": 2,
+  "rooms": 6,
+  "services": [
+    "consultatii medicale",
+    "analize",
+    "imagistică",
+    "reabilitare",
+    "vaccinare"
+  ],
+  "details": "Cabinet medical cu 6 de cabinete de consultație pe 2 etaje, servicii de medicina de familie, analize de laborator si imagistica."
+}

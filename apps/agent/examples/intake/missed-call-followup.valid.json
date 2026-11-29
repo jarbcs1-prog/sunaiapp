@@ -1,0 +1,15 @@
+{
+  "contact": {
+    "phone": "+15555550174",
+    "intent": "Returned a missed call about a roof leak"
+  },
+  "call_meta": {
+    "received_at": "2026-07-03T21:14:00Z",
+    "direction": "inbound",
+    "answered": false
+  },
+  "reason_for_call": "Caller left a voicemail asking for a callback about a leaking roof.",
+  "voicemail_transcript": "Hi, this is about my roof, there's water coming in. Please call me back tomorrow.",
+  "urgency": "medium",
+  "intake_status": "needs_followup"
+}

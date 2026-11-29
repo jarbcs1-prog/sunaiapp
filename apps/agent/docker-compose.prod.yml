@@ -1,0 +1,35 @@
+# Sunai Hospital Inbound Concierge — Production stack (AWS ECS / Cloud Compose compatible)
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  concierge:
+    image: ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/sunai-hospital-concierge:latest
+    ports:
+      - "3000:3000"
+    env_file:
+      - ../../.env
+    environment:
+      - NODE_ENV=production
+      - LOG_LEVEL=info
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 10
+    healthcheck:
+      test: ["CMD", "bun", "run", "validate:intake"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  concierge_data:

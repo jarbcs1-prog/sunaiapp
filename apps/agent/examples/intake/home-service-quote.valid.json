@@ -1,0 +1,27 @@
+{
+  "contact": {
+    "name": "Marcus Lee",
+    "phone": "+15555550199",
+    "intent": "Quote to replace a leaking water heater"
+  },
+  "service_type": "water heater replacement",
+  "service_address": {
+    "line1": "412 Birchwood Ave",
+    "city": "Madison",
+    "state": "WI",
+    "postal_code": "53703"
+  },
+  "urgency": "medium",
+  "problem_description": "40-gallon tank is leaking from the base, no hot water since this morning.",
+  "preferred_window": {
+    "start": "2026-07-09T08:00:00Z",
+    "end": "2026-07-09T17:00:00Z"
+  },
+  "quote": {
+    "estimate_low": 1200,
+    "estimate_high": 1800,
+    "currency": "USD"
+  },
+  "property_type": "single_family",
+  "intake_status": "complete"
+}

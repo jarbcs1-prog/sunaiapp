@@ -1,0 +1,153 @@
+{
+  "metadata": {
+    "industry": "hospitality",
+    "call_type": "appointment_booking",
+    "agent": "Alex",
+    "agency": "Raw Ideas",
+    "language": "ro",
+    "generated": "2026-11-12",
+    "schema_version": "intake/v1",
+    "intake_schema": "appointment-request",
+    "crm_mapping": {
+      "contact.name": "Nume apelant/organizatie",
+      "contact.phone": "Telefon apelant",
+      "contact.email": "Email apelant",
+      "contact.intent": "Intenta apelant",
+      "contact.preferred_contact_method": "Metoda preferata de contact",
+      "intake_status": "Starea calificarii",
+      "escalation.reason": "Intrebari nerezolvate",
+      "escalation.recommended_action": "Actiunea urmatoare convenita",
+      "escalation.severity": "Urgenta",
+      "escalation.deadline": "Intervalul promís",
+      "notes": "Intrebari nerezolvate",
+      "action": "Rezultatul cerut/dorit",
+      "requested_slot": "Intervalul promís",
+      "service": "Serviciul solicitat",
+      "attendee.name": "Numele participanta",
+      "attendee.email": "Emailul participanta",
+      "alternate_slots": "Sloturi alternative"
+    },
+    "example_payload": {
+      "contact": {
+        "name": "Hotel Cișmigiu SRL",
+        "phone": "+40786234567",
+        "intent": "Rezervare camera",
+        "email": "receptie@cismigiu.ro"
+      },
+      "action": "book",
+      "requested_slot": {
+        "date": "2026-07-14",
+        "time": "08:00",
+        "duration_minutes": 180,
+        "timezone": "Europe/Bucharest"
+      },
+      "service": "Cazare si mic dejun",
+      "attendee": {
+        "name": "Hotel Cișmigiu SRL",
+        "email": "receptie@cismigiu.ro"
+      },
+      "alternate_slots": [],
+      "intake_status": "complete"
+    }
+  },
+  "script_structure": {
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Bine ați venit și Intenția de Programare",
+        "objective": "Identificați programarea sau serviciul de care are nevoie apelantul*",
+        "dialogue": [
+          {
+            "text": "Această conversație este înregistrată și transcrisă pentru calitate și instruire.",
+            "listenMs": 6000,
+            "expectReply": false
+          },
+          {
+            "text": "Bună ziua! Sunt Sunai, recepționera virtuală pentru ospitalitate. Cu ce vă pot ajuta astăzi?",
+            "listenMs": 8000,
+            "expectReply": true
+          },
+          {
+            "text": "Doriți o rezervare de cameră sau informații despre serviciile noastre?",
+            "listenMs": 7000,
+            "expectReply": true
+          }
+        ]
+      },
+      {
+        "id": "phase-2",
+        "title": "Cerințele Programării",
+        "objective": "Colectează doar informațiile necesare pentru a selecta programarea corectă*",
+        "dialogue": [
+          {
+            "text": "Vrei să îmi spui ce fel de cameră căutați? Câte persoane și ce fel de cameră doriți?",
+            "listenMs": 7000,
+            "expectReply": true
+          },
+          {
+            "text": "Poți să îmi spui numele și detaliile de contact pentru rezervare?",
+            "listenMs": 7000,
+            "expectReply": true
+          }
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Disponibilitate și Opțiuni",
+        "objective": "Oferiți sloturi disponibile verificate sau explicați procesul de rezervare*",
+        "dialogue": [
+          {
+            "text": "Vă voi verifica disponibilitatea. Am două opțiuni: Camera 105 la etajul 1, cu vedere la parc, sau Camera 214 la etajul 2, cu pat dublu. Care vă place mai mult?",
+            "listenMs": 8000,
+            "expectReply": true
+          }
+        ]
+      },
+      {
+        "id": "phase-4",
+        "title": "Confirmarea Programării",
+        "objective": "Repetați detaliile și verificați dacă sunt corecte*",
+        "dialogue": [
+          {
+            "text": "Permiteți-mi să repet: rezervare camera, data și ora aleasă, sub numele dumneavoastră. Este totul corect?",
+            "listenMs": 7000,
+            "expectReply": true
+          },
+          {
+            "text": "Rezervarea dvs. este confirmată. Veți primi confirmarea pe email.",
+            "listenMs": 6000,
+            "expectReply": false
+          }
+        ]
+      },
+      {
+        "id": "phase-5",
+        "title": "Pregătire și Închidere",
+        "objective": "Explicați ce trebuie să aduceți, să așteptați sau să faceți înainte de programare*",
+        "dialogue": [
+          {
+            "text": "Înainte de venirea la hotel, țineți minte să aduceți o carte de identitate sau pașaport la recepție.",
+            "listenMs": 6000,
+            "expectReply": false
+          },
+          {
+            "text": "Dacă aveți nevoie să modificați sau anulați rezervarea, contactați-ne oricând.",
+            "listenMs": 6000,
+            "expectReply": false
+          },
+          {
+            "text": "Mulțumesc că ați apelat la Sunai. O zi bună!",
+            "listenMs": 6000,
+            "expectReply": false
+          }
+        ]
+      }
+    ],
+    "general_inquiry": {
+      "what_we_do": "Sunt Sunai, recepționeră virtuală pentru ospitalitate. Pot să vă ajut cu: rezervări de camere, informații despre serviciile hotelului, disponibilitate și tarife, modificări sau anulări de rezervări, și alte întrebări despre cazare.",
+      "services": "Oferim: cazare în camere cu diverse tipuri (cu vedere la parc, cu pat dublu, etc.), mic dejun inclus, recepție 24/7, serviciu de cameră, și asistență pentru orice întrebare despre cazare.",
+      "booking_process": "Pentru a face o rezervare, îmi spuneți care este camera dorită, câte persoane sunteți și ce date vă interesează. Vă voi verifica disponibilitatea și vă voi înregistra rezervarea.",
+      "contact_info": "Pentru orice întrebare sau asistență, puteți ne contacta oricând. Sunt aici pentru a vă ajuta."
+    }
+  }
+}

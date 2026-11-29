@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaicalls.github.io/intake-schemas/intake/v1/missed-call-followup.schema.json",
+  "title": "Missed Call Followup",
+  "description": "A structured record of a missed, abandoned, or after-hours call — the 'we couldn't answer, but here is what we know' outcome. `contact` may be phone-only. Escalate when the voicemail or context signals urgency or names a deadline.",
+  "type": "object",
+  "properties": {
+    "contact": { "$ref": "contact-core.schema.json" },
+    "call_meta": {
+      "type": "object",
+      "description": "Facts about the missed call itself.",
+      "properties": {
+        "received_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the call came in (ISO 8601 date-time)."
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["inbound"],
+          "description": "Missed-call followups describe inbound calls."
+        },
+        "answered": {
+          "type": "boolean",
+          "const": false,
+          "description": "Always false for a missed-call record."
+        }
+      },
+      "required": ["received_at", "direction", "answered"],
+      "additionalProperties": false
+    },
+    "intake_status": { "$ref": "contact-core.schema.json#/$defs/intake_status" },
+    "reason_for_call": {
+      "type": "string",
+      "description": "Best-known reason the caller reached out."
+    },
+    "voicemail_transcript": {
+      "type": "string",
+      "description": "Transcript of any voicemail left."
+    },
+    "urgency": { "$ref": "contact-core.schema.json#/$defs/urgency" },
+    "callback_window": { "$ref": "contact-core.schema.json#/$defs/time_range" },
+    "escalation": { "$ref": "contact-core.schema.json#/$defs/escalation" }
+  },
+  "required": ["contact", "call_meta", "intake_status"],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "contact": {
+        "phone": "+15555550174",
+        "intent": "Returned a missed call about a roof leak"
+      },
+      "call_meta": {
+        "received_at": "2026-07-03T21:14:00Z",
+        "direction": "inbound",
+        "answered": false
+      },
+      "reason_for_call": "Caller left a voicemail asking for a callback about a leaking roof.",
+      "voicemail_transcript": "Hi, this is about my roof, there's water coming in. Please call me back tomorrow.",
+      "urgency": "medium",
+      "intake_status": "needs_followup"
+    }
+  ]
+}

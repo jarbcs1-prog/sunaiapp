@@ -1,0 +1,18 @@
+{
+  "name": "Servicii Casa RapidRepar SRL",
+  "shortName": "RapidRepar",
+  "address": "Strada Industriilor nr. 78, etajul parter, sector 6, Bucuresti",
+  "phone": "+40775234567",
+  "email": "contact@rapidrepar.ro",
+  "website": "www.rapidrepar.ro",
+  "floors": 1,
+  "rooms": 4,
+  "services": [
+    "instalatii incalzire",
+    "reparatii electrocasnice",
+    "servicii electrician",
+    "servicii instaltator",
+    "menanta"
+  ],
+  "details": "Servicii de intretinere si reparatii pentru case si apartamente, echipa de 4 specialisti, interventii rapide in tot Bucurestiul."
+}

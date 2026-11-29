@@ -1,0 +1,57 @@
+{
+  "family": "sunai-hospital-concierge",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "${ECS_EXECUTION_ROLE_ARN}",
+  "taskRoleArn": "${ECS_TASK_ROLE_ARN}",
+  "containerDefinitions": [
+    {
+      "name": "concierge",
+      "image": "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/sunai-hospital-concierge:latest",
+      "portMappings": [
+        {
+          "containerPort": 3000,
+          "hostPort": 3000,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true,
+      "environment": [
+        { "name": "NODE_ENV", "value": "production" },
+        { "name": "LOG_LEVEL", "value": "info" }
+      ],
+      "secrets": [],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/sunai-hospital-concierge",
+          "awslogs-region": "${AWS_REGION}",
+          "awslogs-stream-prefix": "concierge"
+        }
+      },
+      "healthCheck": {
+        "command": ["CMD-SHELL", "bun run validate:intake || exit 1"],
+        "interval": 30,
+        "timeout": 10,
+        "retries": 3,
+        "startPeriod": 15
+      },
+      "linuxParameters": {
+        "sharedMemorySize": 64,
+        "tmpfs": [
+          {
+            "containerPath": "/tmp",
+            "size": 64,
+            "mountOptions": ["rw", "noexec", "nosuid"]
+          }
+        ]
+      }
+    }
+  ],
+  "runtimePlatform": {
+    "cpuArchitecture": "ARM64",
+    "operatingSystemFamily": "LINUX"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Agentie Imobiliare CityHome SRL",
+  "shortName": "CityHome",
+  "address": "Strada Aviatorilor nr. 33, etaj 4, sector 1, Bucuresti",
+  "phone": "+40732234568",
+  "email": "contact@cityhome.ro",
+  "website": "www.cityhome.ro",
+  "floors": 4,
+  "rooms": 10,
+  "services": [
+    "vanzare apartamente",
+    "inchiriere",
+    "administrare imobile",
+    "evaluare",
+    "credit imobiliar"
+  ],
+  "details": "Agentie imobiliare cu 10 de birouri pe 4 etaje, vanzare si inchiriere apartamente si case in Bucuresti si judetul Ilfov.",
+  "propertyDetails": [
+    "Apartament 3 camere, sector 1, 85 mp, etajul 2",
+    "Apartament 2 camere, sector 3, 60 mp, parter",
+    "Villa 4 camere, Pipera, 150 mp, curte",
+    "Studio, sector 2, 35 mp, mobilat"
+  ]
+}

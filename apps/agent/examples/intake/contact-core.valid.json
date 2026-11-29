@@ -1,0 +1,9 @@
+{
+  "name": "Jordan Rivera",
+  "first_name": "Jordan",
+  "last_name": "Rivera",
+  "email": "jordan.rivera@example.com",
+  "phone": "+15555550182",
+  "intent": "Wants to book a furnace tune-up",
+  "preferred_contact_method": "phone"
+}

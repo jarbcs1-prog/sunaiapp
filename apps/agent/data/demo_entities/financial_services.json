@@ -1,0 +1,18 @@
+{
+  "name": "Banca Privat Invest SA",
+  "shortName": "Privat Invest",
+  "address": "Piața Constitutiei nr. 1, etaj 12, sector 3, Bucuresti",
+  "phone": "+40753234567",
+  "email": "contact@privatinvest.ro",
+  "website": "www.privatinvest.ro",
+  "floors": 15,
+  "rooms": 25,
+  "services": [
+    "conturi curente",
+    "imprumuturi",
+    "ipoteci",
+    "asigurari",
+    "investitii"
+  ],
+  "details": "Banca privata cu 25 de birouri pe 15 etaje, servicii financiare pentru persoane fizice si juridice, inclusiv imprumuturi si ipoteci."
+}

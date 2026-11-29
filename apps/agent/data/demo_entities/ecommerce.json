@@ -1,0 +1,18 @@
+{
+  "name": "Magazin Online RoShop SRL",
+  "shortName": "RoShop",
+  "address": "Strada Dorobantilor nr. 45, etaj 2, sector 1, Bucuresti",
+  "phone": "+40731234567",
+  "email": "comenzi@roshop.ro",
+  "website": "www.roshop.ro",
+  "floors": 3,
+  "rooms": 8,
+  "services": [
+    "vanzare online",
+    "livrare rapida",
+    "retururi",
+    "garantie",
+    "asistenta clienti"
+  ],
+  "details": "Magazin online cu livrare la tara intreaga, specializat in electronice si electrocasnice, cu 8 de birouri de operatiuni pe 3 etaje."
+}

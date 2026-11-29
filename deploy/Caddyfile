@@ -1,0 +1,51 @@
+http://{$DOMAIN:demo.example.com} {
+	encode gzip
+
+	# tRPC + Better Auth (API). Single-origin: /api/* goes to the API service,
+	# so the browser calls the same host it is served from.
+	handle /api/* {
+		reverse_proxy api:3001
+	}
+
+	# Health probe for the API (used by deploy checks).
+	handle /health {
+		reverse_proxy api:3001
+	}
+
+	# Public inbound ingress (lead form, CSAT, booking).
+	handle /inbound/* {
+		reverse_proxy api:3001
+	}
+
+	# Inbound Telegram webhook for the agent (register the public URL with
+	# Telegram; the agent enforces its own secret).
+	handle /internal/telegram/webhook {
+		reverse_proxy agent:2000
+	}
+
+	handle /internal/voice/events {
+		reverse_proxy agent:2000
+	}
+
+	handle /internal/voice/utterance {
+		reverse_proxy agent:2000
+	}
+
+	handle /internal/pitches/import {
+		reverse_proxy agent:2000
+	}
+
+	# Everything else is the Next.js app (which proxies /eve/* to the agent).
+	handle {
+		reverse_proxy app:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	log {
+		output file /data/access.log
+	}
+}

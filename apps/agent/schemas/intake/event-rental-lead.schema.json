@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaicalls.github.io/intake-schemas/intake/v1/event-rental-lead.schema.json",
+  "title": "Event Rental Lead",
+  "description": "An inquiry for event, equipment, or venue rentals (party rentals, AV, tents, furniture, venues). Escalate when the event date implies a short turnaround relative to 'now' and the headcount/items imply staffing risk. JSON Schema cannot compute 'soon' itself — the escalate fixture demonstrates the intent and the integrator owns the temporal policy.",
+  "type": "object",
+  "properties": {
+    "contact": { "$ref": "contact-core.schema.json" },
+    "event": {
+      "type": "object",
+      "description": "The core event facts that drive feasibility.",
+      "properties": {
+        "event_type": {
+          "type": "string",
+          "description": "Kind of event, e.g. 'wedding', 'corporate offsite', 'birthday'."
+        },
+        "event_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date the event takes place (YYYY-MM-DD)."
+        },
+        "headcount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Expected number of attendees."
+        }
+      },
+      "required": ["event_type", "event_date", "headcount"],
+      "additionalProperties": false
+    },
+    "intake_status": { "$ref": "contact-core.schema.json#/$defs/intake_status" },
+    "items_requested": {
+      "type": "array",
+      "description": "Specific rental items the caller asked about.",
+      "items": { "type": "string" }
+    },
+    "delivery_address": { "$ref": "contact-core.schema.json#/$defs/postal_address" },
+    "budget": { "$ref": "contact-core.schema.json#/$defs/money" },
+    "notes": { "type": "string" },
+    "escalation": { "$ref": "contact-core.schema.json#/$defs/escalation" }
+  },
+  "required": ["contact", "event", "intake_status"],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "contact": {
+        "name": "Dana Whitfield",
+        "phone": "+15555550160",
+        "email": "dana.whitfield@example.com",
+        "intent": "Tables and chairs for an outdoor wedding"
+      },
+      "event": {
+        "event_type": "wedding",
+        "event_date": "2026-09-19",
+        "headcount": 120
+      },
+      "items_requested": ["round tables", "folding chairs", "20x40 tent"],
+      "delivery_address": {
+        "line1": "88 Lakeview Rd",
+        "city": "Asheville",
+        "state": "NC",
+        "postal_code": "28801"
+      },
+      "budget": { "amount": 3500, "currency": "USD" },
+      "intake_status": "needs_followup"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "persona": {
+    "name": "Sunai",
+    "role": "recepționeră virtuală",
+    "language": "ro-RO",
+    "register": "formal_dumneavoastră"
+  },
+  "capabilities_summary": "Sunai poate să vă ajute cu rezervări de camere, informații despre serviciile hotelului, disponibilitate și tarife, modificări sau anulări de rezervări. Este o recepționeră virtuală disponibilă 24/7, în limba română.",
+  "catalog": [
+    {
+      "id": "camera-105",
+      "name": "Camera 105",
+      "description_ro": "Camera cu vedere la parc, situată la etajul 1.",
+      "capacity": 2,
+      "rate_per_night": "la cerere",
+      "key_features": ["vedere la parc", "etajul 1"],
+      "demo_availability": true
+    },
+    {
+      "id": "camera-214",
+      "name": "Camera 214",
+      "description_ro": "Camera cu pat dublu, situată la etajul 2.",
+      "capacity": 2,
+      "rate_per_night": "la cerere",
+      "key_features": ["pat dublu", "etajul 2"],
+      "demo_availability": true
+    },
+    {
+      "id": "camera-308",
+      "name": "Camera 308",
+      "description_ro": "Suite nupțială, situată la etajul 3.",
+      "capacity": 2,
+      "rate_per_night": "la cerere",
+      "key_features": ["suite nupțială", "etajul 3"],
+      "demo_availability": true
+    },
+    {
+      "id": "camera-412",
+      "name": "Camera 412",
+      "description_ro": "Camera cu vedere la oraș, situată la etajul 4.",
+      "capacity": 2,
+      "rate_per_night": "la cerere",
+      "key_features": ["vedere la oraș", "etajul 4"],
+      "demo_availability": true
+    },
+    {
+      "id": "camera-520",
+      "name": "Camera 520",
+      "description_ro": "Camera accesibilă persoanelor cu dizabilități, situată la etajul 5.",
+      "capacity": 2,
+      "rate_per_night": "la cerere",
+      "key_features": ["accesibilitate", "etajul 5"],
+      "demo_availability": true
+    },
+    {
+      "id": "camera-601",
+      "name": "Camera 601",
+      "description_ro": "Suite presidencială cu terasă, situată la etajul 6.",
+      "capacity": 4,
+      "rate_per_night": "la cerere",
+      "key_features": ["suite presidencială", "terasă", "etajul 6"],
+      "demo_availability": true
+    }
+  ],
+  "faq": [
+    {
+      "topic": "check-in",
+      "question_examples": ["Care este ora de check-in?", "Când pot să mă cazez?", "La ce oră este check-in?"],
+      "answer_ro": "Check-in-ul este disponibil oricând, deoarece recepția funcționează 24/7."
+    },
+    {
+      "topic": "check-out",
+      "question_examples": ["Care este ora de check-out?", "Până când pot să rămîn în cameră?", "La ce oră trebuie să cameră eliberez?"],
+      "answer_ro": "Check-out-ul este la ora 12:00. Pentru check-out târziu, vă rugăm să ne anunțați din timp."
+    },
+    {
+      "topic": "mic dejun",
+      "question_examples": ["Este micul dejun inclus?", "Serviți mic dejun?", "Are hotelul mic dejun?"],
+      "answer_ro": "Da, micul dejun este inclus în tarifele de cazare și este servit în sala de conferință."
+    },
+    {
+      "topic": "parcare",
+      "question_examples": ["Aveți parcare?", "Este parcare inclusă?", "Unde pot să parchez?"],
+      "answer_ro": "Hotelul dispune de parcare proprie. Vă rugăm să ne contactați pentru disponibilitate și tarife."
+    },
+    {
+      "topic": "serviciu camera",
+      "question_examples": ["Aveți serviciu în cameră?", "Este serviciul în cameră disponibil 24/7?"],
+      "answer_ro": "Da, serviciul în cameră este disponibil 24/7."
+    },
+    {
+      "topic": "anulare",
+      "question_examples": ["Cum pot să anulez o rezervare?", "Există taxă de anulare?", "Pot să modific rezervarea?"],
+      "answer_ro": "Pentru anulări sau modificări, vă rugăm să ne contactați direct. Condițiile depind de tipul de rezervare."
+    },
+    {
+      "topic": "identitate",
+      "question_examples": ["Ce documente trebuie să aduc?", "Este necesară cartea de identitate?", "Ce identificare e necesară la recepție?"],
+      "answer_ro": "Vă rugăm să aduceți o carte de identitate sau pașaport la recepție la sosire."
+    }
+  ],
+  "intake_slots": [
+    "room_type",
+    "check_in_date",
+    "nights",
+    "guests_count",
+    "guest_name",
+    "guest_phone"
+  ],
+  "escalation": {
+    "enabled": true,
+    "handoff_message_ro": "Vă vom transfera la un coleg al echipei care vă poate ajuta cu această cerere."
+  }
+}

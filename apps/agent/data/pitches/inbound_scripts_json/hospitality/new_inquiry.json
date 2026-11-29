@@ -1,0 +1,170 @@
+{
+  "metadata": {
+    "industry": "hospitality",
+    "call_type": "new_inquiry",
+    "agent": "Alex",
+    "agency": "Raw Ideas",
+    "language": "ro",
+    "generated": "2026-11-12",
+    "schema_version": "intake/v1",
+    "intake_schema": "crm-handoff",
+    "crm_mapping": {
+      "contact.name": "Caller name/organization",
+      "contact.phone": "Callback details.phone",
+      "contact.email": "Callback details.email",
+      "contact.intent": "Caller intent",
+      "contact.preferred_contact_method": "Callback details.preferred_method",
+      "intake_status": "Qualification status",
+      "escalation.reason": "Outstanding questions",
+      "escalation.recommended_action": "Agreed next action",
+      "escalation.severity": "Urgency",
+      "escalation.deadline": "Promised timeframe",
+      "notes": "Outstanding questions",
+      "intake": "Primary and secondary intent",
+      "lead_status": "Qualification status",
+      "source": "Industry-specific details.source"
+    },
+    "example_payload": {
+      "contact": {
+        "name": "Hotel Cișmigiu SRL",
+        "phone": "+40786234567",
+        "intent": "Rezervare camera",
+        "preferred_contact_method": "phone",
+        "email": "receptie@cismigiu.ro"
+      },
+      "intake": {
+        "contact": {
+          "name": "Hotel Cișmigiu SRL",
+          "phone": "+40786234567",
+          "intent": "Rezervare camera"
+        },
+        "action": "book",
+        "requested_slot": {
+          "date": "2026-07-15",
+          "time": "10:00",
+          "duration_minutes": 30,
+          "timezone": "Europe/Bucharest"
+        },
+        "service": "Cazare si mic dejun",
+        "intake_status": "needs_followup"
+      },
+      "lead_status": "new",
+      "source": "inbound_call",
+      "notes": [
+        {
+          "title": "Rezumat apel",
+          "body": "Are nevoie de urmărire pentru a determina cerințele specifice.",
+          "created_at": "2026-07-08T15:02:00Z"
+        }
+      ],
+      "intake_status": "needs_followup"
+    }
+  },
+  "script_structure": {
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Bună ziua și Intenția Apelantului",
+        "objective": "Fă ca apelantul să se simtă recunoscut; identifică motivul apelului*",
+        "dialogue": [
+          "Alex: \"Bună ziua! Sunt Sunai, recepționera virtuală. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?\"",
+          "Alex: \"Desigur. Doar ca să mă asigur că vă îndrum corect, ne contactați în legătură cu motivul apelului?\""
+        ]
+      },
+      {
+        "id": "phase-2",
+        "title": "Descoperirea Nevoilor",
+        "objective": "Înțelege situația apelantului, rezultatul dorit și constrângerile relevante*",
+        "dialogue": [
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Cum ai descrie acel rezultat pozitiv pe care ai vrea să îl vezi în urma acestui apel?\""
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Informații și Ghidare",
+        "objective": "Oferă un răspuns util și precis fără a suprapune sau prea mult promisiuni*",
+        "dialogue": [
+          "Alex: \"Pot explica procesul și să vă ajut cu următorul pas. Voi verifica detaliile cu echipa corespunzătoare.\"",
+          "Alex: \"Pot explica procesul și să vă ajut cu următorul pas. Voi verifica detaliile cu echipa corespunzătoare.\"",
+          "Alex: \"Ați vrea să vă răspund și la alte întrebări despre proces înainte de a stabili următorul pas?\""
+        ]
+      },
+      {
+        "id": "phase-4",
+        "title": "Calificarea Oportunității",
+        "objective": "Stabiliți compatibilitatea, urgența, autoritatea și cerințele practice în mod natural*",
+        "dialogue": [
+          "Alex: \"Există ceva specific despre care ar trebui să știm?\"",
+          "Alex: \"Există ceva specific despre care ar trebui să știm?\"",
+          "Alex: \"Cât de curând sperați să faceți următorul pas?\"",
+          "Alex: \"Există ceva specific despre care ar trebui să știm?\""
+        ]
+      },
+      {
+        "id": "phase-5",
+        "title": "Pasul Următor și Confirmarea",
+        "objective": "Rezervați, transferați, aranjați o apelare înapoi sau furnizați informația solicitate*",
+        "dialogue": [
+          "Alex: \"În baza informațiilor pe care mi le-ați dat, pasul următor și cel mai util ar fi acțiunea specifică.\"",
+          "Alex: \"Pot programa o întâlnire/aranja o apelare înapoi/vă pun în legătură cu echipa relevantă/trimit informația solicitată, în funcție de disponibilitate.\"",
+          "Alex: \"Permiteți-mi să confirm cererea dumneavoastră, detaliile relevante și acțiunea convenită. Am înțeles corect?\"",
+          "Alex: \"Mai aveți nevoie de altceva înainte să încheiem? Vă mulțumim că ați contactat Raw Ideas.\""
+        ]
+      }
+    ]
+  },
+  "intake_schema": "crm-handoff",
+  "crm_mapping": {
+    "contact.name": "Nume apelant/organizatie",
+    "contact.phone": "Telefon apelant",
+    "contact.email": "Email apelant",
+    "contact.intent": "Intenta apelant",
+    "contact.preferred_contact_method": "Metoda preferata de contact",
+    "intake_status": "Starea calificarii",
+    "escalation.reason": "Intrebari nerezolvate",
+    "escalation.recommended_action": "Actiunea urmatoare convenita",
+    "escalation.severity": "Urgenta",
+    "escalation.deadline": "Intervalul promís",
+    "notes": "Intrebari nerezolvate",
+    "intake": "Intenta primara si secundara",
+    "lead_status": "Starea calificarii",
+    "source": "Sursa detaliilor specifice domeniului"
+  },
+  "example_payload": {
+    "contact": {
+      "name": "Hotel Cișmigiu SRL",
+      "phone": "+40786234567",
+      "intent": "Rezervare camera",
+      "preferred_contact_method": "phone",
+      "email": "receptie@cismigiu.ro"
+    },
+    "intake": {
+      "contact": {
+        "name": "Hotel Cișmigiu SRL",
+        "phone": "+40786234567",
+        "intent": "Rezervare camera"
+      },
+      "action": "book",
+      "requested_slot": {
+        "date": "2026-07-15",
+        "time": "10:00",
+        "duration_minutes": 30,
+        "timezone": "Europe/Bucharest"
+      },
+      "intake_status": "needs_followup"
+    },
+    "lead_status": "new",
+    "source": "inbound_call",
+    "notes": [
+      {
+        "title": "Rezumat apel",
+        "body": "Înregistrare apel. Cerere de urmărire pentru detaliile specifice.",
+        "created_at": "2026-07-08T15:02:00Z"
+      }
+    ],
+    "intake_status": "needs_followup"
+  }
+}

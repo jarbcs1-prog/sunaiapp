@@ -1,0 +1,22 @@
+{
+  "contact": {
+    "name": "Dana Whitfield",
+    "phone": "+15555550160",
+    "email": "dana.whitfield@example.com",
+    "intent": "Tables and chairs for an outdoor wedding"
+  },
+  "event": {
+    "event_type": "wedding",
+    "event_date": "2026-09-19",
+    "headcount": 120
+  },
+  "items_requested": ["round tables", "folding chairs", "20x40 tent"],
+  "delivery_address": {
+    "line1": "88 Lakeview Rd",
+    "city": "Asheville",
+    "state": "NC",
+    "postal_code": "28801"
+  },
+  "budget": { "amount": 3500, "currency": "USD" },
+  "intake_status": "needs_followup"
+}

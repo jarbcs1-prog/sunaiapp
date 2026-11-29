@@ -1,0 +1,16 @@
+{
+  "contact": {
+    "name": "Sofia Marino",
+    "phone": "+15555550127",
+    "intent": "Dinner reservation for four"
+  },
+  "party_size": 4,
+  "requested_slot": {
+    "date": "2026-07-12",
+    "time": "19:30",
+    "timezone": "America/New_York"
+  },
+  "seating_preference": "booth",
+  "special_occasion": "anniversary",
+  "intake_status": "complete"
+}

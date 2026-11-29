@@ -1,0 +1,18 @@
+{
+  "name": "Scoli de Limbi Strraine LinguaVox SRL",
+  "shortName": "LinguaVox",
+  "address": "Bulevardul Magheru nr. 22, etaj 4, sector 1, Bucuresti",
+  "phone": "+40742234567",
+  "email": "secretariat@linguavox.ro",
+  "website": "www.linguavox.ro",
+  "floors": 4,
+  "rooms": 10,
+  "services": [
+    "curse de limbi strraine",
+    "pregatire examene",
+    "traduceri",
+    "interpretariat",
+    "cursuri individuale"
+  ],
+  "details": "Scoli de limbi strraine cu 10 de sali de curs pe 4 etaje, cursuri de engleza, franceza, germanza si spaniola pentru adulti si copii."
+}

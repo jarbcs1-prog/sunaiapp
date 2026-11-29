@@ -1,0 +1,62 @@
+{
+  "name": "Romanian Inbound",
+  "pitch_type": "inbound",
+  "active": true,
+  "variables": ["firstName"],
+  "segments": [
+    {
+      "id": "greeting",
+      "text": "Bună ziua! Sunt Sunai, recepționera AI virtuală a Spitalului Privat Sfânta Maria din București. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?",
+      "listenAfter": true,
+      "listenMs": 8000
+    },
+    {
+      "id": "intent",
+      "text": "Înțeleg. Pentru a vă îndruma corect, spuneți-mi care este motivul principal pentru care ne-ați apelat astăzi?",
+      "listenAfter": true,
+      "listenMs": 7000
+    },
+    {
+      "id": "language_switch",
+      "text": "Dacă preferați să vorbiți în limba engleză, spuneți-mi și comutăm imediat.",
+      "listenAfter": true,
+      "listenMs": 5000
+    },
+    {
+      "id": "discovery",
+      "text": "Ce informație sau asistență v-ar fi de cele mai mari folos în acest moment?",
+      "listenAfter": true,
+      "listenMs": 6000
+    },
+    {
+      "id": "info_boundary",
+      "text": "Vă pot explica procesele generale și vă pot ajuta să decideți care este următorul pas. Nu pot da detalii neverificate; va trebui să le confirm cu echipa corespunzătoare.",
+      "listenAfter": true,
+      "listenMs": 7000
+    },
+    {
+      "id": "next_step",
+      "text": "În baza a ceea ce mi-ați spus, pasul următor și cel mai util ar fi să programăm o întâlnire, să vă sunăm înapoi sau să vă punem în legătură cu echipa relevantă, sub reserva disponibilității.",
+      "listenAfter": true,
+      "listenMs": 7000
+    },
+    {
+      "id": "flexible_extraction",
+      "text": "Dacă ați deja spus detalii precum numele, departamentul sau data preferată, le-am reținut și nu vă le voi solicita din nou.",
+      "listenAfter": true,
+      "listenMs": 5000
+    },
+    {
+      "id": "correction",
+      "text": "Dacă doriți să schimbați o informație deja furnizată — dată, oră sau medic — spuneți-mi și actualizez imediat, fără să reluăm conversația de la început.",
+      "listenAfter": true,
+      "listenMs": 6000
+    },
+    {
+      "id": "close",
+      "text": "Mai aveți nevoie de altceva înainte să încheiem? Vă mulțumesc că ne-ați contactat și vă urez o zi bună!",
+      "listenAfter": true,
+      "listenMs": 6000
+    }
+  ]
+}

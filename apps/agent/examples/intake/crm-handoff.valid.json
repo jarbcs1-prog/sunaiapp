@@ -1,0 +1,21 @@
+{
+  "contact": {
+    "name": "Marcus Lee",
+    "phone": "+15555550199",
+    "intent": "Quote to replace a leaking water heater"
+  },
+  "source": "inbound_call",
+  "lead_status": "qualified",
+  "tags": ["plumbing", "water-heater"],
+  "notes": [
+    {
+      "title": "Call summary",
+      "body": "Caller has a leaking 40-gallon water heater and wants a replacement quote.",
+      "created_at": "2026-07-08T15:02:00Z"
+    }
+  ],
+  "custom_fields": {
+    "preferred_brand": "Rheem"
+  },
+  "intake_status": "complete"
+}

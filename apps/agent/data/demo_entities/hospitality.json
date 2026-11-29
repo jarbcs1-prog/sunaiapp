@@ -1,0 +1,26 @@
+{
+  "name": "Hotel Cișmigiu SRL",
+  "shortName": "Cișmigiu",
+  "address": "Bulevardul Regina Elisabeta nr. 5, sector 3, Bucuresti",
+  "phone": "+40786234567",
+  "email": "receptie@cismigiu.ro",
+  "website": "www.hotelcismigiu.ro",
+  "floors": 6,
+  "rooms": 45,
+  "services": [
+    "cazare",
+    "mic dejun",
+    "serviciu in camera",
+    "sala de conferinte",
+    "parcare"
+  ],
+  "details": "Hotel de 45 de camere pe 6 etaje, in centrul Bucurestiului, aproape de parc Cismigiu, cu sala de conferinte si serviciu in camera 24/7.",
+  "roomDetails": [
+    "Camera 105 la etajul 1, cu vedere la parc",
+    "Camera 214 la etajul 2, cu pat dublu",
+    "Camera 308 la etajul 3, suită nuntă",
+    "Camera 412 la etajul 4, cu vedere la oraș",
+    "Camera 520 la etajul 5, accesibil persoanele cu dizabilități",
+    "Camera 601 la etajul 6, suite presidentială cu terasă"
+  ]
+}

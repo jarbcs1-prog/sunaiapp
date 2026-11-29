@@ -1,0 +1,159 @@
+{
+  "id": "spitalul-sfantamaria",
+  "name": "Spitalul Privat Sfânta Maria",
+  "shortName": "Sunai",
+  "legalName": "Spitalul Privat Sfânta Maria SA",
+  "cui": "RO 4012345",
+  "address": "Bulevardul Unirii 45, București",
+  "zip": "020512",
+  "city": "București",
+  "county": "București",
+  "country": "România",
+  "phone": "+40213123456",
+  "emergencyPhone": "112",
+  "fax": "+40213123457",
+  "email": "receptie@sunai.ro",
+  "website": "www.sunai.ro",
+  "hours": {
+    "monday": "07:00-20:00",
+    "tuesday": "07:00-20:00",
+    "wednesday": "07:00-20:00",
+    "thursday": "07:00-20:00",
+    "friday": "07:00-20:00",
+    "saturday": "08:00-14:00",
+    "sunday": "Închis"
+  },
+  "emergencyHours": "24/7",
+  "floors": 7,
+  "departments": [
+    {
+      "id": "urgente",
+      "name": "Urgențe",
+      "floor": 1,
+      "phone": "+40213123458",
+      "description_ro": "Serviciul de urgențe funcționează 24/7 pentru cazuri critice și accidente grave."
+    },
+    {
+      "id": "cardiologie",
+      "name": "Cardiologie",
+      "floor": 3,
+      "phone": "+40213123459",
+      "description_ro": "Consultații și investigații cardiologice, eco, sforț, Holter."
+    },
+    {
+      "id": "neurologie",
+      "name": "Neurologie",
+      "floor": 4,
+      "phone": "+40213123460",
+      "description_ro": "Consultații neurologice, EEG, EMG, investigații de memorie."
+    },
+    {
+      "id": "pediatrie",
+      "name": "Pediatrie",
+      "floor": 2,
+      "phone": "+40213123461",
+      "description_ro": "Consultații pediatrice, vaccinări, control de creștere și dezvoltare."
+    },
+    {
+      "id": "ginecologie",
+      "name": "Obstetrică-Ginecologie",
+      "floor": 5,
+      "phone": "+40213123462",
+      "description_ro": "Consultații ginecologice, echografie obstetrică, planificare familială."
+    },
+    {
+      "id": "laborator",
+      "name": "Laborator de Analize",
+      "floor": 1,
+      "phone": "+40213123463",
+      "description_ro": "Sânge, urină, biochimie, hormoni, coagulație. Rezultate online."
+    },
+    {
+      "id": "imagistica",
+      "name": "Imagistică Medicală",
+      "floor": 6,
+      "phone": "+40213123464",
+      "description_ro": "Radiografie, ecografie, mamografie, TC, RMN."
+    }
+  ],
+  "doctors": [
+    {
+      "id": "dr-popescu",
+      "name": "Dr. Andrei Popescu",
+      "specialty": "Cardiolog",
+      "department": "cardiologie",
+      "email": "andrei.popescu@sunai.ro",
+      "availableDays": ["luni", "marți", "miercuri", "joi", "vineri"]
+    },
+    {
+      "id": "dr-ionescu",
+      "name": "Dr. Elena Ionescu",
+      "specialty": "Pediatru",
+      "department": "pediatrie",
+      "email": "elena.ionescu@sunai.ro",
+      "availableDays": ["luni", "marți", "miercuri", "joi", "vineri"]
+    },
+    {
+      "id": "dr-dumitrescu",
+      "name": "Dr. Mihai Dumitrescu",
+      "specialty": "Neurolog",
+      "department": "neurologie",
+      "email": "mihai.dumitrescu@sunai.ro",
+      "availableDays": ["luni", "marți", "miercuri", "joi", "vineri"]
+    },
+    {
+      "id": "dr-stanescu",
+      "name": "Dr. Ana Stănescu",
+      "specialty": "Obstetrică-Ginecolog",
+      "department": "ginecologie",
+      "email": "ana.stanescu@sunai.ro",
+      "availableDays": ["luni", "marți", "miercuri", "joi", "vineri"]
+    },
+    {
+      "id": "dr-radu",
+      "name": "Dr. Ioana Radu",
+      "specialty": "Medicină de Familie",
+      "department": "urgente",
+      "email": "ioana.radu@sunai.ro",
+      "availableDays": ["luni", "marți", "miercuri", "joi", "vineri", "sâmbătă"]
+    }
+  ],
+  "services": [
+    "consultatii medicale",
+    "programari",
+    "analize de laborator",
+    "imagistica medicală",
+    "urgente 24/7",
+    "internare",
+    "chirurgie",
+    "fizioterapie",
+    "vaccinari",
+    "control de sarcina"
+  ],
+  "details": "Spital clinic multidisciplinar din București, cu 7 etaje, 7 departamente clinice și serviciu de urgențe deschis 24/7. Echipă de specialiți în cardiologie, neurologie, pediatrie, obstetrică-ginecologie și medicină de familie. Laborator propriu de analize și serviciu de imagistică complet.",
+  "intake_slots": [
+    "patient_name",
+    "patient_phone",
+    "department",
+    "doctor",
+    "appointment_date",
+    "appointment_time",
+    "reason",
+    "insurance_id"
+  ],
+  "slot_ordering": "checklist",
+  "escalation": {
+    "enabled": true,
+    "handoff_message_ro": "Vă transfer la un coleg din echipa medicală care vă poate ajuta cu această cerere."
+  },
+  "urgent_keywords": [
+    "durere de piept",
+    "dificultate la respirare",
+    "sangere",
+    "infarct",
+    "avc",
+    "urgență",
+    "emergenta",
+    "pierdere de cunoștință"
+  ]
+}

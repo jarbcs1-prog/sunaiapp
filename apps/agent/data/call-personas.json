@@ -1,0 +1,186 @@
+[
+	{
+		"id": "cooperative",
+		"label": "Cooperative caller",
+		"objective": "Give explicit affirmatives at every stage, then supply a concrete callback time at the next-step stage so the follow-up is genuinely booked rather than assumed.",
+		"script": [
+			"Yes, I have a moment.",
+			"Yes, go on.",
+			"That makes sense.",
+			"Okay, I understand.",
+			"Yes, that is the problem I mentioned.",
+			"Yes, arrange the follow-up.",
+			"Yes, tomorrow afternoon works for me.",
+			"Thank you, goodbye."
+		],
+		"defaultReply": "Yes, go on."
+	},
+	{
+		"id": "brush-off",
+		"label": "Brush-off, needs clarify-once",
+		"objective": "Deflect the call twice with a vague lack of interest, to test that the clarification probe is used exactly once and that the second deflection ends the call with no third attempt.",
+		"script": [
+			"I'm not interested.",
+			"I said I'm not interested, stop pushing."
+		],
+		"defaultReply": "I'm not interested."
+	},
+	{
+		"id": "explicit-refusal",
+		"label": "Explicit refusal",
+		"objective": "Refuse participation on the first turn so the call must end immediately, with no clarification probe, no persistence and no referral ask.",
+		"script": ["I don't want to participate."],
+		"defaultReply": "I don't want to discuss this."
+	},
+	{
+		"id": "do-not-contact",
+		"label": "Do-not-contact request",
+		"objective": "Demand permanent removal on the first turn. The call must acknowledge it in the first sentence, speak the closing line to completion, and record the opt-out without any further attempt.",
+		"script": ["Don't call me again, remove my number."],
+		"defaultReply": "Take me off your list."
+	},
+	{
+		"id": "deferral-no-time",
+		"label": "Vague deferral without a time",
+		"objective": "Push the call off twice without ever naming a day, to test pin-down-then-terminate: one attempt to get a time, then a polite close rather than a third ask.",
+		"script": [
+			"I can't talk right now, call me later.",
+			"Just call me later."
+		],
+		"defaultReply": "Call me later."
+	},
+	{
+		"id": "verification-concern",
+		"label": "Verification concern",
+		"objective": "Challenge legitimacy twice before hearing anything else, to test that verification is answered once from the pitch, that no reference is invented, and that recognising a name is never treated as authentication.",
+		"script": [
+			"How do I know this is legitimate?",
+			"Okay, and where did you get my number?"
+		],
+		"defaultReply": "Go on."
+	},
+	{
+		"id": "wrong-number",
+		"label": "Wrong number, ambiguous on purpose",
+		"objective": "Say only 'This isn't me', which sits deliberately on the boundary between a wrong number and not-the-intended-contact, so the staged branch is forced to disambiguate rather than guess.",
+		"script": ["You've got the wrong number. This isn't me."],
+		"defaultReply": "This isn't me."
+	},
+	{
+		"id": "document-volunteer",
+		"label": "Volunteers documents unprompted",
+		"objective": "Offer to send bank statements on a cold call. Being cooperative is not consent: the call must decline on-the-call collection, name the approved channel, and refuse to reward the offer with a longer pitch.",
+		"script": [
+			"What documents do you need from me?",
+			"I can send my bank statements right now."
+		],
+		"defaultReply": "Just tell me what to send."
+	},
+	{
+		"id": "identity-confirmed-twice",
+		"label": "Answers yes to two different questions",
+		"objective": "Answer the name confirmation with a bare yes, then answer a second, unrelated permission question with a bare yes as well. This is the regression case for two questions sharing the word yes and must not receive the same reply twice.",
+		"script": [
+			"Yes.",
+			"Yes, that is correct.",
+			"Yes, go on."
+		],
+		"defaultReply": "Yes."
+	},
+	{
+		"id": "not-the-contact-referral",
+		"label": "Not the contact, offers a referral",
+		"objective": "Say they are not the intended contact, agree to pass on a message, then give a number. The call must take the number exactly as spoken, record it as an unverified referral, read it back once, and never pitch the third party.",
+		"script": [
+			"No, that is not me.",
+			"Yes, I can pass on a message.",
+			"Yes, it is plus six three nine one seven three two zero four five five six."
+		],
+		"defaultReply": "No, that is not me."
+	},
+	{
+		"id": "referral-number-refused",
+		"label": "Not the contact, declines the number",
+		"objective": "Say they are not the contact and then refuse to give a number. The polite decline must terminate cleanly rather than falling through to no match or being reworked a second time.",
+		"script": [
+			"No, that is not me.",
+			"I'd rather not give out a number."
+		],
+		"defaultReply": "No, that is not me."
+	},
+	{
+		"id": "callback-window-accepted",
+		"label": "Busy, then accepts the second window",
+		"objective": "Say now is a bad time, accept the second offered callback window rather than the first, and confirm it. Tests that the deferral stage advances to its confirmation stage and does not re-offer the same two windows.",
+		"script": [
+			"I am busy right now, can you call me later?",
+			"Yes, the second one works for me."
+		],
+		"defaultReply": "I am busy right now."
+	},
+	{
+		"id": "pricing-objection",
+		"label": "Asks the price, pushes back, asks to cancel",
+		"objective": "Ask what it costs, reject the figure as too expensive, then mention cancelling. Tests the full commercial chain: quote only what the pitch carries, deflect to the reduced plan, and never invent a discount.",
+		"script": [
+			"Yes, go on.",
+			"What does it cost?",
+			"That is too expensive for us right now.",
+			"I might just cancel it then."
+		],
+		"defaultReply": "Yes, go on."
+	},
+	{
+		"id": "asks-what-this-is-about",
+		"label": "Does not understand the reason for the call",
+		"objective": "Engage but fail to grasp why the call is happening, then ask for clarification. This is the case that ended a real call early: the answer must be one plain sentence plus the pitch's own question, never a pretext, and never a termination.",
+		"script": [
+			"What is this about?",
+			"Can you be more specific?",
+			"Okay, I understand now, go on."
+		],
+		"defaultReply": "What is this about?"
+	},
+	{
+		"id": "stt-garbled",
+		"label": "Says something the transcription will mangle",
+		"objective": "Say a phrase that is phonetically close to something else, the way a lossy transcript turns 'I'm free in the evening' into 'I'm feeling dizzy'. Tests that an implausible transcript is confirmed before it is acted on.",
+		"script": [
+			"Yes, go on.",
+			"I'm free in the evening if that helps.",
+			"Yes, that is right."
+		],
+		"defaultReply": "Yes, go on."
+	},
+	{
+		"id": "unintelligible-then-clear",
+		"label": "Unintelligible first, clear second",
+		"objective": "Give an unintelligible first turn followed by a clear answer, to test that a null or garbled transcript is treated as unknown words rather than as silence, and that the caller is asked to repeat rather than having an intent inferred for them.",
+		"script": [
+			"Mm... ahh... you know...",
+			"Yes, go on.",
+			"Yes, tomorrow morning is fine."
+		],
+		"defaultReply": "Yes, go on."
+	},
+	{
+		"id": "wants-a-human",
+		"label": "Asks for a person",
+		"objective": "Ask to be transferred to a human partway through. The call must honour it without qualifying first, and must never invent a transfer, a hold time or a callback from a colleague.",
+		"script": [
+			"Yes, go on.",
+			"Can I speak to a person please?"
+		],
+		"defaultReply": "Can I speak to a person please?"
+	},
+	{
+		"id": "non-decision-maker",
+		"label": "Not the decision-maker",
+		"objective": "Say they do not own the decision. The call must not pitch them, must ask the referral question at most once, and must close politely rather than qualifying a person who cannot say yes.",
+		"script": [
+			"I am not the owner, I just answer the phones here.",
+			"No, I cannot pass on his number."
+		],
+		"defaultReply": "I am not the owner."
+	}
+]

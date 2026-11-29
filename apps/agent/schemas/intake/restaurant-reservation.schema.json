@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaicalls.github.io/intake-schemas/intake/v1/restaurant-reservation.schema.json",
+  "title": "Restaurant Reservation",
+  "description": "A table reservation, large-party request, or waitlist add for food service. Escalate parties above a policy threshold (commonly 8+) or special-event requests (buyouts, set menus) that need manager sign-off. The threshold is the integrator's policy; the escalate fixture shows a large private-event party.",
+  "type": "object",
+  "properties": {
+    "contact": { "$ref": "contact-core.schema.json" },
+    "party_size": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of guests in the party."
+    },
+    "requested_slot": { "$ref": "contact-core.schema.json#/$defs/time_slot" },
+    "intake_status": { "$ref": "contact-core.schema.json#/$defs/intake_status" },
+    "seating_preference": {
+      "type": "string",
+      "description": "e.g. 'patio', 'booth', 'quiet area'."
+    },
+    "special_occasion": {
+      "type": "string",
+      "description": "e.g. 'anniversary', 'birthday'."
+    },
+    "dietary_notes": {
+      "type": "string",
+      "description": "Allergies or dietary restrictions mentioned."
+    },
+    "waitlist": {
+      "type": "boolean",
+      "description": "True when the caller agreed to be added to a waitlist instead of a confirmed table."
+    },
+    "escalation": { "$ref": "contact-core.schema.json#/$defs/escalation" }
+  },
+  "required": ["contact", "party_size", "requested_slot", "intake_status"],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "contact": {
+        "name": "Sofia Marino",
+        "phone": "+15555550127",
+        "intent": "Dinner reservation for four"
+      },
+      "party_size": 4,
+      "requested_slot": {
+        "date": "2026-07-12",
+        "time": "19:30",
+        "timezone": "America/New_York"
+      },
+      "seating_preference": "booth",
+      "special_occasion": "anniversary",
+      "intake_status": "complete"
+    }
+  ]
+}

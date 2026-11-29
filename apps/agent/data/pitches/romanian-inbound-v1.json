@@ -1,0 +1,56 @@
+{
+  "name": "Romanian Inbound",
+  "pitch_type": "inbound",
+  "active": true,
+  "variables": ["firstName"],
+  "segments": [
+    {
+      "id": "greeting",
+      "text": "Bună ziua! Sunt Sunai, recepționera AI virtuală. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?",
+      "listenAfter": true,
+      "listenMs": 8000
+    },
+    {
+      "id": "intent",
+      "text": "Înțeleg. Pentru a vă îndruma în mod corect, vă rog să îmi spuneți care este motivul pentru care ne-ați apelat.",
+      "listenAfter": true,
+      "listenMs": 7000
+    },
+    {
+      "id": "language_switch",
+      "text": "Dacă preferați să vorbiți în limba engleză, spuneți-mi și comutăm imediat.",
+      "listenAfter": true,
+      "listenMs": 5000
+    },
+    {
+      "id": "discovery",
+      "text": "Ce rezultat sperați să obțineți de pe urma acestei conversații?",
+      "listenAfter": true,
+      "listenMs": 6000
+    },
+    {
+      "id": "info_boundary",
+      "text": "Vă pot explica procesele generale și vă pot ajuta să decideți care este următorul pas. Nu pot da detalii neverificate; va trebui să le confirm cu echipa corespunzătoare.",
+      "listenAfter": true,
+      "listenMs": 7000
+    },
+    {
+      "id": "next_step",
+      "text": "În baza a ceea ce mi-ați spus, pasul următor și cel mai util din acest punct de vedere ar fi să programăm o întâlnire. Altfel, putem să vă sunăm înapoi pe viitor sau să vă punem în legătură cu echipa relevantă în funcție de disponibilitatea curentă.",
+      "listenAfter": true,
+      "listenMs": 7000
+    },
+    {
+      "id": "confirm",
+      "text": "Permiteți-mi să repet pentru confirmare: ați solicitat ajutor cu cererea dumneavoastră. Am înțeles corect?",
+      "listenAfter": true,
+      "listenMs": 6000
+    },
+    {
+      "id": "close",
+      "text": "Mai aveți nevoie de altceva înainte să încheiem? Vă mulțumesc că ne-ați contactat și vă urez o zi bună!",
+      "listenAfter": true,
+      "listenMs": 6000
+    }
+  ]
+}

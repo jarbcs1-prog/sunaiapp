@@ -1,0 +1,168 @@
+{
+  "metadata": {
+    "industry": "home_services",
+    "call_type": "service_consultation",
+    "agent": "Alex",
+    "agency": "Raw Ideas",
+    "language": "ro",
+    "generated": "2026-11-12",
+    "schema_version": "intake/v1",
+    "intake_schema": "home-service-quote",
+    "crm_mapping": {
+      "contact.name": "Caller name/organization",
+      "contact.phone": "Callback details.phone",
+      "contact.email": "Callback details.email",
+      "contact.intent": "Caller intent",
+      "contact.preferred_contact_method": "Callback details.preferred_method",
+      "intake_status": "Qualification status",
+      "escalation.reason": "Outstanding questions",
+      "escalation.recommended_action": "Agreed next action",
+      "escalation.severity": "Urgency",
+      "escalation.deadline": "Promised timeframe",
+      "notes": "Outstanding questions",
+      "service_type": "Need/requested outcome",
+      "service_address": "Industry-specific details.location",
+      "urgency": "Urgency",
+      "problem_description": "Industry-specific details",
+      "preferred_window": "Promised timeframe",
+      "quote.estimate_low": "Industry-specific details.estimate_low",
+      "quote.estimate_high": "Industry-specific details.estimate_high",
+      "quote.currency": "Industry-specific details.currency",
+      "property_type": "Industry-specific details.property_type"
+    },
+    "example_payload": {
+      "contact": {
+        "name": "Servicii Casa RapidRepar SRL",
+        "phone": "+40775234567",
+        "intent": "Interventie reparatii",
+        "email": "contact@rapidrepar.ro"
+      },
+      "service_type": "HVAC system consultation",
+      "service_address": {
+        "line1": "412 Birchwood Ave",
+        "city": "Madison",
+        "state": "WI",
+        "postal_code": "53703"
+      },
+      "urgency": "medium",
+      "problem_description": "Current system is 15 years old, inefficient, and needs frequent repairs.",
+      "preferred_window": {
+        "start": "2026-07-09T08:00:00Z",
+        "end": "2026-07-09T17:00:00Z"
+      },
+      "quote": {
+        "estimate_low": 5000,
+        "estimate_high": 12000,
+        "currency": "USD"
+      },
+      "property_type": "single_family",
+      "intake_status": "complete"
+    }
+  },
+  "script_structure": {
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Bine ați venit și Rezultatul Dorit",
+        "objective": "Let the caller explain what they are trying to achieve*",
+        "dialogue": [
+          "Alex: \"Bună ziua! Sunt Sunai, recepționera virtuală pentru servicii casă. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?\"",
+          "Alex: \"Ce ați dori în primul rând să rezolvați sau să realizați?\""
+        ]
+      },
+      {
+        "id": "phase-2",
+        "title": "Evaluare Detaliată a Nevoilor",
+        "objective": "Clarify the problem, scope, history and constraints*",
+        "dialogue": [
+          "Alex: \"Ce tip de serviciu aveți nevoie: reparație, întreținere sau instalare?\"",
+          "Alex: \"Puteți descrie ce se întâmplă și când a început?\"",
+          "Alex: \"Care este adresa de serviciu sau zona generală?\"",
+          "Alex: \"Ce ați încercat până acum, dacă ați încercat ceva?\"",
+          "Alex: \"Există termene limită, dependențe sau cerințe speciale?\""
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Abordarea Recomandată",
+        "objective": "Explicarea unei abordări potrivite în limbaj simplu*",
+        "dialogue": [
+          "Alex: \"Din ceea ce mi-ați descris, o abordare posibilă este [serviciu sau proces verificat].\"",
+          "Alex: \"Asta ar implica [pași în limbaj simplu], cu [dependențe sau limitări cunoscute].\"",
+          "Alex: \"Sună asta aliniat cu ceea ce încercați să realizați?\""
+        ]
+      },
+      {
+        "id": "phase-4",
+        "title": "Așteptări și Întrebări",
+        "objective": "Discuss process, timing, dependencies and unresolved questions*",
+        "dialogue": [
+          "Alex: \"Există ceva specific despre care ar trebui să știm?\"",
+          "Alex: \"Detaliile pe care le pot confirma acum sunt [fapte verificate]. Elementele de care aș avea nevoie de confirmat de un specialist sunt [elemente deschise].\"",
+          "Alex: \"Ați prefera să aranjez o conversație cu un specialist pentru a acoperi acele puncte?\""
+        ]
+      },
+      {
+        "id": "phase-5",
+        "title": "Transferul Consultării",
+        "objective": "Arrange an assessment, specialist call or other suitable next step*",
+        "dialogue": [
+          "Alex: \"Voi organiza ca [specialist/echipă relevantă] să preia acest lucru.\"",
+          "Alex: \"Ca să facă acea conversație utilă, voi rezuma [nevoia], [rezultatul dorit], [calendarul] și [întrebările încă fără răspuns].\"",
+          "Alex: \"Ce modalitate de contact și ce interval orar vă sunt convenabile?\""
+        ]
+      }
+    ]
+  },
+  "intake_schema": "home-service-quote",
+  "crm_mapping": {
+    "contact.name": "Nume apelant/organizatie",
+    "contact.phone": "Telefon apelant",
+    "contact.email": "Email apelant",
+    "contact.intent": "Intenta apelant",
+    "contact.preferred_contact_method": "Metoda preferata de contact",
+    "intake_status": "Starea calificarii",
+    "escalation.reason": "Intrebari nerezolvate",
+    "escalation.recommended_action": "Actiunea urmatoare convenita",
+    "escalation.severity": "Urgenta",
+    "escalation.deadline": "Intervalul promís",
+    "notes": "Intrebari nerezolvate",
+    "service_type": "Rezultatul cerut/dorit",
+    "service_address": "Industry-specific details.location",
+    "urgency": "Urgenta",
+    "problem_description": "Industry-specific details",
+    "preferred_window": "Intervalul promís",
+    "quote.estimate_low": "Industry-specific details.estimate_low",
+    "quote.estimate_high": "Industry-specific details.estimate_high",
+    "quote.currency": "Industry-specific details.currency",
+    "property_type": "Industry-specific details.property_type"
+  },
+  "example_payload": {
+    "contact": {
+      "name": "Servicii Casa RapidRepar SRL",
+      "phone": "+40775234567",
+      "intent": "Interventie reparatii",
+      "email": "contact@rapidrepar.ro"
+    },
+    "service_type": "HVAC system consultation",
+    "service_address": {
+      "line1": "412 Birchwood Ave",
+      "city": "Madison",
+      "state": "WI",
+      "postal_code": "53703"
+    },
+    "urgency": "medium",
+    "problem_description": "Current system is 15 years old, inefficient, and needs frequent repairs.",
+    "preferred_window": {
+      "start": "2026-07-09T08:00:00Z",
+      "end": "2026-07-09T17:00:00Z"
+    },
+    "quote": {
+      "estimate_low": 5000,
+      "estimate_high": 12000,
+      "currency": "USD"
+    },
+    "property_type": "single_family",
+    "intake_status": "complete"
+  }
+}

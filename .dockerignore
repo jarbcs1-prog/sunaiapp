@@ -1,0 +1,42 @@
+.git
+.gitignore
+**/node_modules
+**/.next
+**/.eve
+**/.output
+**/.turbo
+**/dist
+.vercel
+
+# Secrets and personal data must never enter the image
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Call recordings and test media
+voice-recordings
+apps/agent/voice-recordings
+*.wav
+*.mp3
+*.log
+*.err
+
+# Build outputs of the workspace packages (regenerated in the image)
+packages/db/src/generated
+
+# Agent/editor scaffolding
+.agents
+.claude
+.opencode
+.learnings
+
+# Test + docs material carried for reference only
+tasks
+training
+reports
+brandkit
+packages/session-datasets
+docs
+adrs

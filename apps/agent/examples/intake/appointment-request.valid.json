@@ -1,0 +1,17 @@
+{
+  "contact": {
+    "name": "Priya Desai",
+    "phone": "+15555550143",
+    "email": "priya.desai@example.com",
+    "intent": "Book a 30-minute consultation"
+  },
+  "action": "book",
+  "requested_slot": {
+    "date": "2026-07-15",
+    "time": "10:00",
+    "duration_minutes": 30,
+    "timezone": "America/Chicago"
+  },
+  "service": "New client consultation",
+  "intake_status": "complete"
+}

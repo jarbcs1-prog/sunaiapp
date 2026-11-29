@@ -1,0 +1,18 @@
+{
+  "name": "Cabinet de Avocati Justitia SRL",
+  "shortName": "Justitia",
+  "address": "Strada Franceza nr. 18, etaj 5, sector 3, Bucuresti",
+  "phone": "+40797234567",
+  "email": "contact@justitia.ro",
+  "website": "www.justitia.ro",
+  "floors": 5,
+  "rooms": 9,
+  "services": [
+    "consultație juridica",
+    "litigiu civil",
+    "litigiu penal",
+    "contracte",
+    "divorturi"
+  ],
+  "details": "Cabinet de avocati cu 9 de birouri pe 5 etaje, servicii juridice pentru persoane fizice si firme, inclusiv litigii civile si penale."
+}

@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "industry": "real_estate",
+    "call_type": "lead_qualification",
+    "agent": "Alex",
+    "agency": "Raw Ideas",
+    "language": "ro",
+    "generated": "2026-11-12",
+    "schema_version": "intake/v1",
+    "intake_schema": "crm-handoff",
+    "crm_mapping": {
+      "contact.name": "Caller name/organization",
+      "contact.phone": "Callback details.phone",
+      "contact.email": "Callback details.email",
+      "contact.intent": "Caller intent",
+      "contact.preferred_contact_method": "Callback details.preferred_method",
+      "intake_status": "Qualification status",
+      "escalation.reason": "Outstanding questions",
+      "escalation.recommended_action": "Agreed next action",
+      "escalation.severity": "Urgency",
+      "escalation.deadline": "Promised timeframe",
+      "notes": "Outstanding questions",
+      "intake": "Primary and secondary intent",
+      "lead_status": "Qualification status",
+      "source": "Industry-specific details.source"
+    },
+    "example_payload": {
+      "contact": {
+        "name": "Agentie Imobiliare CityHome SRL",
+        "phone": "+40732234568",
+        "email": "contact@cityhome.ro",
+        "intent": "Vizionare proprietate",
+        "preferred_contact_method": "email"
+      },
+      "intake": {
+        "contact": {
+          "name": "Agentie Imobiliare CityHome SRL",
+          "phone": "+40732234568",
+          "email": "maria.r@email.com",
+          "intent": "Vizionare proprietate"
+        },
+        "action": "book",
+        "requested_slot": {
+          "date": "2026-07-11",
+          "time": "15:00",
+          "duration_minutes": 45,
+          "timezone": "Europe/Bucharest"
+        },
+        "service": "Vanzare si inchiriere imobile",
+        "intake_status": "complete"
+      },
+      "lead_status": "qualified",
+      "source": "inbound_call",
+      "notes": [
+        {
+          "title": "Rezumat apel",
+          "body": "Înregistrare apel. Cerere de urmărire pentru detaliile specifice.",
+          "created_at": "2026-07-08T15:02:00Z"
+        }
+      ],
+      "intake_status": "complete"
+    }
+  },
+  "script_structure": {
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Bine ați venit și Contextul",
+        "objective": "Acknowledge the inquiry and establish what prompted it*",
+        "dialogue": [
+          "Alex: \"Bună ziua! Sunt Sunai, recepționera virtuală pentru imobiliare. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?\"",
+          "Alex: \"Ce v-a determinat să considerați această opțiune acum?\""
+        ]
+      },
+      {
+        "id": "phase-2",
+        "title": "Situația și Cerințele",
+        "objective": "Explore needs, scope, timing and desired results*",
+        "dialogue": [
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\""
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Evaluarea Potrivirii",
+        "objective": "Check service fit, practical requirements and expectations*",
+        "dialogue": [
+          "Alex: \"Pot explica procesul și să vă ajut cu următorul pas. Voi verifica detaliile cu echipa corespunzătoare.\"",
+          "Alex: \"Pot explica procesul și să vă ajut cu următorul pas. Voi verifica detaliile cu echipa corespunzătoare.\""
+        ]
+      },
+      {
+        "id": "phase-4",
+        "title": "Procesul de Decizie",
+        "objective": "Understand who is involved, urgency and any approval steps*",
+        "dialogue": [
+          "Alex: \"Ce interval de timp aveți planificat pentru a realiza acest lucru?\"",
+          "Alex: \"Will anyone else need to review or approve the proposed next step?\"",
+          "Alex: \"Există ceva specific despre care ar trebui să știm?\""
+        ]
+      },
+      {
+        "id": "phase-5",
+        "title": "Transferul Calificat",
+        "objective": "Arrange the most useful next conversation or action*",
+        "dialogue": [
+          "Alex: \"Ce altceva doriți înainte să încheiem?\"",
+          "Alex: \"I'll pass along the details you've agreed I can share, so you don't have to start from the beginning.\"",
+          "Alex: \"Care este cel mai bun mod în care echipa vă poate contacta și ce interval orar ar fi cel mai potrivit?\""
+        ]
+      }
+    ]
+  },
+  "intake_schema": "crm-handoff",
+  "crm_mapping": {
+    "contact.name": "Nume apelant/organizatie",
+    "contact.phone": "Telefon apelant",
+    "contact.email": "Email apelant",
+    "contact.intent": "Intenta apelant",
+    "contact.preferred_contact_method": "Metoda preferata de contact",
+    "intake_status": "Starea calificarii",
+    "escalation.reason": "Intrebari nerezolvate",
+    "escalation.recommended_action": "Actiunea urmatoare convenita",
+    "escalation.severity": "Urgenta",
+    "escalation.deadline": "Intervalul promís",
+    "notes": "Intrebari nerezolvate",
+    "intake": "Intenta primara si secundara",
+    "lead_status": "Starea calificarii",
+    "source": "Sursa detaliilor specifice domeniului"
+  },
+  "example_payload": {
+    "contact": {
+      "name": "Agentie Imobiliare CityHome SRL",
+      "phone": "+40732234568",
+      "email": "contact@cityhome.ro",
+      "intent": "Vizionare proprietate",
+      "preferred_contact_method": "email"
+    },
+    "intake": {
+      "contact": {
+        "name": "Agentie Imobiliare CityHome SRL",
+        "phone": "+40732234568",
+        "email": "maria.r@email.com",
+        "intent": "Vizionare proprietate"
+      },
+      "action": "book",
+      "requested_slot": {
+        "date": "2026-07-11",
+        "time": "15:00",
+        "duration_minutes": 45,
+        "timezone": "Europe/Bucharest"
+      },
+      "intake_status": "complete"
+    },
+    "lead_status": "qualified",
+    "source": "inbound_call",
+    "notes": [
+      {
+        "title": "Rezumat apel",
+        "body": "Înregistrare apel. Cerere de urmărire pentru detaliile specifice.",
+        "created_at": "2026-07-08T15:02:00Z"
+      }
+    ],
+    "intake_status": "complete"
+  }
+}

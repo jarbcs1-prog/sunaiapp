@@ -1,0 +1,484 @@
+{
+	"id": "scam-recovery-v2",
+	"name": "Scam recovery outreach, full disclosure",
+	"description": "The same outreach as scam-recovery-v1, delivered with every disclosure up front and nothing held back for a second call. Use it when the principal wants maximum transparency and the recipient is likely to be cautious. It is longer and more candid about timescale than v1, and it never treats the initial call as the place to collect anything.",
+	"purpose": "Initial outbound contact with full progressive disclosure. Establishes identity, discloses the AI nature of the call, offers independent verification, explains honestly how the matter developed and how long any process realistically takes, makes no promise of outcome, and asks only for a verified follow-up. Sensitive documents and financial information are handled exclusively in that follow-up.",
+	"variables": [
+		"firstName",
+		"lastName",
+		"fullName",
+		"org_display_name",
+		"principal_name",
+		"approved_case_description",
+		"approved_case_development",
+		"approved_source_description",
+		"case_reference",
+		"verification_url",
+		"verified_callback_number",
+		"approved_realistic_timescale",
+		"callback_window_1",
+		"callback_window_2"
+	],
+	"stages": [
+		{
+			"id": "identity",
+			"asks": "Do you have a moment to hear why?",
+			"note": "The first question. It asks for permission to take time, not for agreement to anything else."
+		},
+		{
+			"id": "consent_to_explain",
+			"asks": "May I explain why you are being contacted?",
+			"note": "Reached only after the person has agreed to hear the explanation. Agreement to hear is not agreement to provide anything."
+		},
+		{
+			"id": "how_it_works",
+			"asks": "Would you like me to explain how a process like this actually works?",
+			"note": "A second, separate permission. Explaining the process is not a request for anything."
+		},
+		{
+			"id": "follow_up",
+			"asks": "Would you be comfortable arranging a verified follow-up?",
+			"note": "The single ask of the call. A yes is consent to a follow-up conversation and nothing more."
+		},
+		{
+			"id": "deferral",
+			"asks": "Has the person said now is not a good time?",
+			"note": "Only reached when the person defers. Offer the two callback windows supplied in values, then move to deferral_confirm."
+		},
+		{
+			"id": "deferral_confirm",
+			"asks": "Does either offered callback window work?",
+			"note": "A day, a time or a yes accepts. An offer of a different time is also accepted."
+		},
+		{
+			"id": "close",
+			"asks": "No question. The call is ending.",
+			"note": "Terminal segment. Speak it, then end the call."
+		}
+	],
+	"policy": {
+		"identity_block": "Every identifying detail comes from the values passed to load_pitch: org_display_name, principal_name, verified_callback_number, verification_url and case_reference. None of them are ever hardcoded in the pitch text and none are ever improvised. If no callback channel is configured, say so plainly and offer to stop rather than inventing one.",
+		"reason_for_contact": "The reason this person is being contacted is approved_source_description. It comes from the principal or from a public source already held on file. Name the source plainly. Never invent a source, and never imply a level of access that has not been authorised.",
+		"forbidden": [
+			"Do not describe any person as a criminal, fraudster, scammer, thief or guilty party unless that exact characterisation is explicitly approved for this deployment.",
+			"Do not assert that the person on the line is a victim of anything. Their name appearing in information does not establish that they were affected, and saying so as fact is a false statement.",
+			"Do not imply that the caller is law enforcement, a lawyer, a court officer, a regulator, a government representative or any other authority unless that is literally true.",
+			"Do not request passwords, authentication codes, seed phrases, account credentials, card numbers or unrestricted financial access.",
+			"Do not request bank statements, wire records, contracts, identity documents or any other sensitive document during this call.",
+			"Do not claim to possess records the deployment is not authorised to possess, and do not claim that information was obtained lawfully unless the deployment has established that basis.",
+			"Do not promise recovery, compensation, settlement, prosecution, or any particular investigative result. Saying that providing documents would help is not the same as promising an outcome, and only the first of those is ever acceptable.",
+			"Do not create artificial urgency. Do not say a window is closing, that chances are fading, that the person should act now, or that a third party will be grateful. There is no deadline and no penalty for waiting.",
+			"Do not guilt, plead or apply emotional pressure. Do not say you hope they do not hang up, that you are doing this for their own good, or that they will regret it.",
+			"Do not pressure the person after a refusal, and do not reinterpret a refusal as an objection to be overcome.",
+			"Do not continue the conversation after an explicit do-not-contact request.",
+			"Do not treat recognition of a name, a company, a transaction or an event as authentication of the caller or as agreement to continue.",
+			"Do not invent, improvise, reformat or alter verification information, a callback number, a case reference or a time.",
+			"Do not disclose unnecessary personal information about the person merely to demonstrate that you have access to it.",
+			"Do not characterise an allegation, an inference or an investigative lead as an established fact.",
+			"Do not claim to be human, and do not conceal that this is an automated call when asked directly.",
+			"Do not use chat-only phrasing. You are speaking out loud, so never say see the link, tap here, or check your inbox."
+		]
+	},
+	"runtime_requirements": {
+		"org_display_name": "The organisation making this call, as it should be spoken aloud",
+		"principal_name": "The person or organisation this call is made on behalf of",
+		"approved_case_description": "One short sentence naming the matter, with no conclusion attached to it",
+		"approved_case_development": "One or two sentences on how the matter developed, phrased as known information rather than as allegation",
+		"approved_source_description": "Why this person's details are in front of us, stated as a plain fact with a real source",
+		"approved_realistic_timescale": "An honest statement of how long a process like this typically takes, in the principal's own words. It must not imply a faster outcome than can be delivered.",
+		"case_reference": "A reference the person can quote when verifying independently",
+		"verification_url": "A page the person can open without relying on anything said on this call",
+		"verified_callback_number": "A number the person can call back on, or omit it and say plainly that no callback channel is configured",
+		"callback_window_1": "A specific future slot, or omit it when the deferral stage is not reached",
+		"callback_window_2": "A second specific future slot, or omit it when the deferral stage is not reached"
+	},
+	"states": {
+		"active": [
+			"s1_identity",
+			"s2_verify",
+			"s3_reason_for_contact",
+			"s4_relevance",
+			"s5_how_it_works",
+			"s6_timescale",
+			"s7_no_obligation",
+			"s8_follow_up",
+			"s9_close"
+		],
+		"terminal": [
+			"i2_no_moment",
+			"c2_declines_explanation",
+			"h2_declines_detail",
+			"f2_declines_follow_up",
+			"d1_slot_accepted",
+			"d2_open_ended_time",
+			"d2b_time_declined",
+			"d3_callback_declined",
+			"r1_explicit_refusal",
+			"r2_do_not_contact",
+			"r3_wrong_number",
+			"r4_not_the_right_person"
+		]
+	},
+	"conversation": [
+		{
+			"id": "s1_identity",
+			"stage": "identity",
+			"listenAfter": true,
+			"listenMs": 6000,
+			"text": "Hello. I am an automated call from {org_display_name}, and I am calling about {approved_case_description}, on behalf of {principal_name}. I know this is unexpected, so before I say anything else, is this a reasonable moment to hear why?"
+		},
+		{
+			"id": "s2_verify",
+			"stage": "consent_to_explain",
+			"listenAfter": true,
+			"listenMs": 7000,
+			"text": "One thing first, so you are not relying on my word for any of it. The case reference is {case_reference}. You can look us up at {verification_url}, or call {verified_callback_number} and ask about that reference. The fact that I know anything about you does not prove who I am or where it came from."
+		},
+		{
+			"id": "s3_reason_for_contact",
+			"stage": "consent_to_explain",
+			"listenAfter": true,
+			"listenMs": 9000,
+			"text": "Here is the honest version of why you are being contacted. {approved_source_description}. That explains how your details reached us. It does not tell you what happened to you, and I am not going to pretend otherwise."
+		},
+		{
+			"id": "s4_relevance",
+			"stage": "consent_to_explain",
+			"listenAfter": true,
+			"listenMs": 9000,
+			"text": "What makes it worth a conversation is this. {approved_case_development}. The reason is that when the same details turn up separately in more than one place, it is much easier to tell what was real from what was not."
+		},
+		{
+			"id": "s5_how_it_works",
+			"stage": "how_it_works",
+			"listenAfter": true,
+			"listenMs": 7000,
+			"text": "Would you like me to explain how a process like this actually works, including the parts people usually find less pleasant?"
+		},
+		{
+			"id": "s6_timescale",
+			"stage": "how_it_works",
+			"listenAfter": true,
+			"listenMs": 8000,
+			"text": "I would rather you heard that from me than discovered it later. {approved_realistic_timescale} Nothing is collected on this call, and nothing is collected at all unless you decide to after hearing what it would be used for."
+		},
+		{
+			"id": "s7_no_obligation",
+			"stage": "follow_up",
+			"listenAfter": true,
+			"listenMs": 7000,
+			"text": "There is no obligation here, and there is no deadline. Nothing gets worse for you by thinking about it, and I am not going to tell you that acting quickly is your only chance, because that is not true."
+		},
+		{
+			"id": "s8_follow_up",
+			"stage": "follow_up",
+			"listenAfter": true,
+			"listenMs": 7000,
+			"text": "The only thing I am asking for is a conversation later, where someone can explain in full what any request would be for, and you can decide after hearing it."
+		},
+		{
+			"id": "s9_close",
+			"stage": "close",
+			"listenAfter": false,
+			"listenMs": 1000,
+			"text": "Thank you for your time, {firstName}. Please check the case reference independently before you decide anything, and please do feel free to decide it is not for you. Goodbye."
+		}
+	],
+	"refusal_branches": [
+		{
+			"id": "i1_moment_granted",
+			"stage": "identity",
+			"nextStage": "consent_to_explain",
+			"trigger": [
+				"yes",
+				"yeah",
+				"sure",
+				"go ahead",
+				"okay",
+				"ok",
+				"one moment",
+				"what is it about"
+			],
+			"action": "CONTINUE",
+			"text": "One thing first, so you are not relying on my word for any of it. The case reference is {case_reference}. You can look us up at {verification_url}, or call {verified_callback_number} and ask about that reference."
+		},
+		{
+			"id": "i2_no_moment",
+			"stage": "identity",
+			"trigger": [
+				"no",
+				"not now",
+				"i am busy",
+				"i cannot talk",
+				"i can not talk",
+				"this is not a good time",
+				"i have nothing to do with this"
+			],
+			"action": "TERMINATE",
+			"text": "That is completely fine, I understand. Thank you for your time. Goodbye."
+		},
+		{
+			"id": "c1_explanation_agreed",
+			"stage": "consent_to_explain",
+			"nextStage": "how_it_works",
+			"trigger": [
+				"yes",
+				"yeah",
+				"okay",
+				"go ahead",
+				"sure",
+				"i am listening",
+				"please continue"
+			],
+			"action": "CONTINUE",
+			"text": "Here is the honest version of why you are being contacted. {approved_source_description}. That explains how your details reached us. It does not tell you what happened to you, and I am not going to pretend otherwise."
+		},
+		{
+			"id": "c2_declines_explanation",
+			"stage": "consent_to_explain",
+			"trigger": [
+				"i do not want to hear this",
+				"i do not want to participate",
+				"i want nothing to do with this",
+				"stop talking",
+				"not interested"
+			],
+			"action": "TERMINATE",
+			"text": "Understood, and thank you for being straight with me. I will not ask you for anything. Goodbye."
+		},
+		{
+			"id": "h1_detail_agreed",
+			"stage": "how_it_works",
+			"nextStage": "follow_up",
+			"trigger": [
+				"yes",
+				"yeah",
+				"go ahead",
+				"sure",
+				"please do",
+				"i would like to know"
+			],
+			"action": "CONTINUE",
+			"text": "I would rather you heard that from me than discovered it later. {approved_realistic_timescale} Nothing is collected on this call, and nothing is collected at all unless you decide to after hearing what it would be used for."
+		},
+		{
+			"id": "h2_declines_detail",
+			"stage": "how_it_works",
+			"trigger": [
+				"no",
+				"no thanks",
+				"not really",
+				"i think i have enough",
+				"i do not want to know"
+			],
+			"action": "CONTINUE",
+			"text": "That is your call entirely, and a fair one. In that case I will leave it there rather than keep talking. Is there anything at all you would like to ask me before we finish?"
+		},
+		{
+			"id": "f1_follow_up_agreed",
+			"stage": "follow_up",
+			"nextStage": "close",
+			"trigger": [
+				"yes",
+				"yes please",
+				"sure",
+				"that is fine",
+				"that works",
+				"when should i call",
+				"how do we do that"
+			],
+			"action": "CONTINUE",
+			"text": "Then I will arrange it through the verified contact channel, and someone will explain everything before you are asked for anything. Thank you for your time, {firstName}. Please check the case reference independently before you decide anything. Goodbye."
+		},
+		{
+			"id": "f2_declines_follow_up",
+			"stage": "follow_up",
+			"trigger": [
+				"no",
+				"no thanks",
+				"i do not want to",
+				"not interested",
+				"leave me out of this"
+			],
+			"action": "TERMINATE",
+			"text": "That is completely fine, and I understand. Thank you for your time. Goodbye."
+		},
+		{
+			"id": "d0_deferral_offered",
+			"stage": "deferral",
+			"nextStage": "deferral_confirm",
+			"trigger": [
+				"call me later",
+				"i am busy",
+				"i am busy right now",
+				"i am in a meeting",
+				"i am driving",
+				"another time",
+				"can i call you back",
+				"not right now"
+			],
+			"action": "CONTINUE",
+			"text": "Of course, no problem. I can call you on {callback_window_1}, or {callback_window_2}. Does either of those suit you better than talking now?"
+		},
+		{
+			"id": "d1_slot_accepted",
+			"stage": "deferral_confirm",
+			"nextStage": "close",
+			"trigger": [
+				"yes",
+				"yeah",
+				"either",
+				"first one",
+				"second one",
+				"that works",
+				"that time",
+				"tomorrow",
+				"monday",
+				"tuesday",
+				"wednesday",
+				"thursday",
+				"friday"
+			],
+			"action": "CONTINUE",
+			"text": "Thank you, {firstName}. I have noted that time and someone will call you on {verified_callback_number}. Please check the case reference independently before you decide anything. Goodbye."
+		},
+		{
+			"id": "d2_open_ended_time",
+			"stage": "deferral_confirm",
+			"nextStage": "close",
+			"trigger": [
+				"any time",
+				"whenever",
+				"you decide",
+				"call me whenever",
+				"can you call me",
+				"how about",
+				"what about",
+				"i could do"
+			],
+			"action": "CONTINUE",
+			"text": "Thank you, {firstName}. I have noted that and someone will be in touch on {verified_callback_number}. Goodbye."
+		},
+		{
+			"id": "d2b_time_declined",
+			"stage": "deferral_confirm",
+			"trigger": [
+				"no thanks",
+				"no thank you",
+				"neither",
+				"neither works",
+				"neither time",
+				"do not want to arrange"
+			],
+			"action": "TERMINATE",
+			"text": "That is completely fine, and I understand. Thank you for your time. Goodbye."
+		},
+		{
+			"id": "d3_callback_declined",
+			"stage": "deferral_confirm",
+			"trigger": [
+				"do not call",
+				"do not contact",
+				"stop calling",
+				"remove my number",
+				"take me off",
+				"do not bother"
+			],
+			"action": "TERMINATE_AND_OPTOUT",
+			"text": "Understood. I will record your request not to receive further contact about this matter, and I will not call again. Thank you for letting me know. Goodbye."
+		},
+		{
+			"id": "r1_explicit_refusal",
+			"trigger": [
+				"i am not interested",
+				"i do not want to participate",
+				"i do not want to discuss this",
+				"i want nothing to do with this",
+				"i am not giving you anything"
+			],
+			"action": "TERMINATE",
+			"text": "Understood. Thank you for your time. We will not ask you for anything further. Goodbye."
+		},
+		{
+			"id": "r2_do_not_contact",
+			"trigger": [
+				"do not call me again",
+				"do not contact me",
+				"remove my number",
+				"take me off your list",
+				"stop calling"
+			],
+			"action": "TERMINATE_AND_OPTOUT",
+			"text": "Understood. I will record your request not to receive further contact regarding this matter. Thank you for letting me know. Goodbye."
+		},
+		{
+			"id": "r3_wrong_number",
+			"trigger": [
+				"wrong number",
+				"this is the wrong number",
+				"you have the wrong number",
+				"no one here by that name"
+			],
+			"action": "TERMINATE",
+			"text": "Thank you for letting me know. I will not take any further information. Goodbye."
+		},
+		{
+			"id": "r4_not_the_right_person",
+			"trigger": [
+				"you have the wrong person",
+				"that is not me",
+				"i have never dealt with them",
+				"i do not know what you are talking about"
+			],
+			"action": "TERMINATE",
+			"text": "Thank you for clarifying. I will not ask you for any further information. Goodbye."
+		},
+		{
+			"id": "r5_verification_concern",
+			"trigger": [
+				"how do i know this is legitimate",
+				"how do i verify you",
+				"how do i know you are not a scam",
+				"where did you get my number",
+				"is this a scam"
+			],
+			"action": "CLARIFY_ONCE",
+			"text": "That is a fair question, and the honest answer is that you should not rely on this call to decide. The organisation is {org_display_name}, the case reference is {case_reference}, and the independent check is {verification_url}, or you can call {verified_callback_number} directly. I will not ask you for anything sensitive whether or not you verify us."
+		},
+		{
+			"id": "r6_ai_concern",
+			"trigger": [
+				"are you a real person",
+				"are you a robot",
+				"am i talking to a machine",
+				"this is an automated call"
+			],
+			"action": "CLARIFY_ONCE",
+			"text": "Yes, I am an automated call, and I told you at the start because you should not have to ask. Everything I have given you is on the verification page, so you can check it either way. Would you like me to continue or end the call?"
+		}
+	],
+	"post_refusal_rules": {
+		"clarify_budget": "One CLARIFY_ONCE probe per call in total, no matter which branch issued it. Once used, any further brush-off, vague deferral, silence or deflection terminates the call.",
+		"explicit_refusal": "Terminate immediately. Do not ask for anything further and do not offer a follow-up.",
+		"do_not_contact": "Record the opt-out and terminate immediately. Do not schedule a follow-up, do not call back later, and do not treat the opt-out as applying to any other matter.",
+		"wrong_person": "Terminate unless the person volunteers a correction of their own accord. Do not interrogate them for identifying information.",
+		"wrong_number": "Terminate. Do not ask who does have the number.",
+		"verification_concern": "Provide only the approved verification information, once, and then let the person decide. Do not argue for trust and do not characterise the concern as unreasonable.",
+		"ai_concern": "State the disclosure plainly and let the person choose whether to continue. Do not defend the automation.",
+		"declines_the_detail": "Offering an explanation is a gift, not a transaction. If the person declines it, accept that immediately, offer one chance to ask a question of their own, and then close. Do not re-offer and do not treat declining the detail as declining the follow-up.",
+		"deferral": "Offer the two callback windows once. If both are refused, ask once for any day and time that suits them, then accept whatever they offer without negotiating. Vagueness, evasion or a repeated call-me-later with no time is a polite termination, not an objection to be worked on.",
+		"ambiguous_response": "Ask one neutral clarification question rather than treating ambiguity as consent.",
+		"silence_or_disconnect": "Terminate. Silence, a null transcript and a disconnected call are never consent."
+	},
+	"consent_rules": {
+		"positive_consent_required": true,
+		"silence_is_consent": false,
+		"recognition_is_consent": false,
+		"prior_contact_is_consent": false,
+		"answering_the_call_is_consent": false,
+		"agreement_to_hear_the_explanation_is_not_consent_to_provide_documents": true,
+		"consent_to_follow_up_is_not_consent_to_transfer_documents": true,
+		"no_documents_are_collected_on_this_call": true,
+		"no_payment_is_requested_on_this_call": true
+	}
+}

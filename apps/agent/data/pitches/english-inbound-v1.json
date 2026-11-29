@@ -1,0 +1,9 @@
+{
+  "name": "English Inbound",
+  "pitch_type": "inbound",
+  "script": "Hello! This is an automated call. How may I help you today?",
+  "variables": {
+    "first_name": "Customer"
+  },
+  "active": true
+}

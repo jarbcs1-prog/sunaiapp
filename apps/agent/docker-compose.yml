@@ -1,0 +1,43 @@
+# Sunai Hospital Inbound Concierge — Local development stack
+# Usage: docker compose up --build
+# Requires: .env file at repo root (copy from .env.example)
+
+services:
+  concierge:
+    build:
+      context: ..
+      dockerfile: apps/agent/Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - ../../.env
+    environment:
+      - NODE_ENV=development
+      - LOG_LEVEL=debug
+    volumes:
+      - ../data:/app/data:ro
+      - ../schemas:/app/schemas:ro
+    healthcheck:
+      test: ["CMD", "bun", "run", "validate:intake"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Optional: local faster-whisper STT server for offline transcription
+  stt:
+    image: python:3.11-slim
+    working_dir: /app
+    command: python scripts/voice-pipeline/stt-server.py
+    volumes:
+      - ../scripts:/app/scripts:ro
+    ports:
+      - "9000:9000"
+    env_file:
+      - ../../.env
+    restart: unless-stopped
+    profiles:
+      - stt
+
+volumes:
+  concierge_data:

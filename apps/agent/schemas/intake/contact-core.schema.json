@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaicalls.github.io/intake-schemas/intake/v1/contact-core.schema.json",
+  "title": "Contact Core",
+  "description": "Shared caller-identity and intent fragment that every outcome schema references. Defining it once guarantees a consistent contact shape across verticals. At least one of `phone`, `email`, or `name` should be present (expressed via `anyOf`). This file also hosts the cross-cutting `$defs` (urgency, intake_status, escalation, time_slot, postal_address, money) reused by the other schemas.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The caller's full name, captured only if they state it. Do not use placeholders such as 'Caller' or 'Unknown' — omit the field instead."
+    },
+    "first_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Given name, when the caller's name can be split."
+    },
+    "last_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Family name, when the caller's name can be split."
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email address in standard form (e.g. taylor@example.com)."
+    },
+    "phone": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\+?[0-9\\s\\-()]{7,20}$",
+      "description": "Callback phone number in E.164 or a clearly formatted national form (e.g. +15551234567)."
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the caller wants, in their own framing (e.g. 'Wants a quote to replace a water heater')."
+    },
+    "preferred_contact_method": {
+      "type": "string",
+      "enum": ["phone", "email", "sms"],
+      "description": "How the caller prefers to be reached back."
+    }
+  },
+  "anyOf": [
+    { "required": ["phone"] },
+    { "required": ["email"] },
+    { "required": ["name"] }
+  ],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "name": "Jordan Rivera",
+      "first_name": "Jordan",
+      "last_name": "Rivera",
+      "email": "jordan.rivera@example.com",
+      "phone": "+15555550182",
+      "intent": "Wants to book a furnace tune-up",
+      "preferred_contact_method": "phone"
+    }
+  ],
+  "$defs": {
+    "urgency": {
+      "title": "Urgency",
+      "description": "How time-sensitive the caller's need is. The `emergency` tier is the signal an integrator should treat as escalation-worthy.",
+      "type": "string",
+      "enum": ["low", "medium", "high", "emergency"]
+    },
+    "intake_status": {
+      "title": "Intake Status",
+      "description": "How the intake itself resolved on this call — not the status of any downstream action.",
+      "type": "string",
+      "enum": ["complete", "needs_followup", "needs_clarification", "could_not_complete"]
+    },
+    "escalation": {
+      "title": "Escalation",
+      "description": "Reusable escalation block. Present only when the call needs a human to act. JSON Schema can describe its shape but cannot enforce the policy that decides WHEN to escalate — that is the integrator's job (see docs).",
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "description": "True when this intake needs a human to act. Set false (or omit the whole block) when no escalation is warranted."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Human-readable reason, e.g. 'No heat, infant in the home'."
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "recommended_action": {
+          "type": "string",
+          "description": "What a human should do next, e.g. 'Call back within 15 minutes'."
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional hard deadline by which the action should happen."
+        }
+      },
+      "required": ["required", "reason", "severity", "recommended_action"],
+      "additionalProperties": false
+    },
+    "time_slot": {
+      "title": "Time Slot",
+      "description": "A requested date and time. `date` is a calendar date; `time` is a local clock time the integrator interprets against `timezone` or business defaults.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Calendar date in YYYY-MM-DD."
+        },
+        "time": {
+          "type": "string",
+          "description": "Local clock time, e.g. '14:30' or '2:30 PM'."
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Requested duration in minutes, when known."
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "IANA timezone name, e.g. 'America/New_York'."
+        }
+      },
+      "required": ["date", "time"],
+      "additionalProperties": false
+    },
+    "time_range": {
+      "title": "Time Range",
+      "description": "An open time window the caller is available in or a service is requested within.",
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Window start (ISO 8601 date-time)."
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Window end (ISO 8601 date-time)."
+        }
+      },
+      "required": ["start"],
+      "additionalProperties": false
+    },
+    "postal_address": {
+      "title": "Postal Address",
+      "description": "A street address. Country defaults to the integrator's locale when omitted.",
+      "type": "object",
+      "properties": {
+        "line1": { "type": "string", "description": "Street address line 1." },
+        "line2": { "type": "string", "description": "Unit, suite, or apartment." },
+        "city": { "type": "string" },
+        "state": { "type": "string", "description": "State, province, or region." },
+        "postal_code": { "type": "string", "description": "ZIP or postal code." },
+        "country": { "type": "string", "description": "ISO 3166-1 alpha-2 country code, e.g. 'US'." }
+      },
+      "required": ["line1", "city", "state", "postal_code"],
+      "additionalProperties": false
+    },
+    "money": {
+      "title": "Money",
+      "description": "An amount with an explicit ISO 4217 currency code.",
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 currency code, e.g. 'USD'."
+        }
+      },
+      "required": ["amount", "currency"],
+      "additionalProperties": false
+    },
+    "note": {
+      "title": "Note",
+      "description": "A timestamped free-text note attached to a captured lead.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["body"],
+      "additionalProperties": false
+    }
+  }
+}

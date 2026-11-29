@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kaicalls.github.io/intake-schemas/intake/v1/hospital.schema.json",
+  "title": "Hospital Config Schema",
+  "type": "object",
+  "required": ["persona", "capabilities_summary", "entity", "catalog", "faq", "intake_slots", "escalation"],
+  "properties": {
+    "persona": {
+      "type": "object",
+      "required": ["name", "role", "language", "register"],
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "language": { "type": "string" },
+        "register": { "type": "string" }
+      }
+    },
+    "capabilities_summary": { "type": "string" },
+    "entity": {
+      "type": "object",
+      "required": ["id", "name", "shortName", "address", "phone", "email", "departments", "doctors", "services", "intake_slots"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "shortName": { "type": "string" },
+        "legalName": { "type": "string" },
+        "cui": { "type": "string" },
+        "address": { "type": "string" },
+        "zip": { "type": "string" },
+        "city": { "type": "string" },
+        "county": { "type": "string" },
+        "country": { "type": "string" },
+        "phone": { "type": "string" },
+        "emergencyPhone": { "type": "string" },
+        "fax": { "type": "string" },
+        "email": { "type": "string" },
+        "website": { "type": "string" },
+        "dpo_email": { "type": "string" },
+        "privacy_url": { "type": "string" },
+        "hours": { "type": "object" },
+        "emergencyHours": { "type": "string" },
+        "floors": { "type": "integer", "minimum": 1 },
+        "departments": { "type": "array" },
+        "doctors": { "type": "array" },
+        "services": { "type": "array", "items": { "type": "string" } },
+        "details": { "type": "string" },
+        "urgent_keywords": { "type": "array", "items": { "type": "string" } },
+        "insurance_partners": { "type": "array", "items": { "type": "string" } },
+        "gdpr": {
+          "type": "object",
+          "properties": {
+            "regulation": { "type": "string" },
+            "lawful_basis": { "type": "string" },
+            "data_retention_days": { "type": "integer" },
+            "consent_required": { "type": "boolean" },
+            "dpo_contact": { "type": "string" },
+            "privacy_notice_url": { "type": "string" },
+            "right_to_access": { "type": "boolean" },
+            "right_to_erasure": { "type": "boolean" },
+            "right_to_portability": { "type": "boolean" },
+            "breach_notification_hours": { "type": "integer" },
+            "medical_data_special_category": { "type": "boolean" },
+            "call_recording_disclosure": { "type": "string" }
+          }
+        },
+        "intake_slots": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "catalog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description_ro", "department", "duration_minutes", "demo_availability"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description_ro": { "type": "string" },
+          "department": { "type": "string" },
+          "doctor": { "type": ["string", "null"] },
+          "duration_minutes": { "type": "integer", "minimum": 1 },
+          "rate_ro": { "type": "string" },
+          "demo_availability": { "type": ["boolean", "string"] }
+        }
+      }
+    },
+    "faq": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["topic", "question_examples", "answer_ro"],
+        "properties": {
+          "topic": { "type": "string" },
+          "question_examples": { "type": "array", "items": { "type": "string" } },
+          "answer_ro": { "type": "string" }
+        }
+      }
+    },
+    "intake_slots": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "escalation": {
+      "type": "object",
+      "required": ["enabled", "handoff_message_ro"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "handoff_message_ro": { "type": "string" },
+        "gdpr_compliant": { "type": "boolean" },
+        "data_retention_days": { "type": "integer" },
+        "breach_notification_hours": { "type": "integer" },
+        "dpo_email": { "type": "string" },
+        "consent_required": { "type": "boolean" },
+        "right_to_access": { "type": "boolean" },
+        "right_to_erasure": { "type": "boolean" },
+        "right_to_portability": { "type": "boolean" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

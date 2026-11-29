@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "industry": "real_estate",
+    "call_type": "after_hours_callback",
+    "agent": "Alex",
+    "agency": "Raw Ideas",
+    "language": "ro",
+    "generated": "2026-11-12",
+    "schema_version": "intake/v1",
+    "intake_schema": "missed-call-followup",
+    "crm_mapping": {
+      "contact.name": "Caller name/organization",
+      "contact.phone": "Callback details.phone",
+      "contact.email": "Callback details.email",
+      "contact.intent": "Caller intent",
+      "contact.preferred_contact_method": "Callback details.preferred_method",
+      "intake_status": "Qualification status",
+      "escalation.reason": "Outstanding questions",
+      "escalation.recommended_action": "Agreed next action",
+      "escalation.severity": "Urgency",
+      "escalation.deadline": "Promised timeframe",
+      "notes": "Outstanding questions",
+      "call_meta": "Industry-specific details.call_meta",
+      "reason_for_call": "Need/requested outcome",
+      "voicemail_transcript": "Industry-specific details.voicemail_transcript",
+      "callback_window": "Promised timeframe",
+      "urgency": "Urgency"
+    },
+    "example_payload": {
+      "contact": {
+        "name": "Agentie Imobiliare CityHome SRL",
+        "phone": "+40732234568",
+        "intent": "Vizionare proprietate",
+        "preferred_contact_method": "phone",
+        "email": "contact@cityhome.ro"
+      },
+      "call_meta": {
+        "received_at": "2026-07-08T02:00:00Z",
+        "direction": "inbound",
+        "answered": false
+      },
+      "reason_for_call": "After-hours message",
+      "voicemail_transcript": "Please call me back during business hours.",
+      "callback_window": {
+        "start": "2026-07-08T08:00:00Z",
+        "end": "2026-07-08T12:00:00Z"
+      },
+      "urgency": "medium",
+      "intake_status": "needs_followup"
+    }
+  },
+  "script_structure": {
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Availability & Welcome",
+        "objective": "Explicați clar disponibilitatea actuală și oferiți ajutor în cadrul competențelor agentului*",
+        "dialogue": [
+          "Alex: \"Bună ziua! Sunt Sunai, recepționera virtuală pentru imobiliare. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?\"",
+          "Alex: \"Înainte să continuăm, este cineva în pericol imediant sau este o chestiune urgentă de siguranță?\""
+        ]
+      },
+      {
+        "id": "phase-2",
+        "title": "Reason for Calling",
+        "objective": "Capturați scopul și urgență solicitării*",
+        "dialogue": [
+          "Alex: \"Ce sperați să discutați cu echipa?\"",
+          "Alex: \"Există un termen limită sau un motiv pentru care aceasta necesită atenție înainte de următoara zi lucrătoare?\""
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Essential Details",
+        "objective": "Colectați detalii de contact și solicitare corecte cu permisiune*",
+        "dialogue": []
+      },
+      {
+        "id": "phase-4",
+        "title": "Urgency & Routing",
+        "objective": "Identificați urgențele sau chestiunile sensibile la timp și urmați procesul de escaladare aprobat*",
+        "dialogue": [
+          "Alex: \"Voi înregistra urgența și voi urma procedura de escaladare corespunzătoare.\""
+        ]
+      },
+      {
+        "id": "phase-5",
+        "title": "Callback Commitment",
+        "objective": "Stabiliți așteptări realiste și confirmați detaliile de urmare*",
+        "dialogue": [
+          "Alex: \"Pot să iau numele dumneavoastră, numărul preferat de apelare înapoi și o scurtă descriere a ceea ce aveți nevoie?\"",
+          "Alex: \"Ce interval orar este în general potrivit pentru o apelare înapoi?\"",
+          "Alex: \"Voi trimite cererea de apelare înapoi. Pot confirma că a fost primită doar după ce sistemul o acceptă.\""
+        ]
+      }
+    ]
+  },
+  "intake_schema": "missed-call-followup",
+  "crm_mapping": {
+    "contact.name": "Nume apelant/organizatie",
+    "contact.phone": "Telefon apelant",
+    "contact.email": "Email apelant",
+    "contact.intent": "Intenta apelant",
+    "contact.preferred_contact_method": "Metoda preferata de contact",
+    "intake_status": "Starea calificarii",
+    "escalation.reason": "Intrebari nerezolvate",
+    "escalation.recommended_action": "Actiunea urmatoare convenita",
+    "escalation.severity": "Urgenta",
+    "escalation.deadline": "Intervalul promís",
+    "notes": "Intrebari nerezolvate",
+    "call_meta": "Industry-specific details.call_meta",
+    "reason_for_call": "Rezultatul cerut/dorit",
+    "voicemail_transcript": "Industry-specific details.voicemail_transcript",
+    "callback_window": "Intervalul promís",
+    "urgency": "Urgenta"
+  },
+  "example_payload": {
+    "contact": {
+      "name": "Agentie Imobiliare CityHome SRL",
+      "phone": "+40732234568",
+      "intent": "Vizionare proprietate",
+      "preferred_contact_method": "phone",
+      "email": "contact@cityhome.ro"
+    },
+    "call_meta": {
+      "received_at": "2026-07-08T02:00:00Z",
+      "direction": "inbound",
+      "answered": false
+    },
+    "reason_for_call": "After-hours message",
+    "voicemail_transcript": "Please call me back during business hours.",
+    "callback_window": {
+      "start": "2026-07-08T08:00:00Z",
+      "end": "2026-07-08T12:00:00Z"
+    },
+    "urgency": "medium",
+    "intake_status": "needs_followup"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Hospitality Config Schema",
+  "type": "object",
+  "required": ["persona", "capabilities_summary", "catalog", "faq", "intake_slots", "escalation"],
+  "properties": {
+    "persona": {
+      "type": "object",
+      "required": ["name", "role", "language", "register"],
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "language": { "type": "string" },
+        "register": { "type": "string" }
+      }
+    },
+    "capabilities_summary": { "type": "string" },
+    "catalog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description_ro", "capacity", "rate_per_night", "key_features", "demo_availability"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description_ro": { "type": "string" },
+          "capacity": { "type": "integer", "minimum": 1 },
+          "rate_per_night": { "type": "string" },
+          "key_features": { "type": "array", "items": { "type": "string" } },
+          "demo_availability": { "type": ["boolean", "string"] }
+        }
+      }
+    },
+    "faq": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["topic", "question_examples", "answer_ro"],
+        "properties": {
+          "topic": { "type": "string" },
+          "question_examples": { "type": "array", "items": { "type": "string" } },
+          "answer_ro": { "type": "string" }
+        }
+      }
+    },
+    "intake_slots": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "escalation": {
+      "type": "object",
+      "required": ["enabled", "handoff_message_ro"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "handoff_message_ro": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

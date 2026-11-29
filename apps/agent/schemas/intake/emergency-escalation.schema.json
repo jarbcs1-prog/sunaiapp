@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaicalls.github.io/intake-schemas/intake/v1/emergency-escalation.schema.json",
+  "title": "Emergency Escalation",
+  "description": "A caller-stated emergency that must reach a human immediately. This schema IS the escalation contract: escalation is not optional here, it is the payload. Every valid instance is a 'must escalate' instance. The invalid fixture is a payload that should have been an emergency-escalation but omits a required gate field.",
+  "type": "object",
+  "properties": {
+    "contact": { "$ref": "contact-core.schema.json" },
+    "emergency_type": {
+      "type": "string",
+      "description": "Short label for the emergency, e.g. 'gas_leak', 'no_heat', 'flooding'."
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["high", "critical"],
+      "description": "Emergencies are high or critical by definition."
+    },
+    "recommended_action": {
+      "type": "string",
+      "description": "What a human must do now, e.g. 'Dispatch on-call technician immediately'."
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the emergency was reported (ISO 8601 date-time)."
+    },
+    "intake_status": { "$ref": "contact-core.schema.json#/$defs/intake_status" },
+    "location": {
+      "type": "string",
+      "description": "Where the emergency is, in free text if a full address is unavailable."
+    },
+    "details": {
+      "type": "string",
+      "description": "Additional context the caller gave."
+    },
+    "attempted_resolution": {
+      "type": "string",
+      "description": "What was already tried or advised on the call."
+    }
+  },
+  "required": [
+    "contact",
+    "emergency_type",
+    "severity",
+    "recommended_action",
+    "occurred_at",
+    "intake_status"
+  ],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "contact": {
+        "name": "Helen Ortiz",
+        "phone": "+15555550111",
+        "intent": "Reporting a gas smell in the building"
+      },
+      "emergency_type": "gas_leak",
+      "severity": "critical",
+      "recommended_action": "Advise caller to leave the building and call the gas utility; dispatch on-call technician immediately.",
+      "occurred_at": "2026-07-04T02:31:00Z",
+      "location": "Second-floor unit, 19 Cedar Street",
+      "details": "Strong gas smell near the kitchen, two occupants present.",
+      "attempted_resolution": "Caller turned off the stove; smell persists.",
+      "intake_status": "could_not_complete"
+    }
+  ]
+}

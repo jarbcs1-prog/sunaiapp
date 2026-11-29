@@ -1,0 +1,217 @@
+# Sunai - single-host AWS London demo stack.
+#
+# The host edge (systemd caddy.service, /etc/caddy/Caddyfile) terminates TLS on
+# 80/443 for sunaiapp.duckdns.org and reverse-proxies into this stack:
+#   /health             -> localhost:3011 (api)
+#   /inbound/*          -> localhost:3011 (public lead ingress: form, CSAT, booking)
+#   /api/*              -> localhost:3011 (tRPC + better-auth callbacks)
+#   /internal/voice/*   -> localhost:2001 (agent voice webhooks, optional)
+#   everything else     -> localhost:3010 (the Next.js app)
+# Postgres, backup and the agent are never exposed.
+#
+# First run:
+#   cp deploy/.env.example .env && edit .env
+#   docker compose build
+#   docker compose up -d migrate && docker compose up -d
+#   docker compose run --rm -e ALLOW_REMOTE_DB=1 seed   # optional demo data
+#
+name: sunai
+
+x-app-env: &app-env
+  env_file:
+    - .env
+  environment:
+    DATABASE_URL: postgresql://${POSTGRES_USER:-sunai}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/${POSTGRES_DB:-sunai}?schema=public
+    NODE_ENV: production
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sunai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-sunai}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-sunai} -d ${POSTGRES_DB:-sunai}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    mem_limit: 512m
+
+  migrate:
+    build:
+      context: .
+      target: api
+    working_dir: /app/packages/db
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sunai}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/${POSTGRES_DB:-sunai}?schema=public
+      ALLOW_REMOTE_DB: "1"
+    command: ["bun", "run", "db:push"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  seed:
+    build:
+      context: .
+      target: api
+    working_dir: /app/packages/db
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sunai}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/${POSTGRES_DB:-sunai}?schema=public
+      ALLOW_REMOTE_DB: "1"
+    command: ["bun", "run", "db:seed"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+    profiles: ["seed"]
+
+  api:
+    build:
+      context: .
+      target: api
+    <<: *app-env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sunai}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/${POSTGRES_DB:-sunai}?schema=public
+      NODE_ENV: production
+      PORT: "3001"
+    ports:
+      - "3011:3001"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3001/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+    mem_limit: 512m
+
+  app:
+    build:
+      context: .
+      target: app
+      args:
+        API_URL: ${API_PUBLIC_URL:-https://demo.example.com}
+    <<: *app-env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sunai}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/${POSTGRES_DB:-sunai}?schema=public
+      NODE_ENV: production
+      API_URL: http://api:3001
+      AGENT_URL: http://agent:2000
+    ports:
+      - "3010:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+      agent:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:3000/"]
+      interval: 20s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+    mem_limit: 1g
+
+  agent:
+    build:
+      context: .
+      target: agent
+    <<: *app-env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sunai}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/${POSTGRES_DB:-sunai}?schema=public
+      NODE_ENV: production
+      AGENT_URL: http://agent:2000
+    volumes:
+      - agent_recordings:/recordings
+      - agent_workflow:/app/apps/agent/.eve/.workflow-data
+    ports:
+      - "2001:2000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -s -o /dev/null -w '%{http_code}' http://localhost:2000/eve/v1/info | grep -Eq '^(200|401)$'",
+        ]
+      interval: 20s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+    mem_limit: 2g
+
+  # Re-homes the Vercel cron: Google mailbox/calendar sync every 5 minutes.
+  # Uses the CRON_SECRET from .env; harmless (503) when Google keys are unset.
+  sync:
+    image: curlimages/curl:latest
+    env_file:
+      - .env
+    entrypoint: ["sh", "-c"]
+    command:
+      - 'while true; do curl -fsS -X POST -H "Authorization: Bearer $$CRON_SECRET" http://api:3001/internal/sync/google || true; sleep 300; done'
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Re-asserts the fixed Elastic IP every five minutes. The script logs
+  # DuckDNS results and exits on errors so Docker's restart policy retries it.
+  duckdns:
+    image: curlimages/curl:latest
+    entrypoint: ["/bin/sh", "/usr/local/bin/duckdns-loop.sh"]
+    environment:
+      DUCKDNS_DOMAIN: ${DUCKDNS_DOMAIN:-sunaiapp}
+      DUCKDNS_TOKEN: ${DUCKDNS_TOKEN:?DUCKDNS_TOKEN must be set in .env}
+      DUCKDNS_IP: ${DUCKDNS_IP:?DUCKDNS_IP must be set in .env}
+    volumes:
+      - ./deploy/duckdns-loop.sh:/usr/local/bin/duckdns-loop.sh:ro
+    restart: unless-stopped
+
+  # Daily logical dump of the Postgres database to the db_backups volume.
+  # Kept for 14 days on a rolling window; restore instructions live in
+  # deploy/README.md. For real backup posture, ship these dumps off-box
+  # (S3 via aws cli in a sibling cron, or aws s3 sync).
+  backup:
+    image: postgres:17
+    env_file:
+      - .env
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      POSTGRES_USER: ${POSTGRES_USER:-sunai}
+      POSTGRES_DB: ${POSTGRES_DB:-sunai}
+    volumes:
+      - db_backups:/backups
+    entrypoint: ["sh", "-c"]
+    command:
+      - 'while true; do TS=$$(date +%Y%m%d-%H%M%S); pg_dump -h db -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -Fc -f "/backups/sunai-$$TS.dump" && find /backups -name "sunai-*.dump" -mtime +14 -delete; sleep 86400; done'
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # NOTE: no Caddy here by design. On the shared demo box the host Caddy on
+  # ports 80/443 (systemd caddy.service, /etc/caddy/Caddyfile) owns the edge
+  # and proxies sunaiapp.duckdns.org -> localhost:3010/3011/2001. If you deploy
+  # to a dedicated host instead, re-add a caddy service here and publish 80/443.
+
+volumes:
+  db_data:
+  db_backups:
+  agent_recordings:
+  agent_workflow:

@@ -1,0 +1,12 @@
+const fs = require("fs");
+const c = JSON.parse(fs.readFileSync("G:\\sunai\\apps\\agent\\data\\pitches\\inbound_scripts_json\\hospitality\\appointment_booking.json", "utf8"));
+console.log("=== Hospitality appointment_booking.json ===");
+console.log("Contact:", JSON.stringify(c.example_payload.contact));
+console.log("Service:", c.example_payload.service);
+console.log("Timezone:", c.example_payload.requested_slot.timezone);
+console.log("Phase-3 dialogue:");
+c.script_structure.phases.find(p => p.id === "phase-3").dialogue.forEach((l, i) => console.log("  " + i + ": " + l));
+console.log("");
+console.log("CRM mapping sample:");
+console.log("  contact.name:", c.crm_mapping["contact.name"]);
+console.log("  contact.phone:", c.crm_mapping["contact.phone"]);

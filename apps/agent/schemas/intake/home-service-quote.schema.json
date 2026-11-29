@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaicalls.github.io/intake-schemas/intake/v1/home-service-quote.schema.json",
+  "title": "Home Service Quote",
+  "description": "A trades / home-services inquiry (plumbing, HVAC, electrical, locksmith, cleaning, etc.) requesting a quote or a job. When `urgency` is `emergency` (burst pipe, no heat in winter, gas smell, lockout) the `escalation` block MUST be present with `required: true` and a high or critical severity.",
+  "type": "object",
+  "properties": {
+    "contact": { "$ref": "contact-core.schema.json" },
+    "service_type": {
+      "type": "string",
+      "description": "What the caller needs done, e.g. 'water heater repair'."
+    },
+    "service_address": { "$ref": "contact-core.schema.json#/$defs/postal_address" },
+    "urgency": { "$ref": "contact-core.schema.json#/$defs/urgency" },
+    "intake_status": { "$ref": "contact-core.schema.json#/$defs/intake_status" },
+    "problem_description": {
+      "type": "string",
+      "description": "Caller's description of the symptom or job in more detail."
+    },
+    "preferred_window": { "$ref": "contact-core.schema.json#/$defs/time_range" },
+    "quote": {
+      "type": "object",
+      "description": "A rough estimate range provided during the call, if any.",
+      "properties": {
+        "estimate_low": { "type": "number", "minimum": 0 },
+        "estimate_high": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      },
+      "additionalProperties": false
+    },
+    "property_type": {
+      "type": "string",
+      "description": "e.g. 'single_family', 'condo', 'commercial'."
+    },
+    "escalation": { "$ref": "contact-core.schema.json#/$defs/escalation" }
+  },
+  "required": ["contact", "service_type", "service_address", "urgency", "intake_status"],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "contact": {
+        "name": "Marcus Lee",
+        "phone": "+15555550199",
+        "intent": "Quote to replace a leaking water heater"
+      },
+      "service_type": "water heater replacement",
+      "service_address": {
+        "line1": "412 Birchwood Ave",
+        "city": "Madison",
+        "state": "WI",
+        "postal_code": "53703"
+      },
+      "urgency": "medium",
+      "problem_description": "40-gallon tank is leaking from the base, no hot water since this morning.",
+      "preferred_window": {
+        "start": "2026-07-09T08:00:00Z",
+        "end": "2026-07-09T17:00:00Z"
+      },
+      "quote": {
+        "estimate_low": 1200,
+        "estimate_high": 1800,
+        "currency": "USD"
+      },
+      "property_type": "single_family",
+      "intake_status": "complete"
+    }
+  ]
+}

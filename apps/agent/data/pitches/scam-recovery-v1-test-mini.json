@@ -1,0 +1,124 @@
+{
+	"id": "scam-recovery-v1-test-mini",
+	"name": "SIP pipe test",
+	"description": "A three-line loopback test for the SIP and audio path. It is not a sales conversation, it is not a disclosure script, and it must never be used against anyone who has not agreed to be tested. It exists to confirm that a call places, that audio reaches both directions, and that listening returns.",
+	"purpose": "Verify the telephony pipeline end to end. Says who and what the call is, asks for a single word back so the listening path is exercised, and closes. Requests nothing and offers nothing.",
+	"variables": ["firstName"],
+	"stages": [
+		{
+			"id": "identity",
+			"asks": "This is a test call. Do you know you are on a test line?",
+			"note": "The one and only question. There is no pitch, no reason for contact, and no follow-up to arrange."
+		},
+		{
+			"id": "close",
+			"asks": "No question. The test is finished.",
+			"note": "Terminal segment. Speak it, then end the call."
+		}
+	],
+	"policy": {
+		"identity_block": "There is nothing to configure. This pitch is a fixed line read to a line the recipient has already agreed to be tested on.",
+		"reason_for_contact": "This is a test. There is no commercial reason for the call and none may be invented to make it sound like there is.",
+		"forbidden": [
+			"Do not use this pitch against anyone who has not explicitly agreed to be tested.",
+			"Do not add a product, a price, a proposal, a follow-up offer or any question beyond the single confirmation asked.",
+			"Do not collect anything, ask for any detail, or request any response beyond a single word."
+		]
+	},
+	"runtime_requirements": {
+		"firstName": "The name of the person on the test line, or omit it and the name is left out of the line"
+	},
+	"states": {
+		"active": ["s1_identity", "s2_confirm_heard", "s3_close"],
+		"terminal": ["r1_end_now", "r2_do_not_contact"]
+	},
+	"conversation": [
+		{
+			"id": "s1_identity",
+			"stage": "identity",
+			"listenAfter": true,
+			"listenMs": 5000,
+			"text": "Hello {firstName}. This is a test call from your CRM voice agent. It is automated, and it is not a sales call. I am checking that the line carries audio in both directions."
+		},
+		{
+			"id": "s2_confirm_heard",
+			"stage": "identity",
+			"listenAfter": true,
+			"listenMs": 5000,
+			"text": "If you can hear me clearly, just say hello. That is all I need."
+		},
+		{
+			"id": "s3_close",
+			"stage": "close",
+			"listenAfter": false,
+			"listenMs": 1000,
+			"text": "Thank you, that is the test complete. Goodbye."
+		}
+	],
+	"refusal_branches": [
+		{
+			"id": "t1_heard",
+			"stage": "identity",
+			"nextStage": "close",
+			"trigger": [
+				"hello",
+				"hi",
+				"hey",
+				"yes",
+				"yeah",
+				"loud and clear",
+				"i can hear you"
+			],
+			"action": "CONTINUE",
+			"text": "Thank you, that is the test complete. Goodbye."
+		},
+		{
+			"id": "t2_not_heard",
+			"stage": "identity",
+			"nextStage": "close",
+			"trigger": [
+				"i cannot hear you",
+				"you are breaking up",
+				"there is no sound",
+				"i did not hear anything"
+			],
+			"action": "CLARIFY_ONCE",
+			"text": "I am sorry about that. I am sending the test line again now, so please just say hello once more."
+		},
+		{
+			"id": "r1_end_now",
+			"trigger": [
+				"stop",
+				"end the call",
+				"hang up",
+				"i did not agree to this"
+			],
+			"action": "TERMINATE",
+			"text": "Understood. I am ending the call now. Thank you for your time. Goodbye."
+		},
+		{
+			"id": "r2_do_not_contact",
+			"trigger": [
+				"do not call me",
+				"do not contact me",
+				"stop calling",
+				"remove my number"
+			],
+			"action": "TERMINATE_AND_OPTOUT",
+			"text": "Understood. I will record your request not to receive further contact. Thank you for letting me know. Goodbye."
+		}
+	],
+	"post_refusal_rules": {
+		"clarify_budget": "One CLARIFY_ONCE probe per call in total. If the line is still not clear after the repeat, terminate and report a failed audio test rather than trying again.",
+		"end_now": "Terminate immediately with no further speech.",
+		"do_not_contact": "Terminate immediately and record the opt-out, even on a test line. A do-not-contact request is treated exactly as seriously on a test as on a sales call.",
+		"silence_or_disconnect": "Terminate after the listen window closes. Silence is not consent, and it is not a pass for the audio test either."
+	},
+	"consent_rules": {
+		"line_owner_must_have_agreed_to_be_tested": true,
+		"silence_is_consent": false,
+		"answering_the_call_is_consent": false,
+		"this_pitch_collects_nothing": true,
+		"this_pitch_offers_nothing": true
+	}
+}

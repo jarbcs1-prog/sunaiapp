@@ -1,0 +1,18 @@
+{
+  "name": "Platforma SaaS CloudFlow SRL",
+  "shortName": "CloudFlow",
+  "address": "Strada Polonă nr. 7, etaj 6, sector 1, Bucuresti",
+  "phone": "+40743234568",
+  "email": "sales@cloudflow.ro",
+  "website": "www.cloudflow.ro",
+  "floors": 6,
+  "rooms": 8,
+  "services": [
+    "software ca serviciu",
+    "hosting cloud",
+    "API integrari",
+    "analiza date",
+    "asistenta tehnica"
+  ],
+  "details": "Platforma SaaS cu 8 de birouri pe 6 etaje, software ca serviciu pentru gestionarea afacerii, hosting cloud si integrari API."
+}

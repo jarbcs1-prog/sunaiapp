@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaicalls.github.io/intake-schemas/intake/v1/crm-handoff.schema.json",
+  "title": "CRM Handoff",
+  "description": "A provider-agnostic envelope for pushing a captured lead to any CRM. The interop layer: wraps `contact-core`, normalizes notes / tags / custom fields, optionally nests the original vertical payload under `intake`, and passes `escalation` through so downstream routing can react. It does not originate escalation — it carries it forward.",
+  "type": "object",
+  "properties": {
+    "contact": { "$ref": "contact-core.schema.json" },
+    "source": {
+      "type": "string",
+      "description": "Where this lead came from, e.g. 'inbound_call', 'website', 'referral'."
+    },
+    "intake_status": { "$ref": "contact-core.schema.json#/$defs/intake_status" },
+    "lead_status": {
+      "type": "string",
+      "enum": ["new", "qualified", "needs_followup", "won", "lost"],
+      "description": "Neutral pipeline stage; map it to your CRM's own stages."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Free-form labels to apply on the CRM record."
+    },
+    "notes": {
+      "type": "array",
+      "items": { "$ref": "contact-core.schema.json#/$defs/note" },
+      "description": "Timestamped notes to attach to the CRM record."
+    },
+    "custom_fields": {
+      "type": "object",
+      "description": "Open bag for CRM-specific fields. The only place additional keys are allowed.",
+      "additionalProperties": true
+    },
+    "intake": {
+      "description": "The original vertical payload, so the captured outcome travels with the handoff. Loosely typed on purpose; strict nesting is opt-in.",
+      "oneOf": [
+        { "$ref": "appointment-request.schema.json" },
+        { "$ref": "home-service-quote.schema.json" },
+        { "$ref": "event-rental-lead.schema.json" },
+        { "$ref": "restaurant-reservation.schema.json" },
+        { "$ref": "missed-call-followup.schema.json" },
+        { "$ref": "emergency-escalation.schema.json" }
+      ]
+    },
+    "escalation": { "$ref": "contact-core.schema.json#/$defs/escalation" }
+  },
+  "required": ["contact", "source", "intake_status"],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "contact": {
+        "name": "Marcus Lee",
+        "phone": "+15555550199",
+        "intent": "Quote to replace a leaking water heater"
+      },
+      "source": "inbound_call",
+      "lead_status": "qualified",
+      "tags": ["plumbing", "water-heater"],
+      "notes": [
+        {
+          "title": "Call summary",
+          "body": "Caller has a leaking 40-gallon water heater and wants a replacement quote.",
+          "created_at": "2026-07-08T15:02:00Z"
+        }
+      ],
+      "custom_fields": {
+        "preferred_brand": "Rheem"
+      },
+      "intake_status": "complete"
+    }
+  ]
+}

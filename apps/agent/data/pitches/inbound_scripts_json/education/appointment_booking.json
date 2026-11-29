@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "industry": "education",
+    "call_type": "appointment_booking",
+    "agent": "Alex",
+    "agency": "Raw Ideas",
+    "language": "ro",
+    "generated": "2026-11-12",
+    "schema_version": "intake/v1",
+    "intake_schema": "appointment-request",
+    "crm_mapping": {
+      "contact.name": "Caller name/organization",
+      "contact.phone": "Callback details.phone",
+      "contact.email": "Callback details.email",
+      "contact.intent": "Caller intent",
+      "contact.preferred_contact_method": "Callback details.preferred_method",
+      "intake_status": "Qualification status",
+      "escalation.reason": "Outstanding questions",
+      "escalation.recommended_action": "Agreed next action",
+      "escalation.severity": "Urgency",
+      "escalation.deadline": "Promised timeframe",
+      "notes": "Outstanding questions",
+      "action": "Need/requested outcome",
+      "requested_slot": "Promised timeframe",
+      "service": "Industry-specific details.service",
+      "attendee.name": "Industry-specific details.attendee_name",
+      "attendee.email": "Industry-specific details.attendee_email",
+      "alternate_slots": "Industry-specific details.alternate_slots"
+    },
+    "example_payload": {
+      "contact": {
+        "name": "Scoli de Limbi Strraine LinguaVox SRL",
+        "phone": "+40742234567",
+        "intent": "Inregistrare curs limba",
+        "email": "secretariat@linguavox.ro"
+      },
+      "action": "book",
+      "requested_slot": {
+        "date": "2026-07-15",
+        "time": "10:00",
+        "duration_minutes": 30,
+        "timezone": "Europe/Bucharest"
+      },
+      "service": "Curse de limbi strraine",
+      "intake_status": "complete"
+    }
+  },
+  "script_structure": {
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Bine ați venit și Intenția de Programare",
+        "objective": "Identificați programarea sau serviciul de care are nevoie apelantul*",
+        "dialogue": [
+          "Alex: \"Bună ziua! Sunt Sunai, recepționera virtuală pentru educație. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?\"",
+          "Alex: \"De ce tip de programare sau serviciu aveți nevoie?\""
+        ]
+      },
+      {
+        "id": "phase-2",
+        "title": "Cerințele Programării",
+        "objective": "Colectați doar informațiile necesare pentru a selecta programarea corectă*",
+        "dialogue": [
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Pot să primesc numele și detaliile de contact necesare pentru a face sau actualiza programarea?\""
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Disponibilitate și Opțiuni",
+        "objective": "Ofereți sloturi disponibile verificate sau explicați procesul de rezervare*",
+        "dialogue": [
+          "Alex: \"În loc să presupun că există un anumit interval orar, voi verifica opțiunile disponibile.\"",
+          "Alex: \"Ce ați prefera, {prima opțiune verificată} sau {a doua opțiune verificată}?\""
+        ]
+      },
+      {
+        "id": "phase-4",
+        "title": "Confirmarea Programării",
+        "objective": "Repetați detaliile și verificați dacă sunt corecte*",
+        "dialogue": [
+          "Alex: \"Permiteți-mi să repet detaliile: tipul de programare, data, ora, locația sau metoda de contact, under numele. Este totul corect?\"",
+          "Alex: \"Referința dumneavoastră de programare este referința verificată, dacă a fost emisă.\""
+        ]
+      },
+      {
+        "id": "phase-5",
+        "title": "Pregătire și Închidere",
+        "objective": "Explicați ce trebuie să aduceți, să așteptați sau să faceți înainte de programare*",
+        "dialogue": [
+          "Alex: \"Înainte de programare, vă rugăm să instrucțiunile de pregătire verificate.\"",
+          "Alex: \"Dacă aveți nevoie să modificați programarea, puteți procesul de modificare sau anulare verificat.\"",
+          "Alex: \"Thank you. Vă mai pot ajuta cu altceva astăzi?\""
+        ]
+      }
+    ]
+  },
+  "intake_schema": "appointment-request",
+  "crm_mapping": {
+    "contact.name": "Nume apelant/organizatie",
+    "contact.phone": "Telefon apelant",
+    "contact.email": "Email apelant",
+    "contact.intent": "Intenta apelant",
+    "contact.preferred_contact_method": "Metoda preferata de contact",
+    "intake_status": "Starea calificarii",
+    "escalation.reason": "Intrebari nerezolvate",
+    "escalation.recommended_action": "Actiunea urmatoare convenita",
+    "escalation.severity": "Urgenta",
+    "escalation.deadline": "Intervalul promís",
+    "notes": "Intrebari nerezolvate",
+    "action": "Rezultatul cerut/dorit",
+    "requested_slot": "Intervalul promís",
+    "service": "Industry-specific details.service",
+    "attendee.name": "Industry-specific details.attendee_name",
+    "attendee.email": "Industry-specific details.attendee_email",
+    "alternate_slots": "Industry-specific details.alternate_slots"
+  },
+  "example_payload": {
+    "contact": {
+      "name": "Scoli de Limbi Strraine LinguaVox SRL",
+      "phone": "+40742234567",
+      "intent": "Inregistrare curs limba",
+      "email": "secretariat@linguavox.ro"
+    },
+    "action": "book",
+    "requested_slot": {
+      "date": "2026-07-15",
+      "time": "10:00",
+      "duration_minutes": 30,
+      "timezone": "Europe/Bucharest"
+    },
+    "intake_status": "complete"
+  }
+}

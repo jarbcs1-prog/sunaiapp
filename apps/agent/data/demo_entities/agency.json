@@ -1,0 +1,18 @@
+{
+  "name": "Agentia de Publicitate VizualPro SRL",
+  "shortName": "VizualPro",
+  "address": "Strada Calea Victoriei nr. 14, etaj 3, sector 1, Bucuresti",
+  "phone": "+40722123456",
+  "email": "contact@vizualpro.ro",
+  "website": "www.vizualpro.ro",
+  "floors": 5,
+  "rooms": 12,
+  "services": [
+    "identitate vizuala",
+    "campagne publicitare",
+    "social media",
+    "design grafic",
+    "branding"
+  ],
+  "details": "Agentie de publicitate cu 12 de birouri pe 5 etaje, specializata in identitate vizuala si campane publicitare pentru PME-uri din Bucuresti."
+}

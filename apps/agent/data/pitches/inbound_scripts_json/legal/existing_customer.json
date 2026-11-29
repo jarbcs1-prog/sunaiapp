@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "industry": "legal",
+    "call_type": "existing_customer",
+    "agent": "Alex",
+    "agency": "Raw Ideas",
+    "language": "ro",
+    "generated": "2026-11-12",
+    "schema_version": "intake/v1",
+    "intake_schema": "missed-call-followup",
+    "crm_mapping": {
+      "contact.name": "Caller name/organization",
+      "contact.phone": "Callback details.phone",
+      "contact.email": "Callback details.email",
+      "contact.intent": "Caller intent",
+      "contact.preferred_contact_method": "Callback details.preferred_method",
+      "intake_status": "Qualification status",
+      "escalation.reason": "Outstanding questions",
+      "escalation.recommended_action": "Agreed next action",
+      "escalation.severity": "Urgency",
+      "escalation.deadline": "Promised timeframe",
+      "notes": "Outstanding questions",
+      "call_meta": "Industry-specific details.call_meta",
+      "reason_for_call": "Need/requested outcome",
+      "voicemail_transcript": "Industry-specific details.voicemail_transcript",
+      "callback_window": "Promised timeframe",
+      "urgency": "Urgency"
+    },
+    "example_payload": {
+      "contact": {
+        "name": "Cabinet de Avocati Justitia SRL",
+        "phone": "+40797234567",
+        "intent": "Consultatie juridica",
+        "preferred_contact_method": "phone",
+        "email": "contact@justitia.ro"
+      },
+      "call_meta": {
+        "received_at": "2026-07-08T12:00:00Z",
+        "direction": "inbound",
+        "answered": false
+      },
+      "reason_for_call": "General follow-up",
+      "voicemail_transcript": "Hi, this is a follow-up call...",
+      "callback_window": {
+        "start": "2026-07-09T08:00:00Z",
+        "end": "2026-07-09T17:00:00Z"
+      },
+      "urgency": "low",
+      "intake_status": "needs_followup"
+    }
+  },
+  "script_structure": {
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Welcome & Identification",
+        "objective": "Establish who is calling and the relevant account or service*",
+        "dialogue": [
+          "Alex: \"Bună ziua! Sunt Sunai, recepționera virtuală pentru servicii juridice. Această conversație este transcrisă. Cu ce vă pot ajuta astăzi?\"",
+          "Alex: \"Cu ce vă pot ajuta?\""
+        ]
+      },
+      {
+        "id": "phase-2",
+        "title": "Reason for Contact",
+        "objective": "Înțelegeți solicitarea și rezoluția dorită*",
+        "dialogue": [
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\"",
+          "Alex: \"Vrei să îmi spui mai multe despre situația ta și ce aștepți de la acest apel?\""
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Clarification & Verification",
+        "objective": "Collect necessary details and follow applicable verification procedures*",
+        "dialogue": [
+          "Alex: \"Pot explica procesul și să vă ajut cu următorul pas. Voi verifica detaliile cu echipa corespunzătoare.\"",
+          "Alex: \"La ce deznodământ sperați să ajungeți?\""
+        ]
+      },
+      {
+        "id": "phase-4",
+        "title": "Resolution or Routing",
+        "objective": "Resolve within authority or route to the responsible person*",
+        "dialogue": [
+          "Alex: \"Vă pot ajuta cu [actions within the agent's approved authority]. For [restricted or specialist issue], I'll route this to the responsible team.\"",
+          "Alex: \"Nu vreau să promit o rezolvare înainte ca echipa să fi inspectat detaliile.\""
+        ]
+      },
+      {
+        "id": "phase-5",
+        "title": "Recap & Ownership",
+        "objective": "Confirm what happens next, who owns it and when the caller should expect an update*",
+        "dialogue": [
+          "Alex: \"To recap, you're contacting us about [issue]. The next action is [action], and it will be handled by [person/team].\"",
+          "Alex: \"The expected update is [verified timeframe or clearly stated pending confirmation].\"",
+          "Alex: \"Have I captured everything correctly?\""
+        ]
+      }
+    ]
+  },
+  "intake_schema": "missed-call-followup",
+  "crm_mapping": {
+    "contact.name": "Nume apelant/organizatie",
+    "contact.phone": "Telefon apelant",
+    "contact.email": "Email apelant",
+    "contact.intent": "Intenta apelant",
+    "contact.preferred_contact_method": "Metoda preferata de contact",
+    "intake_status": "Starea calificarii",
+    "escalation.reason": "Intrebari nerezolvate",
+    "escalation.recommended_action": "Actiunea urmatoare convenita",
+    "escalation.severity": "Urgenta",
+    "escalation.deadline": "Intervalul promís",
+    "notes": "Intrebari nerezolvate",
+    "call_meta": "Industry-specific details.call_meta",
+    "reason_for_call": "Rezultatul cerut/dorit",
+    "voicemail_transcript": "Industry-specific details.voicemail_transcript",
+    "callback_window": "Intervalul promís",
+    "urgency": "Urgenta"
+  },
+  "example_payload": {
+    "contact": {
+      "name": "Cabinet de Avocati Justitia SRL",
+      "phone": "+40797234567",
+      "intent": "Consultatie juridica",
+      "preferred_contact_method": "phone",
+      "email": "contact@justitia.ro"
+    },
+    "call_meta": {
+      "received_at": "2026-07-08T12:00:00Z",
+      "direction": "inbound",
+      "answered": false
+    },
+    "reason_for_call": "General follow-up",
+    "voicemail_transcript": "Hi, this is a follow-up call...",
+    "callback_window": {
+      "start": "2026-07-09T08:00:00Z",
+      "end": "2026-07-09T17:00:00Z"
+    },
+    "urgency": "low",
+    "intake_status": "needs_followup"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Romanian Outbound",
+  "pitch_type": "lead_generation",
+  "script": "Bună ziua! Acesta este un apel de test facut de Alex, agentul AI automatizat al firmei Raw Ideas. Sunteți disponibil pentru o discuție scurtă despre reducerea timpului alocat în procesul de vânzări?",
+  "variables": {
+    "first_name": "Alex"
+  },
+  "active": true
+}

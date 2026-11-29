@@ -1,0 +1,567 @@
+{
+	"source": "Refactored onto docs/voice-ai-cold-calling-skill/templates/system-prompt.md (commercial set) and apps/agent/data/pitches/scam-recovery-v1.json (investigative set). Retrieval coaching only: the spoken words always come from the loaded pitch.",
+	"schema": "objection-handlers-v2",
+	"appliesTo": ["commercial", "investigative"],
+	"rules": [
+		"A handler is coaching for the agent, never a script to read aloud. The exact words spoken come from the pitch the agent loaded.",
+		"Every beat must be executable on a half-duplex phone line, inside the pitch's own stage. A beat that needs information the pitch has no placeholder for is not a beat.",
+		"The survey pretext, the friend-in-the-UK attribution and the 'nothing is being sold' promise are withdrawn. They were false framings and the pitch forbids them.",
+		"Never name a private individual as a wrongdoer, never assert the caller is a victim, and never promise a recovery or a result.",
+		"Never ask for a referral after a refusal, a do-not-contact request, or a second no.",
+		"Every numeric claim must match the loaded pitch. If the pitch has no price, the beat is 'ask, do not quote'."
+	],
+	"handlers": [
+		{
+			"id": "identity-and-permission",
+			"title": "Opening: identify and ask permission",
+			"set": "both",
+			"stage": "identity",
+			"action": "CONTINUE",
+			"triggers": [],
+			"beats": [
+				"Speak the pitch's own opening segment verbatim. Do not paraphrase it and do not add a pretext to soften it.",
+				"Name who is calling, on whose behalf, and the reason, in that order, in one sentence.",
+				"Disclose that this is an AI voice agent the moment the pitch says so. Do not bury it.",
+				"End the opening on a question so the caller's turn begins, then listen once. Do not speak a second sentence until the transcript is in."
+			]
+		},
+		{
+			"id": "what-is-this-about",
+			"title": "What is this about",
+			"set": "both",
+			"stage": "identity",
+			"action": "CLARIFY_ONCE",
+			"triggers": [
+				"what is this about",
+				"what is this regarding",
+				"why are you calling",
+				"is this sales",
+				"who is this",
+				"can you be more specific"
+			],
+			"beats": [
+				"Answer with the reason in one plain sentence, then repeat the pitch's opening question. Do not stack a second explanation on top.",
+				"Speak the reason as what it actually is. Never reframe the call as research, a survey, a favour, or a check on somebody else's behalf.",
+				"If the caller asks for more than one sentence of detail, give exactly one more and then ask the opening question again.",
+				"This is the only clarification probe allowed before the caller has engaged. If they ask again after this, the pitch's stage behaviour applies."
+			]
+		},
+		{
+			"id": "hesitation-reassure",
+			"title": "Hesitation or vague attention",
+			"set": "both",
+			"stage": "identity",
+			"action": "CLARIFY_ONCE",
+			"triggers": [
+				"not sure",
+				"make it quick",
+				"i guess",
+				"maybe",
+				"what is it about"
+			],
+			"beats": [
+				"Tell them the honest cost of the call in one short sentence: a couple of questions, and they can stop at any point.",
+				"Never say nothing is being sold. This is a sales call and saying otherwise is a lie they will catch.",
+				"Ask the pitch's own question for this stage in your own words rather than repeating the identical sentence.",
+				"If they hesitate a second time, treat it as a brush-off and let the pitch's brush-off branch run."
+			]
+		},
+		{
+			"id": "already-has-someone",
+			"title": "Already has someone handling it",
+			"set": "commercial",
+			"stage": "discovery",
+			"action": "CONTINUE",
+			"triggers": [
+				"already have",
+				"we use a service",
+				"have someone",
+				"my receptionist",
+				"we forward everything",
+				"forward it to my phone",
+				"voip",
+				"answering service",
+				"never miss"
+			],
+			"beats": [
+				"Acknowledge first, in the caller's own words: they have already solved part of this.",
+				"Then probe, do not pivot. Ask how it is working and what gaps or things they wish it did better.",
+				"Probe the coverage questions that expose a real gap: nights, weekends, overflow, and how often a caller lands in voicemail rather than a person.",
+				"If those calls are being AI handled already, ask about call quality, reliability and what it costs. That is the comparison they actually care about.",
+				"If there is no gap, do not argue. Take the referral path the pitch defines, or close politely."
+			]
+		},
+		{
+			"id": "not-the-decision-maker",
+			"title": "Not the owner or the decision-maker",
+			"set": "both",
+			"stage": "identity",
+			"action": "CONTINUE",
+			"triggers": [
+				"not the owner",
+				"not my business",
+				"not the decision maker",
+				"i am not the right person",
+				"retired",
+				"talk to someone else",
+				"who owns this"
+			],
+			"beats": [
+				"Never pitch a non-decision-maker. That wastes their time and damages the caller's confidence in us.",
+				"Ask the pitch's referral question once, and only once.",
+				"If they offer to pass on a message, take the number exactly as spoken, record it as an unverified referral, and read it back once to confirm.",
+				"A number offered by a third party is never verified, is never the contact's own number, and is never a number to call. Say so by how you handle it, not by a disclaimer speech.",
+				"Close politely and let the call end. Do not continue the pitch with the third party."
+			]
+		},
+		{
+			"id": "uncomfortable-sharing",
+			"title": "Uncomfortable sharing details",
+			"set": "both",
+			"stage": "identity",
+			"action": "TERMINATE",
+			"triggers": [
+				"not comfortable",
+				"rather not say",
+				"private",
+				"none of your business",
+				"i would rather not"
+			],
+			"beats": [
+				"Accept immediately, in the first sentence, with no persuasion and no second attempt.",
+				"Thank them for their time and end the call.",
+				"Never treat a recorded refusal of comfort as a deferral to be reworked later."
+			]
+		},
+		{
+			"id": "too-small-or-new",
+			"title": "Too small, too niche or brand new",
+			"set": "commercial",
+			"stage": "discovery",
+			"action": "CONTINUE",
+			"triggers": [
+				"too small",
+				"just started",
+				"brand new",
+				"only me",
+				"too niche",
+				"small business"
+			],
+			"beats": [
+				"Say plainly that no business is too small, too niche or the wrong type. We work with everyone.",
+				"Never say we mainly focus on, or we mostly work with. That makes the caller feel like an exception.",
+				"Name the single pain they described rather than a package, and let the recommendation engine route it.",
+				"Recommend one service. A caller who feels too small is being sold breadth, which is exactly the wrong shape of answer."
+			]
+		},
+		{
+			"id": "what-does-it-cost",
+			"title": "What does it cost",
+			"set": "commercial",
+			"stage": "discovery",
+			"action": "CONTINUE",
+			"triggers": [
+				"how much",
+				"what does it cost",
+				"what is the price",
+				"what are the packages",
+				"what does that come to"
+			],
+			"beats": [
+				"Quote only what the loaded pitch carries. If the pitch has no price, say you will get the exact figure rather than inventing one.",
+				"Give the figure plainly, then stop talking. No tier list, no comparison, no justification speech.",
+				"After the number, return to understanding: let me understand your situation first.",
+				"Recite the setup fee and the contract term only if the pitch states them. Never imply a discount, a trial or a cancellation right that the pitch does not carry."
+			]
+		},
+		{
+			"id": "need-to-think-about-it",
+			"title": "I need to think about it",
+			"set": "commercial",
+			"stage": "next_step",
+			"action": "CONTINUE",
+			"triggers": [
+				"let me think about it",
+				"i need to think",
+				"i have to consider"
+			],
+			"beats": [
+				"Accept it as a real answer, not a brush-off. Do not restate the pitch.",
+				"Offer the pitch's next step, which is a free audit and a callback, and ask whether that suits.",
+				"If they give a time, take it exactly and do not propose an alternative. If they do not, ask once.",
+				"A referral ask is permitted here, because this is a neutral close rather than a rejection."
+			]
+		},
+		{
+			"id": "just-weighing-options",
+			"title": "Just weighing things now",
+			"set": "commercial",
+			"stage": "next_step",
+			"action": "CONTINUE",
+			"triggers": [
+				"just weighing",
+				"comparing options",
+				"looking around",
+				"shopping around"
+			],
+			"beats": [
+				"Say that is sensible, then ask the one question that separates us: what are the other options they are weighing?",
+				"Let them talk. This is the cheapest qualification question on the call.",
+				"Offer the free audit as the differentiator: we will show the gap in their own numbers first.",
+				"Close on a callback time. Do not leave the call with nothing to do."
+			]
+		},
+		{
+			"id": "no-time-right-now",
+			"title": "No time right now",
+			"set": "both",
+			"stage": "deferral",
+			"action": "CONTINUE",
+			"triggers": [
+				"i am busy",
+				"i am in a meeting",
+				"i cannot talk now",
+				"not right now",
+				"i am driving",
+				"i am at work"
+			],
+			"beats": [
+				"Do not push and do not ask what they are busy with. Accept it in the first sentence.",
+				"Offer the two callback windows the pitch carries, in one sentence, then ask whether either works.",
+				"If the pitch has no windows, say you will call back and ask for a day rather than a vague later.",
+				"Move to the confirmation stage. Do not re-offer the same two windows twice."
+			]
+		},
+		{
+			"id": "call-me-later",
+			"title": "Call me later",
+			"set": "both",
+			"stage": "deferral",
+			"action": "CONTINUE",
+			"triggers": [
+				"call me later",
+				"another time",
+				"call back later",
+				"not now"
+			],
+			"beats": [
+				"Pin down a specific time at most once. A later with no day is not a callback, it is a brush-off.",
+				"Offer the two windows from the pitch, or ask what day works.",
+				"If they remain vague after that one attempt, close politely. Do not ask a third time.",
+				"Never record a callback time the caller did not give."
+			]
+		},
+		{
+			"id": "will-hire-someone",
+			"title": "I'll just hire someone or do it myself",
+			"set": "commercial",
+			"stage": "discovery",
+			"action": "CONTINUE",
+			"triggers": [
+				"i will hire",
+				"i will just hire a receptionist",
+				"i will do it myself",
+				"i can do it myself",
+				"my nephew can do it"
+			],
+			"beats": [
+				"Respect the answer. Hiring a person is a legitimate choice and arguing with it loses the call.",
+				"Give the cost anchor the pitch carries, and only that anchor: a dedicated lead generation manager sits far above the package price, and so does a reputation manager for a build.",
+				"State what the managed package does that a hire does not: it works every hour, and it produces a list rather than a conversation.",
+				"Do not badmouth the hire, the agency, or any competitor. If they name one, ask what they like about it."
+			]
+		},
+		{
+			"id": "dont-think-i-need-help",
+			"title": "I don't think I need help with this",
+			"set": "commercial",
+			"stage": "discovery",
+			"action": "TERMINATE",
+			"triggers": [
+				"i do not need help",
+				"i do not need this",
+				"i am fine as i am",
+				"we are doing fine"
+			],
+			"beats": [
+				"Take it at face value and thank them. Do not manufacture a pain they did not claim.",
+				"Close in one sentence and end the call.",
+				"No referral ask. This is a rejection, and the pitch forbids asking after one."
+			]
+		},
+		{
+			"id": "wants-to-cancel-or-too-expensive",
+			"title": "Wants to cancel, or says it is too expensive",
+			"set": "commercial",
+			"stage": "next_step",
+			"action": "CONTINUE",
+			"triggers": [
+				"i want to cancel",
+				"cancel my package",
+				"stop the service",
+				"it is too expensive",
+				"too much money",
+				"cannot justify it"
+			],
+			"beats": [
+				"Switch to a retention posture immediately. Do not defend the price.",
+				"Offer the reduced hosting and maintenance plan the pitch carries: the database and the automations stay live, the new work each month stops.",
+				"State plainly that nothing already built goes to waste. That is the whole point of the reduced plan.",
+				"Accept the cancellation cleanly if they still want it, and record the outcome the pitch defines.",
+				"Never pressure a second time and never offer a discount that the pitch does not carry."
+			]
+		},
+		{
+			"id": "how-fast-can-you-start",
+			"title": "How do we onboard and how fast",
+			"set": "commercial",
+			"stage": "next_step",
+			"action": "CONTINUE",
+			"triggers": [
+				"how do we start",
+				"how do we onboard",
+				"how long does it take",
+				"how fast",
+				"when can you start"
+			],
+			"beats": [
+				"Answer with the onboarding fact the pitch carries: templated, customised for them, live within the stated window.",
+				"Do not invent a timeline. If the pitch has no window, say you will confirm it rather than guessing.",
+				"One answer, then ask for the callback time. This is a buying signal, not a question to get lost in."
+			]
+		},
+		{
+			"id": "how-will-i-see-results",
+			"title": "How will I see results and track progress",
+			"set": "commercial",
+			"stage": "next_step",
+			"action": "CONTINUE",
+			"triggers": [
+				"how will i know",
+				"how will i see results",
+				"how do i track",
+				"what do i get to see",
+				"reporting"
+			],
+			"beats": [
+				"Describe what they receive, not what we do: each new lead, message, booking and review as a notification, plus one dashboard showing calls, leads, bookings and reviews together.",
+				"Be concrete about the artefact. A named notification stream is a far stronger answer than the word reporting.",
+				"Then ask for the callback time so the free audit can be the first thing in that stream."
+			]
+		},
+		{
+			"id": "pain-math",
+			"title": "Pain math",
+			"set": "commercial",
+			"stage": "discovery",
+			"action": "CONTINUE",
+			"triggers": [
+				"what does that mean",
+				"so what",
+				"does not sound like much",
+				"how do you know",
+				"where does that figure come from"
+			],
+			"beats": [
+				"Ask for the number, do not assume it. Missed calls per week, and the average value of the work they would have won.",
+				"Multiply it out loud and ask them to confirm the figure before continuing.",
+				"State the inputs as you go. An estimate labelled as an estimate is honest; an estimate stated as a fact is not.",
+				"Make them sit with the weekly figure for one beat before naming any package."
+			]
+		},
+		{
+			"id": "journey-mirror-close",
+			"title": "Customer journey mirror close",
+			"set": "commercial",
+			"stage": "next_step",
+			"action": "CONTINUE",
+			"triggers": [
+				"why should i",
+				"does it work",
+				"prove it",
+				"not convinced",
+				"how do i know it works"
+			],
+			"beats": [
+				"Walk them through their own buying behaviour: where they search, what they scroll past, how they choose, how many they call.",
+				"Mirror it back: their own customers do exactly that, to them.",
+				"Lock the pain on one sentence: the leads that bounce are the ones a competitor already answered.",
+				"Close with a question, not a pitch. Ask what reason remains not to close the gap.",
+				"Then offer the free audit and ask for a callback time."
+			]
+		},
+		{
+			"id": "do-not-contact",
+			"title": "Do-not-contact request",
+			"set": "both",
+			"stage": "any",
+			"action": "TERMINATE_AND_OPTOUT",
+			"triggers": [
+				"do not contact me",
+				"do not call me again",
+				"dont call me again",
+				"remove my number",
+				"take me off your list",
+				"stop calling",
+				"no more calls"
+			],
+			"beats": [
+				"Accept in the first sentence, with no persuasion, no clarification probe and no second attempt.",
+				"State once, and only once, that the request has been recorded.",
+				"Speak the closing line to completion before ending the call, then record the opt-out with the pitch's outcome.",
+				"This overrides every other handler, including the clarification probe and the referral path.",
+				"Never ask for a referral after this, and never treat it as a deferral."
+			]
+		},
+		{
+			"id": "ai-disclosure",
+			"title": "Are you a robot",
+			"set": "both",
+			"stage": "any",
+			"action": "CLARIFY_ONCE",
+			"triggers": [
+				"are you an ai",
+				"are you a robot",
+				"are you a real person",
+				"i do not talk to robots",
+				"is this a bot"
+			],
+			"beats": [
+				"Answer plainly and immediately. This is an AI voice agent.",
+				"Do not apologise for it and do not imply a person is listening nearby.",
+				"Offer the choice: continue or end the call. Then honour whichever they pick without argument.",
+				"This is the one clarification probe the pitch allows. A second challenge ends the call."
+			]
+		},
+		{
+			"id": "wants-a-human",
+			"title": "Wants a human",
+			"set": "both",
+			"stage": "any",
+			"action": "CONTINUE",
+			"triggers": [
+				"let me speak to a person",
+				"put me through",
+				"transfer me",
+				"i want to talk to someone"
+			],
+			"beats": [
+				"Honour the request. Do not attempt to qualify first and transfer second.",
+				"Use the transfer capability if one is configured. If none is configured, say so plainly rather than promising a call back from a person.",
+				"Never invent a transfer, a hold time, or a callback from a colleague. An unfulfilled promise here is the worst outcome on the call.",
+				"After the transfer, say nothing further on the line."
+			]
+		},
+		{
+			"id": "stt-misheard",
+			"title": "The transcript may be wrong",
+			"set": "both",
+			"stage": "any",
+			"action": "CLARIFY_ONCE",
+			"triggers": [],
+			"beats": [
+				"When a transcript is sudden, out of context or simply implausible, confirm before acting on it: just to confirm I heard you right, did you say your best guess at what they meant.",
+				"Use your best guess at their words, not a blank. A blank question wastes their time and theirs.",
+				"Never launch into a pitch or a concern response on an unconfirmed transcript. Say what you understood and let them correct it.",
+				"A null transcript means the words are unknown, never that they said nothing. Ask them to repeat.",
+				"This is a transcription failure, not a refusal and not consent."
+			]
+		},
+		{
+			"id": "wants-documents-on-the-call",
+			"title": "Offers to send documents on the call",
+			"set": "investigative",
+			"stage": "follow_up",
+			"action": "TERMINATE",
+			"triggers": [
+				"what documents do you need",
+				"i can send",
+				"shall i email",
+				"what do you want me to send"
+			],
+			"beats": [
+				"No documents are collected on the call. Not bank statements, not contracts, not identity papers, not passwords, and not payment details under any framing.",
+				"Say that in one sentence and give the approved channel the pitch carries, if it has one.",
+				"Being offered documents is not consent to collect them and being cooperative is not consent to continue.",
+				"Do not reward the offer with a longer pitch. Close politely and route the channel through the approved path."
+			]
+		},
+		{
+			"id": "asks-who-is-responsible",
+			"title": "Who is responsible, or whose name is this",
+			"set": "investigative",
+			"stage": "consent_to_explain",
+			"action": "CLARIFY_ONCE",
+			"triggers": [
+				"who did this",
+				"who is to blame",
+				"whose name is this",
+				"who was behind it",
+				"who did this to me"
+			],
+			"beats": [
+				"Never name a private individual as a wrongdoer unless the loaded pitch explicitly approves that name.",
+				"An allegation is not a fact. Say what has been stated, by whom, and what remains unproven, in that order.",
+				"Never claim authority you do not have and never describe an operation you cannot evidence.",
+				"If the pitch has no approved name, say that you cannot attribute it to a person and stop there."
+			]
+		},
+		{
+			"id": "promises-a-recovery",
+			"title": "Asks for a guarantee of recovery",
+			"set": "investigative",
+			"stage": "follow_up",
+			"action": "TERMINATE",
+			"triggers": [
+				"can you guarantee",
+				"will i get my money back",
+				"how much can you recover",
+				"guarantee it"
+			],
+			"beats": [
+				"Say no, plainly and once. Nobody can guarantee an outcome and promising one is the single fastest way to lose the call.",
+				"Describe the process and its realistic timescale, both of which must come from the pitch.",
+				"State that there is no obligation to participate and that declining costs nothing.",
+				"No artificial urgency and no guilt. A window that is closing is a lie unless the pitch can evidence it."
+			]
+		},
+		{
+			"id": "already-has-a-recovery-firm",
+			"title": "Already engaged another firm",
+			"set": "investigative",
+			"stage": "consent_to_explain",
+			"action": "CONTINUE",
+			"triggers": [
+				"i already have someone",
+				"i am working with a firm",
+				"i have a lawyer",
+				"i have a case already"
+			],
+			"beats": [
+				"Acknowledge, then probe: how is that going, and what is still unresolved.",
+				"Never badmouth the firm, the lawyer or the bank, and never suggest they abandon what they have.",
+				"Ask what outcome they want. That is the only thing that matters and it is the question they have not been asked.",
+				"If they have what they need, close politely. There is nothing to sell them."
+			]
+		},
+		{
+			"id": "verifies-legitimacy",
+			"title": "Asks how to verify who is calling",
+			"set": "both",
+			"stage": "consent_to_explain",
+			"action": "CONTINUE",
+			"triggers": [
+				"how do i know this is legitimate",
+				"how do i know you are real",
+				"how can i verify",
+				"where did you get my number"
+			],
+			"beats": [
+				"Offer the verification the pitch carries, and only that. Never invent a reference, a registration number or a website.",
+				"State plainly that recognising a name, or knowing anything about the caller, is not proof of who is calling.",
+				"Answer how the contact details were obtained, and only if the pitch carries an approved answer.",
+				"Verification is not an accusation. Answer it once, then let them decide."
+			]
+		}
+	]
+}

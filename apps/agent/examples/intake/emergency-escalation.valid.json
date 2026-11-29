@@ -1,0 +1,15 @@
+{
+  "contact": {
+    "name": "Helen Ortiz",
+    "phone": "+15555550111",
+    "intent": "Reporting a gas smell in the building"
+  },
+  "emergency_type": "gas_leak",
+  "severity": "critical",
+  "recommended_action": "Advise caller to leave the building and call the gas utility; dispatch on-call technician immediately.",
+  "occurred_at": "2026-07-04T02:31:00Z",
+  "location": "Second-floor unit, 19 Cedar Street",
+  "details": "Strong gas smell near the kitchen, two occupants present.",
+  "attempted_resolution": "Caller turned off the stove; smell persists.",
+  "intake_status": "could_not_complete"
+}

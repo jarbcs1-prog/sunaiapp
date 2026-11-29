@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaicalls.github.io/intake-schemas/intake/v1/appointment-request.schema.json",
+  "title": "Appointment Request",
+  "description": "A caller wants to book, reschedule, or cancel an appointment — the most common receptionist outcome. Populate the `escalation` block when no slot can be confirmed (fully booked, after-hours, ambiguous) AND a human is needed to resolve it; `intake_status: \"could_not_complete\"` typically co-occurs.",
+  "type": "object",
+  "properties": {
+    "contact": { "$ref": "contact-core.schema.json" },
+    "action": {
+      "type": "string",
+      "enum": ["book", "reschedule", "cancel"],
+      "description": "What the caller wants to do with the appointment."
+    },
+    "requested_slot": { "$ref": "contact-core.schema.json#/$defs/time_slot" },
+    "intake_status": { "$ref": "contact-core.schema.json#/$defs/intake_status" },
+    "department": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Medical department for the appointment (e.g. 'cardiologie', 'pediatrie')."
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Preferred doctor or provider (e.g. 'Dr. Andrei Popescu')."
+    },
+    "service": {
+      "type": "string",
+      "description": "Free-text service or reason for the visit, e.g. 'Annual checkup'."
+    },
+    "attendee": {
+      "type": "object",
+      "description": "Who the appointment is for, when different from the caller.",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" }
+      },
+      "additionalProperties": false
+    },
+    "notes": { "type": "string" },
+    "alternate_slots": {
+      "type": "array",
+      "description": "Backup times the caller offered, in priority order.",
+      "items": { "$ref": "contact-core.schema.json#/$defs/time_slot" }
+    },
+    "escalation": { "$ref": "contact-core.schema.json#/$defs/escalation" }
+  },
+  "required": ["contact", "action", "intake_status"],
+  "additionalProperties": false,
+  "if": {
+    "properties": { "action": { "const": "book" } },
+    "required": ["action"]
+  },
+  "then": {
+    "required": ["requested_slot"]
+  },
+  "else": {
+    "if": {
+      "properties": { "action": { "const": "reschedule" } },
+      "required": ["action"]
+    },
+    "then": {
+      "required": ["requested_slot"]
+    }
+  },
+  "examples": [
+    {
+      "contact": {
+        "name": "Priya Desai",
+        "phone": "+15555550143",
+        "email": "priya.desai@example.com",
+        "intent": "Book a 30-minute consultation"
+      },
+      "action": "book",
+      "department": "cardiologie",
+      "provider": "Dr. Andrei Popescu",
+      "requested_slot": {
+        "date": "2026-07-15",
+        "time": "10:00",
+        "duration_minutes": 30,
+        "timezone": "Europe/Bucharest"
+      },
+      "service": "New client consultation",
+      "intake_status": "complete"
+    }
+  ]
+}

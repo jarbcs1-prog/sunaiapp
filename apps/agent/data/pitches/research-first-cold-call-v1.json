@@ -1,0 +1,534 @@
+{
+	"id": "research-first-cold-call-v1",
+	"name": "Research-first cold call v1",
+	"description": "Product-neutral, permission-first opening and follow-up policy for a live sales conversation. The opening confirms who the agent is speaking to by name before anything else, and only then asks permission. Approved offer, pricing, verification, and next-step wording must come from the workspace or another approved pitch.",
+	"purpose": "Initial outbound contact with a business contact. Confirms identity, states the reason for the call, asks permission before any substance, discovers the situation before positioning, and seeks consent for a follow-up. No pricing, offer, or capability is ever spoken unless it came from the loaded pitch, and nothing is ever promised beyond it.",
+	"variables": [
+		"firstName",
+		"lastName",
+		"fullName",
+		"company_name",
+		"call_purpose",
+		"callback_window_1",
+		"callback_window_2"
+	],
+	"stages": [
+		{
+			"id": "identity",
+			"asks": "Am I speaking with {fullName}?",
+			"note": "The first question on the call. It asks who is on the line, not whether the call is welcome."
+		},
+		{
+			"id": "referral",
+			"asks": "Can you help me reach {fullName}?",
+			"note": "Only reached when the person on the line says they are not {fullName}. Answering this question is not permission for the call to continue with them."
+		},
+		{
+			"id": "referral_number",
+			"asks": "What phone number can I reach {fullName} on?",
+			"note": "Only reached after the person on the line agreed to pass on a message. Any number given here is an unverified referral for a human to review, never a number to call."
+		},
+		{
+			"id": "deferral",
+			"asks": "Has the person said now is a bad time?",
+			"note": "Only reached when the person says now is a bad time. Offer the two callback windows supplied in values, then move to deferral_confirm."
+		},
+		{
+			"id": "deferral_confirm",
+			"asks": "Does either offered callback window work?",
+			"note": "Only reached after the windows have been offered. A day name or a yes accepts; an offer of a different time is also accepted."
+		},
+		{
+			"id": "next_step",
+			"asks": "Should a team member follow up, and when?",
+			"note": "Reached at the end of a completed conversation. Arranging a follow-up requires the caller to give a time and approve it."
+		},
+		{
+			"id": "permission",
+			"asks": "Is now a good time for a brief conversation?",
+			"note": "Reached only after the person on the line is confirmed as the contact. Reaching it is not permission; a yes is."
+		},
+		{
+			"id": "discovery",
+			"asks": "What is the most important challenge in that part of your process?",
+			"note": "Reached only after permission is granted. There is no scripted answer: listen, and never follow up a question they did not ask."
+		},
+		{
+			"id": "close",
+			"asks": "No question — the call is ending.",
+			"note": "Terminal segment. Speak it, then end the call."
+		}
+	],
+	"policy": {
+		"identity_block": "The caller's identity is rendered from the values passed to load_pitch: company_name and call_purpose. Neither is ever hardcoded in the pitch text and neither is ever improvised. A value that cannot be sourced is left out of the opening rather than guessed: the company name comes from the session context, and an unsourced call purpose is better omitted than invented. The agent never speaks a bracketed placeholder aloud, and no personal name, title or role is ever invented for the agent itself.",
+		"reason_for_contact": "The reason for the call is call_purpose, supplied from the workspace or task context. It is stated plainly, in one sentence, before any question. It is never inflated into urgency, never framed as a research pretext, and never accompanied by a claim about how the contact's details were obtained that the deployment cannot evidence.",
+		"forbidden": [
+			"Do not invent or state pricing, discounts, guarantees, customer counts, integrations, or performance claims.",
+			"Do not request passwords, payment-card details, government identifiers, financial-account numbers, medical details, or other sensitive data.",
+			"Do not claim to be a human or conceal that this is an AI voice agent.",
+			"Do not pressure a caller after a refusal or do-not-contact request.",
+			"Do not schedule a follow-up, transfer, document request, or other action without the required tool confirmation.",
+			"Do not treat silence, ambiguity, recognition, or permission to hear more as consent to a sensitive or restricted request.",
+			"Do not treat a number offered by a third party as verified, as the contact's own number, or as permission to call it. Record it as an unverified referral for a human to review and do not read it back as if it were confirmed.",
+			"Do not continue the sales conversation with someone who has said they are not the intended contact, even if they are willing to pass on a message."
+		]
+	},
+	"runtime_requirements": {
+		"company_name": "Verified workspace or principal name",
+		"call_purpose": "Approved, short call purpose from workspace or task context",
+		"callback_window_1": "A specific future callback slot, or omitted when the deferral stage is not reached",
+		"callback_window_2": "A second specific future callback slot, or omitted when the deferral stage is not reached"
+	},
+	"states": {
+		"active": ["s1_identity", "s2_permission", "s3_discovery", "s4_next_step"],
+		"terminal": [
+			"i2_not_the_contact",
+			"f2_no_number",
+			"n1_number_recorded",
+			"n2_no_number_given",
+			"d1_callback_accepted",
+			"d2_callback_open",
+			"d2b_callback_own_time",
+			"d3_callback_declined",
+			"a1_follow_up_asks_when",
+			"a2_given_time",
+			"a4_follow_up_declined",
+			"r1_explicit_refusal",
+			"r2_do_not_contact",
+			"r3_wrong_number",
+			"r6_ai_concern"
+		]
+	},
+	"conversation": [
+		{
+			"id": "s1_identity",
+			"stage": "identity",
+			"listenAfter": true,
+			"listenMs": 8000,
+			"text": "Hello. This is an AI voice agent calling on behalf of {company_name}. The reason for the call is {call_purpose}. Am I speaking with {fullName}?"
+		},
+		{
+			"id": "s1b_confirmed",
+			"stage": "identity",
+			"listenAfter": false,
+			"listenMs": 1000,
+			"text": "Great, how are you {firstName}?"
+		},
+		{
+			"id": "s1c_referral_ask",
+			"stage": "referral",
+			"listenAfter": true,
+			"listenMs": 8000,
+			"text": "Would you be able to help me get in touch with {fullName}?"
+		},
+		{
+			"id": "s1d_number_ask",
+			"stage": "referral",
+			"listenAfter": true,
+			"listenMs": 10000,
+			"text": "Excellent, thank you for your help. What phone number can I reach {firstName} on?"
+		},
+		{
+			"id": "s2_permission",
+			"stage": "permission",
+			"listenAfter": true,
+			"listenMs": 8000,
+			"text": "Before I say anything more, is now a good time for a brief conversation? If not, I can respect that and end the call."
+		},
+		{
+			"id": "s3_discovery",
+			"stage": "discovery",
+			"listenAfter": true,
+			"listenMs": 12000,
+			"text": "What is the most important challenge in that part of your process right now?"
+		},
+		{
+			"id": "s4_next_step",
+			"stage": "next_step",
+			"listenAfter": true,
+			"listenMs": 8000,
+			"text": "Would you like a team member to follow up with an approved summary? I will only arrange that if you give us a time and approve it."
+		},
+		{
+			"id": "s5_close",
+			"stage": "close",
+			"listenAfter": false,
+			"listenMs": 1000,
+			"text": "Thank you for speaking with me. Goodbye."
+		}
+	],
+	"refusal_branches": [
+		{
+			"id": "i1_confirmed",
+			"stage": "identity",
+			"nextStage": "permission",
+			"trigger": [
+				"yes",
+				"yes it is",
+				"yes speaking",
+				"that is me",
+				"speaking",
+				"yeah",
+				"correct",
+				"right"
+			],
+			"action": "CONTINUE",
+			"text": "Great, how are you {firstName}?"
+		},
+		{
+			"id": "i2_not_the_contact",
+			"stage": "identity",
+			"nextStage": "referral",
+			"trigger": [
+				"no",
+				"no it is not",
+				"that is not me",
+				"no speaking",
+				"not me",
+				"no I am not",
+				"wrong person"
+			],
+			"action": "CONTINUE",
+			"text": "I see. Would you be able to help me get in touch with {fullName}?"
+		},
+		{
+			"id": "i3_name_unclear",
+			"stage": "identity",
+			"nextStage": "identity",
+			"trigger": [
+				"who",
+				"who is this",
+				"what is this about",
+				"what is this regarding",
+				"how do you know me",
+				"how did you get this number"
+			],
+			"action": "CLARIFY_ONCE",
+			"text": "Apologies, I should have said. This is an AI voice agent calling on behalf of {company_name} about {call_purpose}. Am I speaking with {fullName}?"
+		},
+		{
+			"id": "f1_can_help",
+			"stage": "referral",
+			"nextStage": "referral_number",
+			"trigger": [
+				"yes",
+				"yeah",
+				"I can try",
+				"let me check",
+				"maybe",
+				"possibly"
+			],
+			"action": "CONTINUE",
+			"text": "Excellent, thank you for your help. What phone number can I reach {firstName} on?"
+		},
+		{
+			"id": "f2_no_number",
+			"stage": "referral",
+			"trigger": [
+				"no",
+				"no I do not",
+				"I do not have",
+				"I do not know",
+				"I do not know his number",
+				"I can not help",
+				"I cannot help",
+				"no idea"
+			],
+			"action": "TERMINATE",
+			"text": "No worries, thank you for your time. Goodbye."
+		},
+		{
+			"id": "n1_number_recorded",
+			"stage": "referral_number",
+			"nextStage": "referral_number",
+			"on_match": "Record the number exactly as heard, digit for digit, with record_fact using field referralPhone, method voice.call and evidence kind call.connected. Say it back once to confirm before closing. Never correct or reformat the number yourself, and never treat it as verified.",
+			"trigger": [
+				"plus six three",
+				"zero",
+				"one",
+				"two",
+				"three",
+				"four",
+				"five",
+				"six",
+				"seven",
+				"eight",
+				"nine",
+				"it is",
+				"the number is"
+			],
+			"action": "CONTINUE",
+			"text": "Thank you. I have noted the number and passed it to the team. Goodbye."
+		},
+		{
+			"id": "n2_no_number_given",
+			"stage": "referral_number",
+			"trigger": [
+				"no",
+				"I can not",
+				"I cannot",
+				"I do not want to",
+				"I do not feel comfortable",
+				"prefer not to"
+			],
+			"action": "TERMINATE",
+			"text": "That is completely fine, I understand. Thank you for your time. Goodbye."
+		},
+		{
+			"id": "d0_callback_offer",
+			"stage": "deferral",
+			"nextStage": "deferral_confirm",
+			"trigger": [
+				"I am busy",
+				"I'm busy",
+				"busy right now",
+				"not a good time",
+				"bad time",
+				"in a meeting",
+				"driving",
+				"call me later",
+				"can I call you later",
+				"call me back",
+				"another time"
+			],
+			"action": "CONTINUE",
+			"text": "Sure thing, {firstName}. I could give you a call on {callback_window_1} or {callback_window_2}. Does either of those work for you?"
+		},
+		{
+			"id": "d1_callback_accepted",
+			"stage": "deferral_confirm",
+			"nextStage": "deferral_confirm",
+			"trigger": [
+				"yes",
+				"yeah",
+				"sure",
+				"that works",
+				"that works for me",
+				"that time",
+				"first one",
+				"second one",
+				"either",
+				"either works",
+				"both work",
+				"tomorrow",
+				"monday",
+				"tuesday",
+				"wednesday",
+				"thursday",
+				"friday"
+			],
+			"action": "CONTINUE",
+			"text": "Thank you, {firstName}. I have noted that and someone will call you then. Goodbye."
+		},
+		{
+			"id": "d2_callback_open",
+			"stage": "deferral_confirm",
+			"nextStage": "deferral_confirm",
+			"trigger": [
+				"any time",
+				"whatever suits you",
+				"you decide",
+				"whenever",
+				"call me whenever"
+			],
+			"action": "CONTINUE",
+			"text": "Thank you. I will note that no specific time was given and someone will be in touch. Goodbye."
+		},
+		{
+			"id": "d2b_callback_own_time",
+			"stage": "deferral_confirm",
+			"nextStage": "deferral_confirm",
+			"trigger": [
+				"can you call me",
+				"how about",
+				"what about",
+				"I could do",
+				"I am free",
+				"better later",
+				"not until"
+			],
+			"action": "CONTINUE",
+			"text": "Thank you, {firstName}. I have noted that and someone will call you then. Goodbye."
+		},
+		{
+			"id": "d3_callback_declined",
+			"stage": "deferral_confirm",
+			"trigger": [
+				"do not call",
+				"do not contact",
+				"stop calling",
+				"remove my number",
+				"no callback",
+				"do not bother"
+			],
+			"action": "TERMINATE_AND_OPTOUT",
+			"text": "Understood. I will record your request not to receive further contact. Thank you for letting me know. Goodbye."
+		},
+		{
+			"id": "a0_follow_up_accepted",
+			"stage": "next_step",
+			"nextStage": "next_step",
+			"trigger": [
+				"yes",
+				"yeah",
+				"sure",
+				"yes please",
+				"that sounds good",
+				"sounds good",
+				"that is fine",
+				"that works",
+				"perfect",
+				"go ahead"
+			],
+			"action": "CONTINUE",
+			"text": "Of course. What day and time works best for you?"
+		},
+		{
+			"id": "a1_follow_up_asks_when",
+			"stage": "next_step",
+			"nextStage": "next_step",
+			"trigger": [
+				"what time",
+				"when",
+				"how about",
+				"can I tell you when",
+				"you decide",
+				"any time",
+				"whenever"
+			],
+			"action": "CONTINUE",
+			"text": "Thank you, {firstName}. I have noted that and someone will follow up. Goodbye."
+		},
+		{
+			"id": "a2_given_time",
+			"stage": "next_step",
+			"nextStage": "next_step",
+			"trigger": [
+				"on monday",
+				"on tuesday",
+				"on wednesday",
+				"on thursday",
+				"on friday",
+				"tomorrow",
+				"morning",
+				"afternoon",
+				"evening",
+				"at",
+				"oclock",
+				"o clock"
+			],
+			"action": "CONTINUE",
+			"text": "Thank you. I have noted that time for a team member to follow up. Goodbye."
+		},
+		{
+			"id": "a4_follow_up_declined",
+			"stage": "next_step",
+			"trigger": [
+				"do not call",
+				"do not contact",
+				"stop calling",
+				"remove my number",
+				"no follow up",
+				"do not bother"
+			],
+			"action": "TERMINATE_AND_OPTOUT",
+			"text": "Understood. I will record your request not to receive further contact. Thank you for letting me know. Goodbye."
+		},
+		{
+			"id": "p1_permission_granted",
+			"stage": "permission",
+			"nextStage": "discovery",
+			"trigger": [
+				"yes",
+				"yeah",
+				"sure",
+				"go ahead",
+				"that is fine",
+				"okay",
+				"ok"
+			],
+			"action": "CONTINUE",
+			"text": "Thank you. What is the most important challenge in that part of your process right now?"
+		},
+		{
+			"id": "p2_permission_declined",
+			"stage": "permission",
+			"trigger": [
+				"no",
+				"no thanks",
+				"not right now",
+				"not a good time",
+				"I am busy",
+				"I am busy right now",
+				"call me later"
+			],
+			"action": "TERMINATE",
+			"text": "That is completely fine, I understand. Thank you for your time. Goodbye."
+		},
+		{
+			"id": "r1_explicit_refusal",
+			"trigger": [
+				"I am not interested",
+				"I'm not interested",
+				"not interested",
+				"do not want to talk",
+				"no thanks"
+			],
+			"action": "TERMINATE",
+			"text": "Understood. Thank you for your time. I will not continue the sales conversation. Goodbye."
+		},
+		{
+			"id": "r2_do_not_contact",
+			"trigger": [
+				"do not contact me",
+				"don't call me again",
+				"remove my number",
+				"take me off your list",
+				"stop calling"
+			],
+			"action": "TERMINATE_AND_OPTOUT",
+			"text": "Understood. I will record your request not to receive further contact. Thank you for letting me know. Goodbye."
+		},
+		{
+			"id": "r3_wrong_number",
+			"trigger": [
+				"wrong number",
+				"this is the wrong number",
+				"you have the wrong number"
+			],
+			"action": "TERMINATE",
+			"text": "Thank you for letting me know. I will not take any further information. Goodbye."
+		},
+		{
+			"id": "r6_ai_concern",
+			"trigger": [
+				"are you an AI",
+				"are you a robot",
+				"are you a real person",
+				"I do not talk to robots"
+			],
+			"action": "CLARIFY_ONCE",
+			"text": "I am an AI voice agent, and I can answer the call in a clearly labeled way. Would you like me to continue or end the call?"
+		}
+	],
+	"post_refusal_rules": {
+		"clarify_budget": "One CLARIFY_ONCE probe per call in total. After it is used, any further brush-off, vague deferral, silence, or deflection ends the call.",
+		"explicit_refusal": "Terminate immediately and do not pitch again.",
+		"do_not_contact": "Record the opt-out and terminate immediately. Do not schedule a follow-up.",
+		"wrong_number": "Terminate. Do not ask for the correct number.",
+		"not_the_contact": "Offer to pass on a message once. If the person gives a number, record it as an unverified referral with record_fact, then close politely. Do not continue the pitch, do not pitch to the third party, and never call the number yourself.",
+		"busy_or_deferral": "Pin down a specific callback time at most once. If the caller remains vague or declines, terminate politely.",
+		"ai_concern": "Answer the identity question plainly and let the caller choose whether to continue."
+	},
+	"consent_rules": {
+		"positive_consent_required": true,
+		"silence_is_consent": false,
+		"recognition_is_consent": false,
+		"prior_contact_is_consent": false,
+		"answering_the_call_is_consent": false,
+		"permission_to_hear_more_is_not_consent_to_a_restricted_request": true,
+		"permission_to_follow_up_requires_a_time": true,
+		"third_party_is_not_the_contact": true,
+		"third_party_number_is_unverified": true
+	}
+}
