@@ -1,0 +1,19 @@
+{
+  "framework": "nextjs",
+  "installCommand": "bun install",
+  "buildCommand": "bun run build --filter=app",
+  "devCommand": "bun run dev --filter=app",
+  "outputDirectory": ".next",
+  "builds": [
+    {
+      "src": "apps/app/package.json",
+      "use": "@vercel/next",
+      "config": {
+        "distDir": ".next"
+      }
+    }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "apps/app/" }
+  ]
+}
